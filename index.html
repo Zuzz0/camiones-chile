@@ -26,7 +26,7 @@
 #profile .diagram,#profile .services{break-inside:avoid}
 @media(max-width:480px){#profile .services td,#profile .services th{font-size:12px;padding:8px 2px}#profile .services{padding:10px}}
 @media print{#profile .services{overflow:visible}}
-</style></head><body>
+#decision{margin:12px 0}#verdict{border-left:4px solid #158271;background:#eef7f4;padding:10px 14px;margin-top:10px}#decision select{max-width:100%}#result .ok{color:#076650}#result .warn{color:#983800}@media print{#decision label{display:none}#verdict{break-inside:avoid}}</style></head><body>
 <nav><b>CAMIONES / CHILE</b><span>DEMO INDEPENDIENTE &nbsp; · &nbsp; DICIEMBRE 2026</span></nav>
 <div id="listing"><header><div><div><small>CHEVROLET &nbsp; / &nbsp; EURO VI &nbsp; · &nbsp; PROTOTIPO INDEPENDIENTE</small><h1>Encuentra tu chasis cabina</h1><p>Elige hasta cuatro versiones y prueba la misma carrocería en cada una.</p></div>
 <svg viewBox="0 0 350 126" aria-label="Esquema de un chasis cabina" role="img"><g fill="none" stroke="#c2d3e3" stroke-width="2"><path d="M14 90V55L30 14Q32 10 40 10H99V91H83Q62 55 39 91Z M25 54L38 19H80V54ZM86 60H74M100 82H330V92H100M125 94v12h54V94M195 94v12h26V94M232 92q24-44 54 0"/><path stroke="#ffc449" d="M106 70V18m0 8h223m0-8v52M111 22l-5 4 5 4m213-8 5 4-5 4"/><circle cx="61" cy="96" r="18"/><circle cx="61" cy="96" r="7"/><circle cx="259" cy="96" r="18"/><circle cx="259" cy="96" r="7"/><path stroke="#657b92" d="M3 115h340"/></g></svg></div></header>
@@ -53,7 +53,7 @@
 <label>Mercadería (kg)<input id="goal" type="number" value="2500" min="0" max="100000" required></label></form>
 <p>Los equipos tienen valores de ejemplo editables. Al cambiar de tipo se reemplazan sus valores. Incluye los accesorios en peso y precio. La simulación no valida los ejes, los ocupantes ni la instalación.</p>
 <div class="line noprint"><label id="diffLabel"><input id="diff" type="checkbox"> Solo diferencias</label><button id="print" onclick="window.print()">Imprimir / Guardar PDF</button></div>
-<p id="error" role="alert"></p><div class="scroll" id="result"></div>
+<div id="decision"><label>Prioridad para elegir<select id="priority"><option value="buy">Menor inversión inicial</option><option value="total">Menor compra + mantenciones a 100.000 km</option><option value="capacity">Mayor carga disponible</option><option value="unit">Menor inversión por kg disponible</option><option value="service">Menor costo de mantenciones</option></select></label><div id="verdict" role="status"></div></div><p id="error" role="alert"></p><div class="scroll" id="result"></div>
 <p>— Sin dato verificado. MT = manual · AMT = automatizada · AT = automática. Precios netos desde, diciembre de 2026. Confirma las dimensiones con el carrocero y la marca.</p></div></dialog>
 <script>const trucks = [
   {
@@ -1508,14 +1508,65 @@ function technical(list){
  rows['Verificación']=[['Observaciones',t=>t.nota||'—'],['Fuente',t=>'<a target="_blank" rel="noopener" href="'+t.fuente+'">'+(t.web?'Ficha PDF':'Gama NPR')+' ↗</a>'+(t.web?' · <a target="_blank" rel="noopener" href="'+t.web+'">Marca ↗</a>':'')]]
  return rows
 }
+function analyze(models,w,len,cost,goal,priority){
+ const price=t=>t.precio+cost, capacity=t=>t.carga-w
+ const unit=t=>capacity(t)>0?price(t)/capacity(t):null
+ const combined=t=>price(t)+costTotal(t)
+ const state=t=>capacity(t)<goal||(len&&t.largo!=null&&t.largo<len)?'Insuficiente':len&&t.largo==null?'Largo por validar':'Dentro de los límites'
+ const eligible=models.filter(t=>state(t)==='Dentro de los límites')
+ const best=(metric,max=false)=>{
+  const valid=eligible.filter(t=>Number.isFinite(metric(t)))
+  const target=(max?Math.max:Math.min)(...valid.map(metric))
+  return valid.filter(t=>metric(t)===target)
+ }
+ const criteria={
+  buy:['Menor inversión neta',price,false,money],
+  total:['Menor suma de compra y mantenciones',combined,false,money],
+  capacity:['Mayor carga disponible',capacity,true,kg],
+  unit:['Menor inversión por kg disponible',unit,false,n=>money(Math.round(n))+'/kg'],
+  service:['Menor mantención neta',costTotal,false,money]
+ }
+ const [label,metric,max,fmt]=criteria[priority]||criteria.buy
+ const winners=best(metric,max)
+ const chosen=winners.map(t=>t.modelo).join(' y ')
+ const margin=t=>kg(capacity(t)-goal)+' de margen de carga'+(len?' y '+num(t.largo-len)+' mm de margen de largo':'')
+ const verdict=winners.length?'<b>'+label+' · '+chosen+'</b> — '+fmt(metric(winners[0]))+'. '+(winners.length===1?margin(winners[0])+'.':'Hay empate en este criterio.'):
+ !eligible.length?'Ninguna versión seleccionada cumple todos los requisitos verificables. Revisa los márgenes y las medidas pendientes.':'No queda capacidad positiva para calcular la inversión por kg.'
+ const low=fn=>Math.min(...models.map(fn))
+ const diff=(value,base,format=money)=>value===base?'Mínimo':'+'+format(value-base)+' (+'+((value-base)*100/base).toLocaleString('es-CL',{maximumFractionDigits:2})+'%)'
+ const highlight=(fn,format,more=false)=>t=>{
+  const v=fn(t)
+  if(!Number.isFinite(v))return '—'
+  const good=best(fn,more)
+  return good.includes(t)&&eligible.length>1&&good.length<eligible.length?'<strong class="ok">'+format(v)+' ✓</strong>':format(v)
+ }
+ const change=(fn,format)=>t=>diff(fn(t),low(fn),format)
+ const status=t=>'<b class="'+(eligible.includes(t)?'ok':'warn')+'">'+state(t)+'</b>'
+ const fields=[
+ ['Peso y largo',status],
+ ['Compra neta equipada',highlight(price,money)],
+ ['Diferencia de compra',change(price,money)],
+ ['Carga disponible',highlight(capacity,v=>v<0?'Exceso de '+kg(-v):kg(v),true)],
+ ['Diferencia de capacidad de chasis',change(t=>t.carga,kg)],
+ ['Compra neta por kg disponible',highlight(unit,v=>money(Math.round(v))+'/kg')],
+ ['Máximo carrozable',highlight(t=>t.largo,mm,true)],
+ ['Mantenciones netas a 100.000 km',highlight(costTotal,money)],
+ ['Diferencia de mantenciones',change(costTotal,money)],
+ ['Compra + mantenciones netas',highlight(combined,money)],
+ ['Diferencia conjunta',change(combined,money)]]
+ return {verdict,fields,winners,eligible,state,unit}
+}
 function render(){
  const out=el('result'),valid=el('params').checkValidity()
  el('print').disabled=!valid
  el('error').textContent=valid?'':'Completa los valores con números enteros válidos. Para equipos indica peso y largo mayores que cero.'
- if(!valid){out.innerHTML='';return}
+ el('decision').hidden=list.length<2||!valid
+ if(!valid){out.innerHTML='';el('verdict').innerHTML='';return}
  const [w,len,cost,goal]=['weight','length','cost','goal'].map(k=>Number(el(k).value))
  const delta=(v,fmt)=>'<b class="'+(v<0?'warn':'ok')+'">'+(v===0?'Justo':(v<0?'Faltan ':'Sobran ')+fmt(Math.abs(v)))+'</b>'
- const rows={'Simulación':[
+ const report=analyze(list,w,len,cost,goal,el('priority').value)
+ el('verdict').innerHTML=report.verdict+'<p>Se evalúan peso y largo entre las versiones elegidas. ✓ destaca ventajas entre las que cumplen. Las diferencias se calculan sobre el menor valor de cada fila entre todos los seleccionados, incluso si alguno no cumple. La suma incluye solo compra y mantenciones de lista.</p>'
+ const rows={...(list.length>1?{'Resumen de la comparación':report.fields}:{}),'Simulación':[
  ['Carga tras equipar',t=>t.carga<w?'Equipo excede la carga':kg(t.carga-w)],
  ['Margen de peso',t=>delta(t.carga-w-goal,kg)],
  ['Margen de largo',t=>!len?'Sin equipo':!t.largo?'Por validar':delta(t.largo-len,mm)],
@@ -1527,7 +1578,7 @@ function render(){
  Object.assign(rows,technical(list))
  out.innerHTML='<table><thead><tr><th>Chevrolet</th>'+list.map(t=>'<th>'+t.modelo+'</th>').join('')+'</tr></thead><tbody>'+Object.entries(rows).map(([name,fields])=>{
  const body=fields.map(([label,get])=>{const vals=list.map(get)
- if(name!=='Verificación'&&((el('diff').checked&&list.length>1&&new Set(vals).size===1)||vals.every(v=>v==='—')))return ''
+ if(name!=='Verificación'&&name!=='Resumen de la comparación'&&((el('diff').checked&&list.length>1&&new Set(vals).size===1)||vals.every(v=>v==='—')))return ''
  return '<tr><th scope="row">'+label+'</th>'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
  }).join('')
  return body?'<tr class="group"><th colspan="'+(list.length+1)+'">'+name+'</th></tr>'+body:''
@@ -1537,6 +1588,7 @@ for(const k of filterIDs)el(k).oninput=draw
 el('bodyType').onchange=equipment
 el('params').oninput=render
 el('diff').onchange=render
+el('priority').onchange=()=>{render();el('result').scrollTop=0}
 draw()
 route()
 </script></body></html>
