@@ -6,18 +6,36 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#142337;font:15px/1.48 system-ui,sans-serif;--gold:#ffc449;--navy:#13263d;--line:#d8dfe6}main,nav,header>div{margin:auto;width:min(1170px,92%)}header,footer{background:var(--navy);color:white}header>div,nav,.line,footer>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{min-height:66px}nav b{letter-spacing:1px}nav b:before{content:"";display:inline-block;background:#eba600;width:18px;height:15px;transform:skew(-24deg);margin-right:10px}nav span,small{font-size:12px;font-weight:700;letter-spacing:1.3px}header>div{padding:32px 0 54px}header small{color:var(--gold)}h1{font-size:clamp(30px,4vw,49px);letter-spacing:-1.8px;line-height:1.12;margin:10px 0}header p{color:#cad5e3;margin:8px 0}svg{width:min(340px,34vw)}main{margin-top:-28px;padding-bottom:124px}section,article{border:1px solid var(--line);border-radius:15px;background:white;padding:21px}section{margin-bottom:22px}.filters,#params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:14px}label{font-size:13px;font-weight:650}input,select,button{font:inherit;color:inherit;border:1px solid #c5ced8;background:white;border-radius:8px;padding:11px}select,input:not([type=checkbox]){display:block;margin-top:6px;width:100%;min-height:43px;min-width:0;font-size:15px;font-weight:450}input[readonly]{background:#edf1f4}input[type=checkbox]{accent-color:#174871}button{font-weight:650;font-size:14px;cursor:pointer}button:hover{border-color:#946300}button:disabled{opacity:.56;cursor:default}button.gold{background:var(--gold);color:#13263d;border-color:transparent}button.active{color:#fff;background:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}h2,h3{margin:0;letter-spacing:-.6px}h2{font-size:23px}h3{font-size:22px}#catalog .line{margin:0 0 15px}article{border-top:4px solid #bccbd8}article.chosen{border-color:#cb9018;border-top-color:var(--gold)}article span{background:#edf2f7;border-radius:6px;padding:4px 9px;font-size:13px}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0}dt,p,.muted{color:#536277;font-size:13px}dd{margin:1px 0;font-weight:700;font-size:17px}article strong{font-size:22px;display:block;margin-bottom:14px}.actions{display:flex;gap:9px}.actions button{flex:1}footer{position:fixed;z-index:4;bottom:0;width:100%;box-shadow:0 -4px 20px #1232}footer>div{width:min(1170px,92%);margin:auto;padding:14px 0}#chips{display:flex;gap:6px;overflow:auto;flex:1}#chips button{background:#273f5a;color:white;border:0;white-space:nowrap;padding:8px 10px}a{color:#155c85}dialog{border:0;padding:0;border-radius:16px;width:min(1120px,96vw);max-height:92vh;color:inherit}dialog::backdrop{background:#0b1b30ab}.inner{padding:20px}.top{position:sticky;top:0;background:#fff;padding:15px 20px;border-bottom:1px solid var(--line);z-index:3}.scroll{overflow:auto;max-height:57vh}table{border-spacing:0;width:100%;font-size:14px;line-height:1.35}td,th{border-bottom:1px solid #e0e5ec;padding:11px 12px;min-width:150px;max-width:300px;overflow-wrap:anywhere;text-align:left}th{background:#f6f8fa}th:first-child{position:sticky;left:0;min-width:148px;width:23%}thead th{position:sticky;top:0;z-index:1;background:var(--navy);color:white}thead th:first-child{z-index:2}tr.group th{background:#dfe9f3;font-size:13px;letter-spacing:.5px}tr:hover td{background:#fff8e6}.warn{color:#994615}.ok{color:#076650}#error{font-weight:bold;color:#9a4000}[hidden]{display:none!important}
 @media(max-width:780px){svg,nav span{display:none}header>div{padding-top:22px}.filters,#params{grid-template-columns:1fr 1fr;gap:10px}label{min-width:0}section,.inner,.top{padding:14px}#chips{order:3;flex-basis:100%}footer>div{gap:6px;padding:9px 0}main{padding-bottom:150px}th:first-child{min-width:113px}th,td{padding:9px;font-size:13px;min-width:134px}h2{font-size:20px}.top h2{max-width:70%}input,select{padding:8px}}
 @media print{body{background:white}body> :not(dialog),dialog:not([open]),button,.noprint{display:none!important}dialog[open],.scroll{position:static;display:block;overflow:visible;max-height:none;width:100%;max-width:none;margin:0}.top,thead th,th:first-child{position:static}thead th{color:black}td,th,th:first-child{min-width:0;padding:5px;font-size:11px}tr{break-inside:avoid}dialog::backdrop{background:none}@page{size:landscape;margin:12mm}}
+
+#profile{width:min(960px,94%);margin:22px auto 140px}
+#profile th{position:static;width:50%;min-width:0}#profile td{min-width:0}
+#profile h1{font-size:clamp(24px,4vw,38px)}
+#profile section{padding:16px}
+#profile h2{margin-bottom:12px;font-size:19px}
+#profile .actions,.actions{flex-wrap:wrap}
+.actions a{padding:11px;text-align:center;border:1px solid #c5ced8;border-radius:8px;font-size:14px;text-decoration:none;font-weight:650;flex:1}
+#profile .actions>*{flex:auto}
+#profile .line{margin-bottom:14px}
+#profile .warn{padding:10px;background:#fff4db;border-radius:8px}
+#profile dl{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+@media print{body.printProfile>div#profile{display:block!important;margin:0;width:100%}#profile .actions,#profile .noprint{display:none!important}#profile section{border:0;margin:0;padding:6px}#profile h2{break-after:avoid}#profile tr{break-inside:avoid}}
 </style></head><body>
 <nav><b>CAMIONES / CHILE</b><span>DEMO INDEPENDIENTE &nbsp; · &nbsp; DICIEMBRE 2026</span></nav>
-<header><div><div><small>CHEVROLET &nbsp; / &nbsp; EURO VI &nbsp; · &nbsp; PROTOTIPO INDEPENDIENTE</small><h1>Encuentra tu chasis cabina</h1><p>Elige hasta cuatro versiones y prueba la misma carrocería en cada una.</p></div>
+<div id="listing"><header><div><div><small>CHEVROLET &nbsp; / &nbsp; EURO VI &nbsp; · &nbsp; PROTOTIPO INDEPENDIENTE</small><h1>Encuentra tu chasis cabina</h1><p>Elige hasta cuatro versiones y prueba la misma carrocería en cada una.</p></div>
 <svg viewBox="0 0 350 126" aria-label="Esquema de un chasis cabina" role="img"><g fill="none" stroke="#c2d3e3" stroke-width="2"><path d="M14 90V55L30 14Q32 10 40 10H99V91H83Q62 55 39 91Z M25 54L38 19H80V54ZM86 60H74M100 82H330V92H100M125 94v12h54V94M195 94v12h26V94M232 92q24-44 54 0"/><path stroke="#ffc449" d="M106 70V18m0 8h223m0-8v52M111 22l-5 4 5 4m213-8 5 4-5 4"/><circle cx="61" cy="96" r="18"/><circle cx="61" cy="96" r="7"/><circle cx="259" cy="96" r="18"/><circle cx="259" cy="96" r="7"/><path stroke="#657b92" d="M3 115h340"/></g></svg></div></header>
 <main><section class="filters">
 <label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label>
 <label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label>
 <label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label>
 <label>Carga mínima de chasis (kg)<input type="number" id="min" min="0" placeholder="Sin mínimo"></label>
-<label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label></section>
+<label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label>
+<label>Presupuesto neto de chasis ($)<input type="number" min="0" id="budget" placeholder="Sin máximo"></label>
+<label>Largo carrozable mín. (mm)<input id="bodyMin" type="number" min="0" placeholder="Sin mínimo"></label>
+<label>Potencia mínima (CV)<input type="number" min="0" id="power" placeholder="Sin mínimo"></label>
+<label>Cabina<select id="cab"><option value="">Todas</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label>
+<label>Familia<select id="family"><option value="">Todas</option></select></label></section><p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
 <div id="catalog"><div class="line"><h2 id="count" aria-live="polite"></h2><button onclick="resetFilters()">Limpiar filtros</button></div><div class="grid" id="cards"></div></div>
-<p>Precios netos de referencia en CLP, diciembre de 2026. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Los esquemas son ilustrativos.</p></main>
+<p>Precios netos de referencia en CLP, diciembre de 2026. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Los esquemas son ilustrativos.</p></main></div><div id="profile" hidden></div>
 <footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div></footer>
 <dialog id="sheet"><div class="line top"><h2 id="heading"></h2><button onclick="el('sheet').close()">Cerrar ×</button></div><div class="inner">
 <form id="params" onsubmit="return false">
@@ -1207,27 +1225,90 @@
 </script>
 <script>
 const el=id=>document.getElementById(id),num=n=>n.toLocaleString('es-CL'),kg=n=>num(n)+' kg',money=n=>'$'+num(n),mm=n=>n?num(n)+' mm':'Por validar'
+
 const selected=new Set()
+const family=t=>t.modelo.split(' ')[0]
+const cabin=t=>t.modelo.includes(' DC')?'Doble':t.modelo.includes(' EXT')?'Extendida':'Simple'
+const slug=t=>'#chevrolet/'+t.modelo.toLowerCase().replaceAll(' ','-')
+const filterIDs=['q','min','box','drive','sort','budget','bodyMin','power','cab','family']
+for(const name of new Set(trucks.map(family)))el('family').add(new Option(name,name))
+let current=-1,priorScroll=0
+const originalTitle=document.title
+function profile(){
+ const t=trucks[current],on=selected.has(current)
+ const data=technical([t])
+ const url=location.href.split('#')[0]+slug(t)
+ el('profile').innerHTML=`
+ <div class="line noprint"><a href="#catalogo">← Volver al catálogo</a><button onclick="window.print()">Imprimir / Guardar PDF</button></div>
+ <section><div class="muted">CHASIS CABINA · EURO VI · CHILE</div>
+ <h1>Chevrolet ${t.modelo}</h1>
+ <div>Cabina ${cabin(t).toLowerCase()} · ${t.traccion} · ${t.caja}</div>
+ <dl><div><dt>Carga de chasis</dt><dd>${kg(t.carga)}</dd></div><div><dt>Largo carrozable</dt><dd>${mm(t.largo)}</dd></div><div><dt>Precio neto desde</dt><dd>${money(t.precio)}</dd></div><div><dt>Con IVA desde</dt><dd>${money(Math.round(t.precio*1.19))}</dd></div></dl>
+ <p>Precios de referencia de diciembre de 2026, sin carrocería ni flete. Confirma disponibilidad y condiciones con el concesionario.</p>
+ ${t.nota?'<p class="warn">'+t.nota+'</p>':''}
+ <div class="actions"><button class="gold" onclick="openSheet([current])">Configurar equipo</button>
+ <button id="addModel" onclick="toggle(current)"></button>
+ <button onclick="copyLink(this)">Copiar enlace</button>
+ <a href="https://wa.me/?text=${encodeURIComponent('Chevrolet '+t.modelo+' · '+url)}" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+ <p>${data['Verificación'][1][1](t)}</p>
+ </section>`
+ delete data['Verificación']
+ el('profile').innerHTML+=Object.entries(data).map(([name,fields])=>'<section><h2>'+name+'</h2><table>'+fields.map(([label,get])=>'<tr><th scope="row">'+label+'</th><td>'+get(t)+'</td></tr>').join('')+'</table></section>').join('')+'<p>— Sin dato confirmado. MT = manual · AMT = automatizada · AT = automática. Valida las dimensiones y cargas por eje antes de instalar el equipo.</p>'
+ syncButton()
+}
+function syncButton(){
+ if(current<0)return
+ const btn=el('addModel'),on=selected.has(current)
+ btn.disabled=!on&&selected.size>=4
+ btn.textContent=on?'Quitar de comparación':btn.disabled?'Límite de 4 versiones':'+ Comparar'
+}
+async function copyLink(btn){
+ try{await navigator.clipboard.writeText(location.href);btn.textContent='Enlace copiado'}
+ catch{window.prompt('Copia el enlace de la ficha',location.href)}
+}
+function route(){
+ if(el('sheet').open)el('sheet').close()
+ const next=trucks.findIndex(t=>slug(t)===location.hash)
+ if(current<0&&next>=0)priorScroll=window.scrollY
+ current=next
+ el('listing').hidden=current>=0
+ el('profile').hidden=current<0
+ document.title=current<0?originalTitle:'Chevrolet '+trucks[current].modelo+' · Ficha técnica'
+ if(current>=0)profile()
+ window.scrollTo(0,current>=0?0:priorScroll)
+}
+history.scrollRestoration='manual'
+window.addEventListener('hashchange',route)
+window.onbeforeprint=()=>document.body.classList.toggle('printProfile',current>=0&&!el('sheet').open)
+window.onafterprint=()=>document.body.classList.remove('printProfile')
+
 let list=[]
 function matching(){
  const term=el('q').value.toUpperCase().replace(/\s/g,''),order=el('sort').value
- return trucks.map((t,i)=>({t,i})).filter(({t})=>t.modelo.toUpperCase().replace(/\s/g,'').includes(term)&&t.caja.startsWith(el('box').value)&&(!el('drive').value||t.traccion===el('drive').value)&&t.carga>=Number(el('min').value)).sort((a,b)=>(order==='carga'?-1:1)*(a.t[order]-b.t[order]))
+ return trucks.map((t,i)=>({t,i})).filter(({t})=>t.modelo.toUpperCase().replace(/\s/g,'').includes(term)&&t.caja.startsWith(el('box').value)&&(!el('drive').value||t.traccion===el('drive').value)&&t.carga>=Number(el('min').value)
+ &&(!el('budget').value||t.precio<=Number(el('budget').value))
+ &&(+el('bodyMin').value<=0||t.largo>=+el('bodyMin').value)
+ &&parseInt(t.potencia)>=+el('power').value
+ &&(!el('cab').value||el('cab').value===cabin(t))
+ &&(!el('family').value||el('family').value===family(t))).sort((a,b)=>(order==='carga'?-1:1)*(a.t[order]-b.t[order]))
 }
 function draw(){
  const items=matching()
+ el('lengthNote').hidden=+el('bodyMin').value<=0
+ syncButton()
  el('count').textContent=items.length+' de '+trucks.length+' versiones'
  el('cards').innerHTML=items.map(({t,i})=>{
  const on=selected.has(i)
  return '<article class="'+(on?'chosen':'')+'"><div class="line"><h3>'+t.modelo+'</h3><span>'+t.traccion+'</span></div><dl>'+
- [['Carga de chasis',kg(t.carga)],['Largo carrozable',mm(t.largo)],['Potencia',t.potencia],['Transmisión',t.caja]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
- '</dl><div class="muted">Precio neto desde</div><strong>'+money(t.precio)+' <small>+ IVA</small></strong><div class="actions"><button onclick="openSheet(['+i+'])">Ficha y equipo</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
+ [['Carga de chasis',kg(t.carga)],['Largo carrozable',mm(t.largo)],['Potencia',t.potencia],['Torque',num(t.torque)+' Nm'],['Cabina',cabin(t)],['Transmisión',t.caja]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
+ '</dl><div class="muted">Precio neto desde</div><strong>'+money(t.precio)+' <small>+ IVA</small></strong><div class="actions"><a href="'+slug(t)+'" aria-label="Ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
  }).join('')||'<section>No encontramos versiones con esos filtros. Prueba con menos carga o limpia los filtros.</section>'
  el('total').textContent=selected.size+' / 4 elegidos'
  el('chips').innerHTML=[...selected].map(i=>'<button onclick="toggle('+i+')">'+trucks[i].modelo+' ×</button>').join('')
  el('compare').disabled=selected.size<2
  el('compare').textContent=selected.size<2?'Elige al menos 2':'Comparar '+selected.size+' →'
 }
-function resetFilters(){for(const id of ['q','drive','box','min'])el(id).value='';el('sort').value='pbv';draw()}
+function resetFilters(){for(const id of filterIDs)el(id).value='';el('sort').value='pbv';draw()}
 function toggle(i){if(selected.has(i))selected.delete(i);else if(selected.size<4)selected.add(i);draw()}
 function openSheet(ids){
  list=ids.map(i=>trucks[i])
@@ -1248,6 +1329,16 @@ const groups={
  'Chasis y seguridad':{neumaticos:'Neumáticos',frenos:'Freno de servicio',seguridad:'Sistemas',airbags:'Airbags'},
  'Cabina y respaldo':{clima:'Aire acondicionado',garantia:'Garantía'}
 }
+function technical(list){
+ const rows={}
+ for(const [name,keys] of Object.entries(groups))rows[name]=Object.entries(keys).map(([key,label])=>[label,t=>t[key]==null?'—':num(t[key])])
+ for(const key of new Set(list.flatMap(t=>Object.keys(t.detalle)))){
+ const group=/eje|voladizo|bastidor|trocha|RTW/i.test(key)?'Pesos y dimensiones':/Cilindros|rpm|Postratamiento|Combustible|Caja|Alternador/.test(key)?'Motor y transmisión':/freno|alarma|estacionamiento|limitador|tracción|pendiente|suspensión|certificación|rodado/i.test(key)?'Chasis y seguridad':'Cabina y respaldo'
+ rows[group].push([key,t=>t.detalle[key]==null?'—':num(t.detalle[key])])
+ }
+ rows['Verificación']=[['Observaciones',t=>t.nota||'—'],['Fuente',t=>'<a target="_blank" rel="noopener" href="'+t.fuente+'">'+(t.web?'Ficha PDF':'Gama NPR')+' ↗</a>'+(t.web?' · <a target="_blank" rel="noopener" href="'+t.web+'">Marca ↗</a>':'')]]
+ return rows
+}
 function render(){
  const out=el('result'),valid=el('params').checkValidity()
  el('print').disabled=!valid
@@ -1260,12 +1351,7 @@ function render(){
  ['Margen de peso',t=>delta(t.carga-w-goal,kg)],
  ['Margen de largo',t=>!len?'Sin equipo':!t.largo?'Por validar':delta(t.largo-len,mm)],
  ['Chasis neto',t=>money(t.precio)],['Equipo neto',()=>money(cost)],['Total neto',t=>money(t.precio+cost)],['IVA (19%)',t=>money(Math.round((t.precio+cost)*.19))],['Total con IVA',t=>'<b>'+money(Math.round((t.precio+cost)*1.19))+'</b>']]}
- for(const [name,keys] of Object.entries(groups))rows[name]=Object.entries(keys).map(([key,label])=>[label,t=>t[key]==null?'—':num(t[key])])
- for(const key of new Set(list.flatMap(t=>Object.keys(t.detalle)))){
- const group=/eje|voladizo|bastidor|trocha|RTW/i.test(key)?'Pesos y dimensiones':/Cilindros|rpm|Postratamiento|Combustible|Caja|Alternador/.test(key)?'Motor y transmisión':/freno|alarma|estacionamiento|limitador|tracción|pendiente|suspensión|certificación|rodado/i.test(key)?'Chasis y seguridad':'Cabina y respaldo'
- rows[group].push([key,t=>t.detalle[key]==null?'—':num(t.detalle[key])])
- }
- rows['Verificación']=[['Observaciones',t=>t.nota||'—'],['Fuente',t=>'<a target="_blank" rel="noopener" href="'+t.fuente+'">'+(t.web?'Ficha PDF':'Gama NPR')+' ↗</a>'+(t.web?' · <a target="_blank" rel="noopener" href="'+t.web+'">Marca ↗</a>':'')]]
+ Object.assign(rows,technical(list))
  out.innerHTML='<table><thead><tr><th>Chevrolet</th>'+list.map(t=>'<th>'+t.modelo+'</th>').join('')+'</tr></thead><tbody>'+Object.entries(rows).map(([name,fields])=>{
  const body=fields.map(([label,get])=>{const vals=list.map(get)
  if(name!=='Verificación'&&((el('diff').checked&&list.length>1&&new Set(vals).size===1)||vals.every(v=>v==='—')))return ''
@@ -1274,9 +1360,10 @@ function render(){
  return body?'<tr class="group"><th colspan="'+(list.length+1)+'">'+name+'</th></tr>'+body:''
  }).join('')+'</tbody></table>'
 }
-for(const k of ['q','min','box','drive','sort'])el(k).oninput=draw
+for(const k of filterIDs)el(k).oninput=draw
 el('bodyType').onchange=equipment
 el('params').oninput=render
 el('diff').onchange=render
 draw()
+route()
 </script></body></html>
