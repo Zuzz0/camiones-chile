@@ -279,9 +279,66 @@ nav button:before,#more:before,#compare:before,#cards dl>div:nth-child(-n+2) dt:
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 }
-</style></head><body>
-<nav><b>CAMIONES <i>/</i> CHILE</b><span>CATÁLOGO INDEPENDIENTE · DIC 2026</span><button onclick="if(current>=0)location.hash='catalogo';setTimeout(()=>{el('assistant').hidden=false;el('assistant').firstElementChild.open=true;el('assistant').scrollIntoView()},80)">Asistente de compra ↗</button></nav>
-<div id="listing"><header><img class="scene" alt="" referrerpolicy="no-referrer" src="https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvr-euro-vi/mh/masthead-fvr-euro-desktop.jpg?imwidth=1200" onload="this.classList.add('ready')" onerror="this.hidden=true"><div><div><small>CHEVROLET　 /　 EURO VI</small><h1>Compara camiones</h1><p>Elige hasta cuatro chasis cabina para comparar carga,<br> equipamiento y costos de operación.</p></div>
+@media screen{
+nav{min-height:74px;gap:8px}nav .brand{text-decoration:none;color:var(--navy)}
+nav button:before{display:none!important}
+#navLinks{display:flex;align-items:center;gap:4px}
+nav button{margin:0;background:transparent;color:var(--navy);border:none;font-size:14px;padding:10px 13px}
+nav button:hover{background:var(--soft);box-shadow:none}
+#favLink,#menuToggle{background:var(--navy);color:white;padding-inline:16px}
+#menuToggle{display:none}
+header>div,header:has(.scene.ready)>div{padding:52px 0 84px;min-height:380px}
+header>div>div{width:min(520px,55%)}
+header .scene{mask-image:linear-gradient(90deg,transparent 17%,#0002 36%,black 75%)}
+header h1{font-size:clamp(38px,4.3vw,61px);line-height:1.06;margin:16px 0}
+header p{max-width:430px;font-size:17px}
+.heroActions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.heroActions button{padding:13px 20px;min-height:49px}
+.heroActions button+button{color:white;border-color:#ffffff88;background:#10243ba8}
+.heroActions button+button:hover{background:#234666}
+main{margin-top:-42px}
+.jobs{padding:22px 24px;margin-bottom:28px}
+.jobs h2{font-size:20px;margin-bottom:16px}
+.jobs>div{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.jobs button{text-align:left;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:center;border-color:var(--line);padding:16px 10px}
+.jobs button:hover{background:#fff9e8;border-color:var(--gold)}
+.jobs svg{display:block;width:26px;grid-row:span 2;color:var(--link)}
+.jobs span{font-size:12px;font-weight:500;color:var(--muted)}
+#catalogStart,#assistant{scroll-margin-top:16px}
+#catalogStart{margin-bottom:14px}
+#compareTip{padding:12px;background:#fff4cf;border-left:4px solid var(--gold);color:var(--navy)}
+#cards .heart{position:absolute;top:16px;left:16px;width:40px;padding:0;min-height:40px;border-radius:50%;font-size:23px;line-height:1;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}
+#cards .heart[aria-pressed=true]{color:#b52540;background:#fff3f5}
+#picker{width:min(94vw,620px);padding:22px}
+#picker h2{font-size:21px}
+#pickList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pickList button{display:flex;justify-content:space-between;text-align:left;gap:6px}
+#pickList button:hover{background:var(--soft)}
+@media(max-width:1040px){
+nav{flex-wrap:wrap;padding:10px 0;min-height:64px}
+#menuToggle{display:block}
+#navLinks{width:100%;display:none}
+#navLinks.shown{display:grid;grid-template-columns:repeat(3,1fr)}
+.jobs button{display:flex;flex-direction:column;align-items:start;padding:12px}
+.jobs svg{margin-bottom:5px}
+}
+@media(max-width:780px){
+header>div,header:has(.scene.ready)>div{display:block;padding:28px 0 52px;min-height:0}
+header:has(.scene.ready)>div{padding-bottom:180px}
+header .scene{object-position:66% center;mask-image:linear-gradient(0deg,black 10%,transparent 52%)}
+header>div>div{width:100%}header small{font-size:10px}header h1{font-size:clamp(31px,8vw,43px)}header p{font-size:15px}
+.heroActions{gap:7px;margin-top:15px}.heroActions button{padding:10px;font-size:13px}
+main{margin-top:-24px}.jobs{padding:16px}.jobs>div{grid-template-columns:1fr 1fr}
+.jobs button:last-child{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr}
+#navLinks.shown{grid-template-columns:1fr 1fr}#navLinks button{padding:8px;font-size:13px}
+#pickList{grid-template-columns:1fr}
+}
+}</style></head><body>
+<nav aria-label="Principal"><a class="brand" href="#inicio" onclick="event.preventDefault();goHome('start')"><b>CAMIONES <i>/</i> CHILE</b></a>
+<button id="menuToggle" aria-expanded="false" aria-controls="navLinks" onclick="menu(!el('navLinks').classList.contains('shown'))">Menú ☰</button>
+<div id="navLinks"><button onclick="goHome('start')">Inicio</button><button onclick="goHome('catalog')">Catálogo</button><button onclick="compareNow()">Comparar</button><button onclick="choose('equip')">Configurar</button><button onclick="choose('tco')">Calculadora TCO</button><button id="favLink" onclick="choose('fav')">♡ Favoritos</button></div></nav>
+<dialog id="picker" aria-labelledby="pickTitle"><div class="line"><h2 id="pickTitle"></h2><button onclick="el('picker').close()">Cerrar ×</button></div><p id="pickInfo"></p><div id="pickList"></div></dialog>
+<div id="listing"><header><img class="scene" alt="" referrerpolicy="no-referrer" src="https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvr-euro-vi/mh/masthead-fvr-euro-desktop.jpg?imwidth=1200" onload="this.classList.add('ready')" onerror="this.hidden=true"><div><div><small>CATÁLOGO INDEPENDIENTE　/　CHEVROLET EURO VI</small><h1>Encuentra el camión<br>para tu negocio.</h1><p>Compara carga, equipamiento y costos de operación de hasta cuatro versiones en Chile.</p><div class="heroActions"><button class="gold" onclick="goHome('catalog')">Explorar camiones →</button><button onclick="goHome('help')">Ayúdame a elegir</button></div></div>
 <svg viewBox="0 0 520 206" aria-hidden="true">
 <defs>
 <linearGradient id="paint" x2=".18" y2="1"><stop stop-color="white"/><stop offset=".58" stop-color="#eaf1f6"/><stop offset="1" stop-color="#94aabc"/></linearGradient>
@@ -304,7 +361,7 @@ nav button:before,#more:before,#compare:before,#cards dl>div:nth-child(-n+2) dt:
 <path fill="#a8baca" d="M34 134H75L69 154H34Z"/><path fill="white" d="M39 117H56L52 133H39Z"/>
 <path stroke="#ffb419" stroke-width="5" d="M47 114H57M466 139H477"/>
 <use href="#rim" x="106" y="151"/><use href="#rim" x="382" y="151"/></g></svg></div></header>
-<main><section id="assistant" hidden><details><summary style="font-size:18px">¿Qué camión necesito? · Asistente de compra</summary>
+<main><section class="jobs"><h2>¿Para qué necesitas el camión?</h2><div><button onclick="goHome('help',1)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6h13v12H2zM15 10h4l3 4v4h-7M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0m11 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><strong>Distribución</strong><span>Furgón general ↗</span></button><button onclick="goHome('help',11)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 18h20v3H2zM4 18v-3a8 8 0 0 1 6-8m4 0a8 8 0 0 1 6 8v3M10 13V5h4v8"/></svg><strong>Construcción</strong><span>Tolva pesada ↗</span></button><button onclick="goHome('help',5)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4m12 14-1-4 4-2M3 13l4 2-1 4M18 5l-1 4 4 2"/></svg><strong>Cadena de frío</strong><span>Furgón refrigerado ↗</span></button><button onclick="goHome('help',8)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13ZM9 15q0 3 3 3"/></svg><strong>Transporte de agua</strong><span>Aljibe liviano ↗</span></button><button onclick="goHome('help',2)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></svg><strong>Carga general</strong><span>Plataforma plana ↗</span></button></div></section><section id="assistant" hidden><details><summary style="font-size:18px">¿Qué camión necesito? · Asistente de compra</summary>
 <p>Compara las 17 versiones según tu operación. El presupuesto corresponde al camión equipado sin IVA. Los valores de carrocería son ejemplos editables. Incluye los accesorios en su peso y precio.</p>
 <form id="needs" onsubmit="return false"><div class="filters">
 <label>Tipo de trabajo<select id="job"></select></label>
@@ -319,7 +376,7 @@ nav button:before,#more:before,#compare:before,#cards dl>div:nth-child(-n+2) dt:
 <label>Cabina<select id="cabA"><option value="">Cualquiera</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label>
 <label>Prioridad<select id="rankA"></select></label>
 </div><p>Al cambiar el trabajo se restablecen las cifras del equipo. El cálculo verifica peso y largo. Ancho, altura, montaje y cargas por eje requieren validación técnica.</p></form>
-<div id="answers" aria-live="polite"></div></details></section><section class="filters"><label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label><label>Carga mínima (kg)<input type="number" id="min" min="0" placeholder="Sin mínimo"></label><label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label><label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label><button id="more" aria-expanded="false" onclick="updateMore(true)">Más filtros +</button><label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label><label>Presupuesto neto de chasis ($)<input type="number" min="0" id="budget" placeholder="Sin máximo"></label><label>Largo carrozable mín. (mm)<input id="bodyMin" type="number" min="0" placeholder="Sin mínimo"></label><label>Potencia mínima (CV)<input type="number" min="0" id="power" placeholder="Sin mínimo"></label><label>Cabina<select id="cab"><option value="">Todas</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label><label>Familia<select id="family"><option value="">Todas</option></select></label></section><p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
+<div id="answers" aria-live="polite"></div></details></section><div id="catalogStart"><h2>Catálogo Chevrolet</h2><p id="compareTip" role="status" hidden>Selecciona entre dos y cuatro versiones con «+ Comparar». Luego usa el botón de la barra inferior.</p></div><section class="filters"><label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label><label>Carga mínima (kg)<input type="number" id="min" min="0" placeholder="Sin mínimo"></label><label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label><label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label><button id="more" aria-expanded="false" onclick="updateMore(true)">Más filtros +</button><label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label><label>Presupuesto neto de chasis ($)<input type="number" min="0" id="budget" placeholder="Sin máximo"></label><label>Largo carrozable mín. (mm)<input id="bodyMin" type="number" min="0" placeholder="Sin mínimo"></label><label>Potencia mínima (CV)<input type="number" min="0" id="power" placeholder="Sin mínimo"></label><label>Cabina<select id="cab"><option value="">Todas</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label><label>Familia<select id="family"><option value="">Todas</option></select></label></section><p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
 <div id="catalog"><div class="line"><h2 id="count" aria-live="polite"></h2><button onclick="resetFilters()">Limpiar filtros</button></div><div class="grid" id="cards"></div></div>
 <p>Precios netos de referencia en CLP, diciembre de 2026. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><div id="profile" hidden></div>
 <footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div></footer>
@@ -1762,6 +1819,68 @@ async function copyLink(btn){
  try{await navigator.clipboard.writeText(location.href);btn.textContent='Enlace copiado'}
  catch{window.prompt('Copia el enlace de la ficha',location.href)}
 }
+const favoriteKey='camionesCL.favoritos.v1'
+let favorites=new Set(),temporary=false
+try{favorites=new Set(JSON.parse(localStorage.getItem(favoriteKey)||'[]').filter(x=>trucks.some(t=>slug(t)===x)))}catch{temporary=true}
+function menu(open){
+ el('navLinks').classList.toggle('shown',open)
+ el('menuToggle').setAttribute('aria-expanded',String(open))
+ el('menuToggle').textContent=open?'Cerrar ×':'Menú ☰'
+}
+function favorite(i,button){
+ const key=slug(trucks[i])
+ if(favorites.has(key))favorites.delete(key);else favorites.add(key)
+ try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites]))}catch{temporary=true}
+ button.setAttribute('aria-pressed',String(favorites.has(key)))
+ button.textContent=favorites.has(key)?'♥':'♡'
+ updateFavorites()
+}
+function updateFavorites(){el('favLink').textContent='♡ Favoritos'+(favorites.size?' ('+favorites.size+')':'')}
+function heart(t,i){
+ const active=favorites.has(slug(t))
+ return '<button class="heart" aria-label="Favorito '+t.modelo+'" aria-pressed="'+active+'" onclick="favorite('+i+',this)">'+(active?'♥':'♡')+'</button>'
+}
+function choose(mode){
+ menu(false)
+ const saved=mode==='fav'
+ el('pickTitle').textContent=saved?'Mis favoritos':mode==='equip'?'Configurar camión':'Calcular costo total (TCO)'
+ el('pickInfo').textContent=saved?(temporary?'Guardados solo en esta sesión.':'Guardados en este navegador.')+' Usa el corazón del catálogo para agregar o quitar modelos.':'Selecciona una versión Chevrolet para comenzar.'
+ el('pickList').innerHTML=trucks.map((t,i)=>{
+ if(saved&&!favorites.has(slug(t)))return ''
+ return '<button onclick="pickModel('+i+',&quot;'+mode+'&quot;)">'+t.modelo+' <span>→</span></button>'
+ }).join('')||'<button onclick="el(&quot;picker&quot;).close();goHome(&quot;catalog&quot;)">Explorar el catálogo →</button>'
+ el('picker').showModal()
+ el('picker').scrollTop=0
+}
+function pickModel(i,mode){
+ el('picker').close()
+ if(mode==='fav'){location.hash=slug(trucks[i]);return}
+ openSheet([i])
+ if(mode==='tco')jumpTo('ownership')
+}
+let destination=null
+function compareNow(){
+ menu(false)
+ if(selected.size>=2)openSheet([...selected])
+ else goHome('compare')
+}
+function goHome(where,job){
+ menu(false)
+ if(current>=0){destination=[where,job];location.hash='catalogo';return}
+ const assistant=el('assistant')
+ if(where==='help'){
+ assistant.hidden=false
+ assistant.firstElementChild.open=true
+ if(job!==undefined){el('job').selectedIndex=job;presetA()}
+ assistant.scrollIntoView({block:'start'})
+ }else if(where==='start')window.scrollTo(0,0)
+ else{
+ el('compareTip').hidden=where!=='compare'
+ el('catalogStart').scrollIntoView({block:'start'})
+ }
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+updateFavorites()
 function route(){
  if(el('sheet').open)el('sheet').close()
  const next=trucks.findIndex(t=>slug(t)===location.hash)
@@ -1772,6 +1891,7 @@ function route(){
  document.title=current<0?originalTitle:'Chevrolet '+trucks[current].modelo+' · Ficha técnica'
  if(current>=0)profile()
  window.scrollTo(0,current>=0?0:priorScroll)
+ if(current<0&&destination){const args=destination;destination=null;goHome(...args)}
 }
 history.scrollRestoration='manual'
 window.addEventListener('hashchange',route)
@@ -1805,12 +1925,13 @@ function draw(){
  el('count').textContent=items.length+' de '+trucks.length+' versiones'
  el('cards').innerHTML=items.map(({t,i})=>{
  const on=selected.has(i)
- return '<article class="'+(on?'chosen':'')+'">'+photo(t)+'<div class="line"><h3>'+t.modelo+'</h3><span>'+t.traccion+'</span></div><dl>'+
+ return '<article class="'+(on?'chosen':'')+'">'+photo(t)+heart(t,i)+'<div class="line"><h3>'+t.modelo+'</h3><span>'+t.traccion+'</span></div><dl>'+
  [['Carga de chasis',kg(t.carga)],['Largo carrozable',mm(t.largo)],['Potencia',t.potencia],['Torque',num(t.torque)+' Nm'],['Cabina',cabin(t)],['Transmisión',t.caja]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
  '</dl><div class="muted">Precio neto desde</div><strong>'+money(t.precio)+' <small>+ IVA</small></strong><div class="actions"><a href="'+slug(t)+'" aria-label="Ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
  }).join('')||(invalid?'<section role=alert>Revisa los filtros. Ingresa valores enteros iguales o mayores que cero.</section>':'<section>No encontramos versiones con esos filtros. Prueba con menos carga o limpia los filtros.</section>')
  el('total').textContent=selected.size+' / 4 elegidos'
  el('chips').innerHTML=[...selected].map(i=>'<button onclick="toggle('+i+')">'+trucks[i].modelo+' ×</button>').join('')
+ if(selected.size>=2)el('compareTip').hidden=true
  el('compare').disabled=selected.size<2
  el('compare').textContent=selected.size<2?'Elige al menos 2':'Comparar '+selected.size+' →'
 }
