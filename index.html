@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es-CL">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chevrolet · Comparador de camiones Chile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -609,7 +609,78 @@ body.printProfile #profile .specPanel[hidden]{display:block!important}
 .ring,.horizonRow .track{display:none}
 .economy section{padding:7px;margin:5px 0}
 .economy h3{font-size:15px}
-}</style></head><body>
+}.mobileDock,.smallJump,#specSelect{display:none}
+@media screen and (max-width:780px){
+html{scroll-padding-bottom:148px;-webkit-text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+main{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+#profile{margin-bottom:calc(168px + env(safe-area-inset-bottom))}
+button,summary,.actions a{touch-action:manipulation}
+body input:not([type=checkbox]),body select,#sheet input:not([type=checkbox]),#sheet select{font-size:16px!important;max-width:100%;min-height:44px}
+#sheet input,#sheet select{scroll-margin-top:165px}
+#rail .find label,#refine label,#params label,#needs label,#sheet .selectors label{min-width:0}
+#needs .filters,.duo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+#rail #more,#menuToggle,#showResults,.switches button,#cards .heart,#tags button,#chips button,.jump button{min-height:44px}
+#cards .heart{width:44px}
+#cards.asList .heart{min-height:40px;width:40px}
+footer{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);left:0;background:var(--navy)}
+footer>div:first-child{width:100%;padding:0;gap:0}
+footer #compare,footer #total{display:none}
+footer #chips:not(:empty){padding:6px 10px 0;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
+footer .mobileDock{display:grid;width:100%;grid-template-columns:1fr 1.1fr 1.55fr 1fr 1.1fr;gap:2px;padding:7px 4px}
+.mobileDock button{border:0;background:transparent;color:white;display:grid;justify-items:center;align-content:center;gap:4px;min-height:54px;padding:2px 0;font-size:clamp(10px,2.7vw,12px)}
+.mobileDock svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#specTabs{display:none}
+#specSelect{display:block;width:100%;margin:0;border:1px solid var(--edge);font-weight:650;background:var(--paper);color:var(--navy)}
+.specWrap{padding:6px 0}
+#profile .specPanel{scroll-margin-top:65px}
+#profile .diagram svg{min-width:520px}
+#profile .diagram{overflow-x:auto}
+#profile .diagram:before{content:"Desliza el esquema para ver todas las medidas →";display:block;font-size:12px;color:var(--muted);margin-bottom:12px}
+#profile .diagram dl{grid-template-columns:1fr 1fr}
+#sheet,#sheet[data-multi=true]{margin:0;width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overscroll-behavior:contain}
+#sheet .top{height:calc(58px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) 10px 6px;z-index:6}
+#sheet .top h2{font-size:16px}
+#sheet .jump{display:none}
+#sheet .smallJump{position:sticky;top:calc(58px + env(safe-area-inset-top));display:grid;grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:4px;background:white;z-index:5;box-shadow:var(--shadow)}
+#sheet .smallJump select{margin:0;min-width:0;width:100%;padding:5px 8px}
+#tableSwitch{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
+#tableSwitch button{font-size:23px;padding:0;background:var(--soft)}
+#sheet .inner :is(#params,#ownership,#decision,#result,#build,#equipError,#wizard),#sheet[data-multi=true] #decision{scroll-margin-top:calc(176px + env(safe-area-inset-top))}
+#sheet .inner{padding:10px 9px 50px}
+#sheet .inner .scroll,#sheet #ownership .scroll{max-height:none;overflow:visible;min-height:0}
+#sheet .scroll table{width:100%;table-layout:fixed}
+#sheet .scroll table :is(th,td),#sheet .scroll table th:first-child{width:auto;min-width:0;max-width:none;padding:10px 6px;font-size:13px;position:static;overflow-wrap:anywhere}
+#sheet .scroll table tr:not(.group)>:first-child{width:45%}#sheet .scroll .group th{width:100%}
+#sheet .scroll table tr:not(.group)>:not(:first-child){display:none}
+#sheet[data-column="0"] .scroll table tr:not(.group)>:nth-child(2){display:table-cell}
+#sheet[data-column="1"] .scroll table tr:not(.group)>:nth-child(3){display:table-cell}
+#sheet[data-column="2"] .scroll table tr:not(.group)>:nth-child(4){display:table-cell}
+#sheet[data-column="3"] .scroll table tr:not(.group)>:nth-child(5){display:table-cell}
+#sheet .scroll tr.group th{padding:0}
+#sheet #result .group button{text-align:left;width:100%;white-space:normal;position:static}
+#sheet .scroll tbody tr:not(.group)>td{text-align:right}
+#sheet .scroll table thead th{background:var(--navy);color:white}
+#sheet .selectors,#sheet .versus{grid-template-columns:1fr}
+#sheet #compareCards .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet .wizardNav{gap:6px}
+#sheet .wizardNav button{padding:9px;font-size:13px}
+#sheet #steps button{min-height:44px}
+#sheet #tinputs input{margin:0}
+#sheet #ownership #advancedT summary{font-size:14px}
+#sheet .inner :is(.stage,.ecoGrid,.economy,.cycle,.ringLayout,.compareTitle){min-width:0}
+#sheet .blueprint>div{min-width:0}
+#sheet .bill>div{flex-wrap:wrap}
+#sheet .bill dd{margin-left:auto}
+#sheet summary{min-height:44px}
+#sheet .barRow{font-size:13px}
+#sheet .smallJump:has(#tableSwitch:not([hidden])):after{content:"‹ › Cambia el modelo en las tablas y el desglose TCO.";font-size:11px;color:var(--muted)}
+#sheet[data-multi=true] .inner :is(#decision,#wizard,#result,#ownership){scroll-margin-top:calc(195px + env(safe-area-inset-top))}
+@media(min-width:560px){#sheet[data-multi=true] .smallJump{grid-template-columns:1fr 1.4fr}#sheet .smallJump:after{grid-column:1/-1}}
+@media(max-width:380px){#needs .filters,#sheet #params .duo,#sheet #ownership #tform .filters{grid-template-columns:minmax(0,1fr)}#sheet .indicators{grid-template-columns:1fr}#sheet .inner{padding-inline:6px}#sheet #params{padding:10px}.bar .switches button{font-size:11px}}
+@media(max-height:520px){#sheet .smallJump{position:static}#sheet .inner :is(#decision,#wizard,#result,#ownership),#sheet[data-multi=true] .inner :is(#decision,#wizard,#result,#ownership){scroll-margin-top:72px}footer .mobileDock button{min-height:42px}footer .mobileDock svg{display:none}}
+}
+</style></head><body>
 <nav aria-label="Principal"><a class="brand" href="#inicio" onclick="event.preventDefault();goHome('start')"><b>CAMIONES <i>/</i> CHILE</b></a>
 <button id="menuToggle" aria-expanded="false" aria-controls="navLinks" onclick="menu(!el('navLinks').classList.contains('shown'))">Menú ☰</button>
 <div id="navLinks"><button onclick="goHome('start')">Inicio</button><button onclick="goHome('catalog')">Catálogo</button><button onclick="compareNow()">Comparar</button><button onclick="choose('equip')">Configurar</button><button onclick="choose('tco')">Calculadora TCO</button><button id="favLink" onclick="choose('fav')">♡ Favoritos</button></div></nav>
@@ -666,8 +737,16 @@ body.printProfile #profile .specPanel[hidden]{display:block!important}
 <p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
 <div class="grid" id="cards"></div></div></div>
 <p>Precios referenciales de chasis cabina en CLP, diciembre de 2026. El selector aplica al catálogo y su presupuesto. IVA del 19 %. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><dialog id="zoom" aria-labelledby="zoomName"><div id="zoomContent"></div></dialog><div id="profile" hidden></div>
-<footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div></footer>
-<dialog id="sheet"><div class="line top"><h2 id="heading"></h2><button onclick="el('sheet').close()">Cerrar ×</button></div><div class="jump noprint"><button onclick="jumpTo('params')">Equipamiento</button><button onclick="jumpTo('build')">Resumen</button><button onclick="jumpTo('ownership')">Costo total</button><button id="goCompare" onclick="jumpTo('decision')">Comparación</button><button onclick="jumpTo('result')">Tabla técnica</button></div><div class="inner">
+<footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div><div class="mobileDock" role="navigation" aria-label="Accesos rápidos">
+<button onclick="goHome('start')"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Inicio</button>
+<button onclick="goHome('catalog')"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Catálogo</button>
+<button class="gold" onclick="compareNow()"><svg viewBox="0 0 24 24"><path d="M3 5h7v14H3zM14 5h7v14h-7z"/></svg><span aria-live="polite" id="dockCount">Comparar</span></button>
+<button onclick="choose('equip')"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-8 0v6"/></svg>Equipar</button>
+<button onclick="choose('fav')"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 6c5-6 14-1 9 6Z"/></svg>Favoritos</button>
+</div></footer>
+<dialog id="sheet"><div class="line top"><h2 id="heading"></h2><button onclick="el('sheet').close()">Cerrar ×</button></div><div class="jump noprint"><button onclick="jumpTo('params')">Equipamiento</button><button onclick="jumpTo('build')">Resumen</button><button onclick="jumpTo('ownership')">Costo total</button><button id="goCompare" onclick="jumpTo('decision')">Comparación</button><button onclick="jumpTo('result')">Tabla técnica</button></div><div class="smallJump noprint">
+<select aria-label="Ir a sección" id="sectionNav" onchange="if(this.value)jumpTo(this.value);this.value=''"><option value="">Ir a sección…</option><option id="jumpCompare" value="decision">Comparación</option><option value="params">Equipamiento</option><option value="build">Revisión</option><option value="ownership">Costo total</option><option value="result">Tabla técnica</option></select>
+<div id="tableSwitch"><button aria-label="Modelo anterior en las tablas" onclick="changeColumn(-1)">‹</button><select aria-label="Modelo de las tablas y del desglose TCO" id="tableModel" onchange="changeColumn(0,+this.value)"></select><button aria-label="Modelo siguiente en las tablas" onclick="changeColumn(1)">›</button></div></div><div class="inner">
 <div id="decision"><div class="compareTitle"><h2>Comparación de versiones</h2><button class="noprint" id="sharePick" onclick="shareModels()">Copiar enlace de modelos</button></div><p class="noprint">El enlace abre los modelos en esta página con los valores iniciales. No incluye los ajustes de tu simulación.</p><p id="scenario"></p><div id="compareCards"></div><div class="selectors"><label>Prioridad para elegir<select id="priority"><option value="buy">Menor inversión inicial</option><option value="total">Menor compra + mantenciones a 100.000 km</option><option value="capacity">Mayor carga disponible</option><option value="unit">Menor inversión por kg disponible</option><option value="service">Menor costo de mantenciones</option></select></label><label>Versión de referencia<select id="reference" onchange="compareView()"></select></label><label>Gráfico<select id="metric" onchange="compareView()"><option value="0">Compra neta equipada</option><option value="1">Carga disponible</option><option value="2">Máximo carrozable</option><option value="3">Mantenciones a 100.000 km</option><option value="4">Compra + mantenciones</option><option value="5">Potencia</option><option value="6">Torque</option></select></label></div><div id="verdict" role="status"></div><div id="bars"></div><div id="tradeoffs"></div><p>Los gráficos muestran todas las versiones, incluso las que no cumplen. Las diferencias se calculan frente a la base elegida. Las cifras de compra y mantención son netas y no incluyen costos de operación.</p></div><div id="wizard">
 <div class="wizardHead"><small>CONFIGURADOR CHEVROLET</small><h2 id="wizardTitle" tabindex="-1">Configura tu camión</h2></div>
 <div id="steps" class="noprint" aria-label="Pasos de configuración"><button id="step0" onclick="goStep(0)">Carrocería</button><button id="step1" onclick="goStep(1)">Medidas y base</button><button id="step2" onclick="goStep(2)">Terminaciones</button><button id="step3" onclick="goStep(3)">Accesorios</button><button id="step4" onclick="goStep(4)">Revisión</button></div>
@@ -2121,12 +2200,14 @@ function maintenance(t){
  <p>Valores de lista sin descuentos ni reparaciones adicionales. No se suman al precio de compra. Las variantes de cabina y batalla utilizan la pauta de su modelo y transmisión.</p></section>`
 }
 function selectSpec(index,focus=false){
+ el('specSelect').value=String(index)
  const tabs=el('specTabs').querySelectorAll('button')
  tabs.forEach((tab,i)=>{
   tab.setAttribute('aria-selected',String(index===i))
   tab.tabIndex=index===i?0:-1
   el('panel'+i).hidden=index!==i
  })
+ if(el('specSelect').offsetWidth){el('panel'+index).scrollIntoView({block:'start'});return}
  if(focus)tabs[index].focus({preventScroll:true})
  tabs[index].scrollIntoView({block:'nearest',inline:'nearest'})
  if(el('specTabs').getBoundingClientRect().top<15)el('panel'+index).scrollIntoView({block:'start'})
@@ -2159,7 +2240,7 @@ function specSections(t,data){
  ['Costos',block('Compra y mantenciones a 100.000 km',stats([['Chasis neto',money(t.precio)],['Mantenciones netas',money(costTotal(t))],['Suma neta',money(t.precio+costTotal(t))],['Suma con IVA',money(gross(t.precio+costTotal(t)))]])+'<p>Valores de referencia sin carrocería, accesorios, flete ni gastos de operación. Para incluir consumo, depreciación y otros gastos, configura tu escenario.</p><button class="gold" onclick="openSheet([current]);jumpTo(&quot;ownership&quot;)">Simular costos a 1, 3 y 5 años</button>')],
  ['Documentos',block('Ficha del camión',docs+'<button onclick="window.print()">Imprimir ficha completa / Guardar PDF</button>')]
  ]
- return '<div class="specWrap noprint"><div id="specTabs" role="tablist" aria-label="Ficha del camión">'+panels.map(([name],i)=>'<button role="tab" id="spec'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" aria-controls="panel'+i+'" onclick="selectSpec('+i+')" onkeydown="specKey(event,'+i+')">'+name+'</button>').join('')+'</div></div>'+
+ return '<div class="specWrap noprint"><select aria-label="Sección de la ficha" id="specSelect" onchange="selectSpec(+this.value)">'+panels.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select><div id="specTabs" role="tablist" aria-label="Ficha del camión">'+panels.map(([name],i)=>'<button role="tab" id="spec'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" aria-controls="panel'+i+'" onclick="selectSpec('+i+')" onkeydown="specKey(event,'+i+')">'+name+'</button>').join('')+'</div></div>'+
  panels.map(([name,html],i)=>'<div class="specPanel" role="tabpanel" tabindex="0" id="panel'+i+'" aria-labelledby="spec'+i+'" '+(i?'hidden':'')+'>'+html+'</div>').join('')+
  '<p>— Sin dato confirmado. MT = manual · AMT = automatizada · AT = automática. Valida las dimensiones y cargas por eje antes de instalar el equipo.</p>'+
  '<div class="similar noprint"><h2>Otras versiones por capacidad de carga</h2><div>'+alternatives.map(x=>'<a href="'+slug(x)+'">'+photo(x,'card')+'<b>'+x.modelo+'</b><span>'+kg(x.carga)+' de chasis</span><strong>'+money(x.precio)+' + IVA</strong></a>').join('')+'</div></div>'
@@ -2345,6 +2426,7 @@ function draw(){
  [['Carga de chasis',kg(t.carga)],['Largo carrozable',mm(t.largo)],['Potencia',t.potencia],['Torque',num(t.torque)+' Nm'],['Cabina',cabin(t)],['Transmisión',t.caja]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
  '</dl>'+displayPrice(t)+'<div class="actions"><a href="'+slug(t)+'" aria-label="Ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
  }).join('')||(invalid?'<section role=alert>Revisa los filtros. Ingresa valores enteros iguales o mayores que cero.</section>':'<section>No encontramos versiones con esos filtros. Prueba con menos carga o limpia los filtros.</section>')
+ el('dockCount').textContent='Comparar'+(selected.size?' ('+selected.size+')':'')
  el('total').textContent=selected.size+' / 4 elegidos'
  el('chips').innerHTML=[...selected].map(i=>'<button onclick="toggle('+i+')">'+trucks[i].modelo+' ×</button>').join('')
  if(selected.size>=2)el('compareTip').hidden=true
@@ -2422,7 +2504,7 @@ function dashboard(calc,years,report,best){
 }
 function refreshT(cost,report){
  const out=el('tout')
- if(!el('tform').checkValidity()){if(el('tinputs').querySelector(':invalid'))el('advancedT').open=true;out.textContent='Revisa los valores del TCO. El kilometraje, rendimiento y vida útil deben ser positivos.';return}
+ if(!el('tform').checkValidity()){const bad=el('tinputs').querySelector(':invalid');if(bad)el('advancedT').open=true;out.textContent=(bad?'Revisa los supuestos de '+list[+bad.dataset.index].modelo+'. ':'')+'Revisa los valores del TCO. El kilometraje, rendimiento y vida útil deben ser positivos.';return}
  const years=+el('yearsT').value
  const calc=(t,y)=>calculateT(t,valuesT.get(t),y,+el('distanceT').value,+el('dieselT').value,+el('ureaT').value,cost)
  const eligible=report.eligible
@@ -2440,6 +2522,7 @@ function refreshT(cost,report){
  row('Diferencia con el menor TCO válido',(t,r)=>eligible.includes(t)?money(r.total-low):'—')+'</tbody></table></div><p>* Incluye mantenciones proyectadas sobre 100.000 km. Los totales de cada horizonte son independientes. No sumes compra y depreciación.</p>'
 }
 el('tform').oninput=e=>{
+ if(e.target.id==='focusT'&&el('tableModel').offsetWidth)changeColumn(0,+e.target.value)
  const {key,index}=e.target.dataset
  if(key)valuesT.get(list[+index])[key]=e.target.value
  checkPrint()
@@ -2456,7 +2539,24 @@ function foldTable(id,b){
  b.setAttribute('aria-expanded',String(!folded.has(id)))
  el(id).className=folded.has(id)?'folded':''
 }
+let visibleModel=0
+function changeColumn(offset,index=visibleModel){
+ visibleModel=(index+offset+list.length)%list.length
+ el('sheet').setAttribute('data-column',String(visibleModel))
+ el('tableModel').value=String(visibleModel)
+ if(el('tableModel').offsetWidth&&+el('focusT').value!==visibleModel){
+  el('focusT').value=String(visibleModel)
+  if(latestReport&&el('sheet').open)refreshT(latestReport.cost,latestReport.report)
+ }
+}
+function initMobile(){
+ el('jumpCompare').hidden=list.length===1
+ el('tableSwitch').hidden=list.length===1
+ el('tableModel').innerHTML=list.map((t,i)=>'<option value="'+i+'">'+(i+1)+'/'+list.length+' · '+t.modelo+'</option>').join('')
+ changeColumn(0,0)
+}
 function initCompare(){
+ initMobile()
  folded.clear()
  const multi=list.length>1
  el('sheet').setAttribute('data-multi',String(multi))
