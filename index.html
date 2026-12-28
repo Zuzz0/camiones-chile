@@ -30,7 +30,22 @@
 <nav><b>CAMIONES / CHILE</b><span>DEMO INDEPENDIENTE &nbsp; · &nbsp; DICIEMBRE 2026</span></nav>
 <div id="listing"><header><div><div><small>CHEVROLET &nbsp; / &nbsp; EURO VI &nbsp; · &nbsp; PROTOTIPO INDEPENDIENTE</small><h1>Encuentra tu chasis cabina</h1><p>Elige hasta cuatro versiones y prueba la misma carrocería en cada una.</p></div>
 <svg viewBox="0 0 350 126" aria-label="Esquema de un chasis cabina" role="img"><g fill="none" stroke="#c2d3e3" stroke-width="2"><path d="M14 90V55L30 14Q32 10 40 10H99V91H83Q62 55 39 91Z M25 54L38 19H80V54ZM86 60H74M100 82H330V92H100M125 94v12h54V94M195 94v12h26V94M232 92q24-44 54 0"/><path stroke="#ffc449" d="M106 70V18m0 8h223m0-8v52M111 22l-5 4 5 4m213-8 5 4-5 4"/><circle cx="61" cy="96" r="18"/><circle cx="61" cy="96" r="7"/><circle cx="259" cy="96" r="18"/><circle cx="259" cy="96" r="7"/><path stroke="#657b92" d="M3 115h340"/></g></svg></div></header>
-<main><section class="filters">
+<main><section id="assistant"><details><summary style="font-size:18px">¿Qué camión necesito? · Asistente de compra</summary>
+<p>Compara las 17 versiones según tu operación. El presupuesto corresponde al camión equipado sin IVA. Los valores de carrocería son ejemplos editables. Incluye los accesorios en su peso y precio.</p>
+<form id="needs" onsubmit="return false"><div class="filters">
+<label>Tipo de trabajo<select id="job"></select></label>
+<label>Mercadería (kg)<input id="cargoA" required type="number" min="1" max="100000" value="2400"></label>
+<label>Ocupantes y extras (kg)<input id="passA" required type="number" min="0" max="5000" value="80"></label>
+<label>Peso de carrocería (kg)<input id="massA" required type="number" max="100000"></label>
+<label>Largo exterior (mm)<input id="lenA" type="number" required max="30000"></label>
+<label>Carrocería neta ($)<input id="costA" required type="number" min="0" max="1000000000"></label>
+<label>Presupuesto neto ($)<input id="limitA" type="number" min="1" placeholder="Sin límite"></label>
+<label>Tracción<select id="axA"><option value="">Cualquiera</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label>
+<label>Transmisión<select id="gearA"><option value="">Cualquiera</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label>
+<label>Cabina<select id="cabA"><option value="">Cualquiera</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label>
+<label>Prioridad<select id="rankA"></select></label>
+</div><p>Al cambiar el trabajo se restablecen las cifras del equipo. El cálculo verifica peso y largo. Ancho, altura, montaje y cargas por eje requieren validación técnica.</p></form>
+<div id="answers" aria-live="polite"></div></details></section><section class="filters">
 <label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label>
 <label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label>
 <label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label>
@@ -1673,6 +1688,61 @@ el('bodyType').onchange=equipment
 el('params').oninput=e=>{if(e.target.id!=='bodyType')render()}
 el('diff').onchange=render
 el('priority').onchange=()=>{render();el('result').scrollTop=0}
+function shortlist(q){
+ const ok=[],review=[],over=[]
+ let fit=0,heavy=0,long=0
+ for(const [id,t] of trucks.entries()){
+ if((q.cab&&cabin(t)!==q.cab)||(q.ax&&q.ax!==t.traccion)||!t.caja.startsWith(q.gear))continue
+ fit++
+ const cap=t.carga-q.mass-q.people,margin=cap-q.cargo,price=t.precio+q.cost
+ if(margin<0){heavy++;continue}
+ if(q.len&&t.largo!=null&&q.len>t.largo){long++;continue}
+ if(q.budget&&price>q.budget){over.push(price);continue}
+ const range=ranges[t.modelo.toUpperCase()]?.[q.job]
+ const score={buy:price,total:price+costTotal(t),capacity:-cap,unit:price/cap,service:costTotal(t)}[q.rank]
+ const item={id,t,price,cap,margin,score}
+ if(q.job&&(!t.largo||!range||q.len<range[0]||q.len>range[1])){
+ item.reason=!t.largo?'largo máximo sin confirmar':!range?'sin referencia para este equipo':'rango sugerido '+num(range[0])+'–'+mm(range[1])
+ review.push(item)
+ }else ok.push(item)
+ }
+ const order=(a,b)=>a.score-b.score||a.price-b.price
+ return {ok:ok.sort(order),review:review.sort(order),over,fit,heavy,long}
+}
+let picks=[]
+function presetA(){
+ const i=el('job').selectedIndex,b=bodies[i]
+ for(const [key,j] of [['massA',4],['lenA',1],['costA',5]]){
+ const input=el(key);input.readOnly=!i;input.min=i&&j!==5?1:0;input.value=i===4?'':b[j]
+ }
+ recommend()
+}
+function recommend(){
+ const out=el('answers'),v=id=>el(id).value
+ picks=[]
+ if(!el('needs').checkValidity()){out.textContent='Completa los valores requeridos. Usa kilos, milímetros y pesos enteros.';return}
+ const q={job:el('job').selectedIndex,cargo:+v('cargoA'),people:+v('passA'),mass:+v('massA'),len:+v('lenA'),cost:+v('costA'),budget:+v('limitA'),ax:v('axA'),gear:v('gearA'),cab:v('cabA'),rank:v('rankA')}
+ const {ok,review,over,fit,heavy,long}=shortlist(q)
+ picks=ok.slice(0,3).map(x=>x.id)
+ const cards=ok.slice(0,3).map(({t,price,margin,cap},i)=>'<article><small>'+(i===0?'PRIMERA OPCIÓN':'ALTERNATIVA '+(i+1))+'</small><h3>'+t.modelo+'</h3><p>'+t.traccion+' · '+t.caja+' · Cabina '+cabin(t)+'</p><b>'+money(price)+' neto</b><p>'+kg(cap)+' disponibles · '+kg(margin)+' de margen'+(q.len?'<br>'+num(t.largo-q.len)+' mm de margen de largo':'')+'</p><p>Mantenciones a 100.000 km · '+money(costTotal(t))+' netos<br>Compra + mantenciones · '+money(price+costTotal(t))+' netos<br>Compra por kg disponible · '+money(Math.round(price/cap))+'</p><a href="'+slug(t)+'">Ver ficha ↗</a></article>').join('')
+ out.innerHTML='<h3>'+(ok.length?ok.length+' de 17 versiones cumplen los criterios':'Sin coincidencias confirmadas')+'</h3><p>'+(fit?'Descartes sucesivos por peso ('+heavy+'), largo ('+long+') y presupuesto ('+over.length+').':'Prueba otra combinación de tracción, transmisión o cabina.')+(over.length&&!ok.length?' La opción más barata que supera tu presupuesto requiere '+money(Math.min(...over)-q.budget)+' adicionales, antes de validar la carrocería.':'')+'</p>'+
+ (cards?'<p>Orden según la prioridad elegida. En empate se prioriza el menor precio de compra.</p><div class="grid">'+cards+'</div><p><button class="gold" onclick="usePicks()">'+(picks.length>1?'Comparar las '+picks.length+' opciones':'Configurar esta opción')+'</button></p><p>Se cargará esta simulación en el configurador, reemplazando los accesorios anteriores. Revisa el ancho y alto de ejemplo.</p>':'')+
+ (review.length?'<details><summary>Requieren revisión del carrocero ('+review.length+')</summary>'+review.map(({t,reason})=>'<p><a href="'+slug(t)+'">'+t.modelo+'</a> · '+reason+'</p>').join('')+'</details>':'')
+}
+function usePicks(){
+ if(!picks.length)return
+ el('bodyType').selectedIndex=el('job').selectedIndex
+ equipment()
+ for(const [k,v] of Object.entries({goal:'cargoA',people:'passA',weight:'massA',length:'lenA',cost:'costA'}))el(k).value=el(v).value
+ el('priority').value=el('rankA').value
+ openSheet(picks)
+}
+el('job').innerHTML=bodies.map(b=>'<option>'+b[0]+'</option>').join('')
+el('rankA').innerHTML=el('priority').innerHTML
+el('job').selectedIndex=1
+el('job').onchange=presetA
+el('needs').oninput=e=>{if(e.target.id!=='job')recommend()}
+presetA()
 list=[trucks[0]]
 equipment()
 draw()
