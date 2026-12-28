@@ -31,7 +31,7 @@ body{--navy:#10243b;--gold:#ffbf32;background:#f2f5f8;color:#10243b;font-family:
 nav{min-height:70px}nav b{font-size:17px;letter-spacing:-.45px}nav i{color:#c57a00}nav b:before{background:#ffb91e;box-shadow:8px 0 #142b45;width:6px;margin-right:16px}nav span{margin-left:auto;font-size:10px;color:#526479}nav button{margin-left:16px;background:var(--navy);color:white}
 header{background:linear-gradient(110deg,#0c1c30,#193a59);overflow:hidden}header>div{padding:6px 0 34px;flex-wrap:nowrap}header svg{width:45%;display:block}header small{letter-spacing:2px}header p{font-size:16px;line-height:1.5}h1{letter-spacing:-2px;font-weight:800}
 section,article,dialog{border-radius:12px;box-shadow:0 4px 14px #122b4710}
-main>#assistant:not(:has(details[open])){display:none}
+
 main>.filters{grid-template-columns:1.3fr repeat(3,1fr) auto;align-items:end;padding:18px;gap:16px;margin-bottom:25px}
 main>.filters:not(.expanded)>label:nth-of-type(n+5){display:none}
 #more{height:46px;background:#edf3f9;border-color:#d1dce6}#more[aria-expanded=true]{background:var(--navy);color:white}
@@ -155,8 +155,39 @@ header:has(.scene.ready)>div{display:block;padding:22px 0 155px}
 #sheet input:not([type=checkbox]),#sheet select{padding:8px 5px}
 #sheet .blueprint{padding:10px}
 }
-}</style></head><body>
-<nav><b>CAMIONES <i>/</i> CHILE</b><span>CATÁLOGO INDEPENDIENTE · DIC 2026</span><button onclick="if(current>=0)location.hash='catalogo';setTimeout(()=>{el('assistant').firstElementChild.open=true;el('assistant').scrollIntoView()},80)">Asistente de compra ↗</button></nav>
+}@media screen{
+#equipError,#error:not(:empty){background:#fff0df;color:#803500;padding:12px;border-left:4px solid #bc5000;margin-bottom:10px}
+input:invalid:not(:disabled){border:2px solid #b54418;background:#fff7f2}
+#sheet .jump{position:sticky;top:68px;z-index:2}
+#sheet .top{height:68px}
+#sheet .inner :is(#params,#ownership,#decision,#result,#build,#equipError){scroll-margin-top:132px}
+#sheet .inner{min-width:0}
+#sheet .scroll{max-height:calc(90dvh - 145px)}
+#sheet .scroll table{min-width:100%}
+#sheet .scroll tbody th{z-index:1}
+#sheet .scroll thead th{z-index:2}
+#sheet .scroll thead th:first-child{z-index:3}
+#sheet .quick>div,.filters>label,#answers article,#params>*{min-width:0}
+#sheet .top h2{line-height:1.15}
+#sheet .top button{white-space:nowrap}
+#sheet #extraList input[type=number]{width:100%}
+#answers,#profile,#sheet{overflow-wrap:anywhere}
+#profile .services table{table-layout:fixed}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:780px){#chips{min-width:0;max-width:100%}footer>div{flex-wrap:wrap}#sheet .jump{gap:4px}#sheet .jump button{padding:8px;font-size:12px}#sheet .top h2{font-size:16px}#sheet .scroll td{min-width:135px}#sheet #ownership{padding:7px}#sheet #tinputs input{min-width:0;width:100%}#profile .services :is(th,td){padding-inline:2px;font-size:12px}#profile .services th:first-child{width:22%}}
+@media(max-height:540px){#sheet .jump{position:static}#sheet .scroll{max-height:68vh}#sheet .inner :is(#params,#ownership,#decision,#result,#build,#equipError){scroll-margin-top:75px}}
+}
+@media print{
+#sheet[open]{position:static!important;inset:auto;width:100%;max-height:none!important;height:auto;overflow:visible!important}
+#sheet .scroll,#sheet .inner{overflow:visible!important;max-height:none!important;padding:0}
+#sheet table{table-layout:fixed}#sheet td,#sheet th{overflow-wrap:anywhere}#sheet thead{display:table-header-group}
+#sheet thead th,#profile thead th{background:white;color:black}
+#sheet .quick>div,#profile .diagram,#profile .services{break-inside:avoid}
+#sheet input,#sheet select{max-width:100%;width:100%;min-width:0;font-size:10px}
+#profile .services th:first-child{width:27%}
+}
+</style></head><body>
+<nav><b>CAMIONES <i>/</i> CHILE</b><span>CATÁLOGO INDEPENDIENTE · DIC 2026</span><button onclick="if(current>=0)location.hash='catalogo';setTimeout(()=>{el('assistant').hidden=false;el('assistant').firstElementChild.open=true;el('assistant').scrollIntoView()},80)">Asistente de compra ↗</button></nav>
 <div id="listing"><header><img class="scene" alt="" referrerpolicy="no-referrer" src="https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvr-euro-vi/mh/masthead-fvr-euro-desktop.jpg?imwidth=1200" onload="this.classList.add('ready')" onerror="this.hidden=true"><div><div><small>CHEVROLET　 /　 EURO VI</small><h1>Compara camiones</h1><p>Elige hasta cuatro chasis cabina para comparar carga,<br> equipamiento y costos de operación.</p></div>
 <svg viewBox="0 0 520 206" aria-hidden="true">
 <defs>
@@ -180,7 +211,7 @@ header:has(.scene.ready)>div{display:block;padding:22px 0 155px}
 <path fill="#a8baca" d="M34 134H75L69 154H34Z"/><path fill="white" d="M39 117H56L52 133H39Z"/>
 <path stroke="#ffb419" stroke-width="5" d="M47 114H57M466 139H477"/>
 <use href="#rim" x="106" y="151"/><use href="#rim" x="382" y="151"/></g></svg></div></header>
-<main><section id="assistant"><details><summary style="font-size:18px">¿Qué camión necesito? · Asistente de compra</summary>
+<main><section id="assistant" hidden><details><summary style="font-size:18px">¿Qué camión necesito? · Asistente de compra</summary>
 <p>Compara las 17 versiones según tu operación. El presupuesto corresponde al camión equipado sin IVA. Los valores de carrocería son ejemplos editables. Incluye los accesorios en su peso y precio.</p>
 <form id="needs" onsubmit="return false"><div class="filters">
 <label>Tipo de trabajo<select id="job"></select></label>
@@ -195,12 +226,12 @@ header:has(.scene.ready)>div{display:block;padding:22px 0 155px}
 <label>Cabina<select id="cabA"><option value="">Cualquiera</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label>
 <label>Prioridad<select id="rankA"></select></label>
 </div><p>Al cambiar el trabajo se restablecen las cifras del equipo. El cálculo verifica peso y largo. Ancho, altura, montaje y cargas por eje requieren validación técnica.</p></form>
-<div id="answers" aria-live="polite"></div></details></section><section class="filters"><label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label><label>Carga mínima (kg)<input type="number" id="min" min="0" placeholder="Sin mínimo"></label><label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label><label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label><button id="more" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.parentNode.classList.toggle('expanded'));this.textContent=this.parentNode.classList.contains('expanded')?'Menos filtros −':'Más filtros +'">Más filtros +</button><label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label><label>Presupuesto neto de chasis ($)<input type="number" min="0" id="budget" placeholder="Sin máximo"></label><label>Largo carrozable mín. (mm)<input id="bodyMin" type="number" min="0" placeholder="Sin mínimo"></label><label>Potencia mínima (CV)<input type="number" min="0" id="power" placeholder="Sin mínimo"></label><label>Cabina<select id="cab"><option value="">Todas</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label><label>Familia<select id="family"><option value="">Todas</option></select></label></section><p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
+<div id="answers" aria-live="polite"></div></details></section><section class="filters"><label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label><label>Carga mínima (kg)<input type="number" id="min" min="0" placeholder="Sin mínimo"></label><label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label><label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label><button id="more" aria-expanded="false" onclick="updateMore(true)">Más filtros +</button><label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label><label>Presupuesto neto de chasis ($)<input type="number" min="0" id="budget" placeholder="Sin máximo"></label><label>Largo carrozable mín. (mm)<input id="bodyMin" type="number" min="0" placeholder="Sin mínimo"></label><label>Potencia mínima (CV)<input type="number" min="0" id="power" placeholder="Sin mínimo"></label><label>Cabina<select id="cab"><option value="">Todas</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label><label>Familia<select id="family"><option value="">Todas</option></select></label></section><p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
 <div id="catalog"><div class="line"><h2 id="count" aria-live="polite"></h2><button onclick="resetFilters()">Limpiar filtros</button></div><div class="grid" id="cards"></div></div>
 <p>Precios netos de referencia en CLP, diciembre de 2026. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><div id="profile" hidden></div>
 <footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div></footer>
 <dialog id="sheet"><div class="line top"><h2 id="heading"></h2><button onclick="el('sheet').close()">Cerrar ×</button></div><div class="jump noprint"><button onclick="jumpTo('params')">Equipamiento</button><button onclick="jumpTo('build')">Resumen</button><button onclick="jumpTo('ownership')">Costo total</button><button onclick="jumpTo('result')">Tabla técnica</button></div><div class="inner">
-<form id="params" onsubmit="return false">
+<div id="equipError" role="alert" hidden></div><form id="params" onsubmit="return false">
 <label>Carrocería<select id="bodyType"></select></label>
 <label>Mercadería (kg)<input id="goal" type="number" value="2500" min="0" max="100000" required></label>
 <label>Ocupantes y otros pesos (kg)<input id="people" type="number" value="0" min="0" max="5000" required></label>
@@ -215,7 +246,7 @@ header:has(.scene.ready)>div{display:block;padding:22px 0 155px}
 </form>
 <p>Simulación con ejemplos editables, sin valor de cotización. Las medidas no recalculan el precio ni el peso base. Actualiza ambos según el carrocero. Los materiales, terminaciones y accesorios suman los adicionales indicados. Al cambiar de carrocería se reinicia el equipo.</p>
 <div id="build"></div>
-<details id="ownership" style="scroll-margin-top:95px"><summary>Calcular costo total de propiedad (TCO) · 1, 3 y 5 años</summary>
+<details id="ownership"><summary>Calcular costo total de propiedad (TCO) · 1, 3 y 5 años</summary>
 <p>Escenario de ejemplo en pesos chilenos netos de IVA y sin inflación. Ajusta las cifras a tu operación. Los consumos y valores de reventa son supuestos, no datos de fábrica. Cada versión conserva sus ajustes mientras sigas en esta página.</p>
 <form id="tform" onsubmit="return false"><div class="filters">
 <label>Km por mes<input type="number" required min="1" max="50000" id="distanceT" value="3000"></label>
@@ -224,7 +255,7 @@ header:has(.scene.ready)>div{display:block;padding:22px 0 155px}
 <label>Ver desglose a<select id="yearsT"><option value="1">1 año</option><option value="3" selected>3 años</option><option value="5">5 años</option></select></label></div>
 <div class="scroll"><table><thead id="tcols"></thead><tbody id="tinputs"></tbody></table></div></form>
 <p>La compra incluye la carrocería y los accesorios actuales. La depreciación se calcula restando la reventa a la compra. El gasto en neumáticos se prorratea por km. Desde los 100.000 km se usa la tarifa adicional editable, inicialmente igual al promedio de la pauta de los primeros 100.000 km. No incluye intereses, chofer, peajes, reparaciones imprevistas ni tiempo detenido.</p>
-<div id="tout" aria-live="polite"></div></details><div class="line noprint"><label id="diffLabel"><input id="diff" type="checkbox"> Solo diferencias</label><button id="print" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+<div id="tout" aria-live="polite"></div></details><div class="line noprint"><label id="diffLabel"><input id="diff" type="checkbox"> Solo diferencias</label><span class="warn" id="printIssue" role="status"></span><button id="print" onclick="window.print()">Imprimir / Guardar PDF</button></div>
 <div id="decision"><label>Prioridad para elegir<select id="priority"><option value="buy">Menor inversión inicial</option><option value="total">Menor compra + mantenciones a 100.000 km</option><option value="capacity">Mayor carga disponible</option><option value="unit">Menor inversión por kg disponible</option><option value="service">Menor costo de mantenciones</option></select></label><div id="verdict" role="status"></div></div><p id="error" role="alert"></p><div class="scroll" id="result"></div>
 <p>— Sin dato verificado. MT = manual · AMT = automatizada · AT = automática. Precios netos desde, diciembre de 2026. Confirma las dimensiones con el carrocero y la marca.</p></div></dialog>
 <script>const trucks = [
@@ -1433,6 +1464,7 @@ function photo(t,mode='card'){
 }
 function jumpTo(id){
  const target=el(id)
+ if(!el('params').checkValidity()){el('equipError').scrollIntoView({block:'start'});return}
  if(id==='ownership')target.open=true
  target.scrollIntoView({block:'start'})
 }
@@ -1613,10 +1645,10 @@ function profile(){
  <section><div class="photoBlock">${photo(t,"detail")}</div><div class="muted">CHASIS CABINA · EURO VI · CHILE</div>
  <h1>Chevrolet ${t.modelo}</h1>
  <div>Cabina ${cabin(t).toLowerCase()} · ${t.traccion} · ${t.caja}</div>
- <dl><div><dt>Carga de chasis</dt><dd>${kg(t.carga)}</dd></div><div><dt>Largo carrozable</dt><dd>${mm(t.largo)}</dd></div><div><dt>Precio neto desde</dt><dd>${money(t.precio)}</dd></div><div><dt>Con IVA desde</dt><dd>${money(Math.round(t.precio*1.19))}</dd></div></dl>
+ <dl><div><dt>Carga de chasis</dt><dd>${kg(t.carga)}</dd></div><div><dt>Largo carrozable</dt><dd>${mm(t.largo)}</dd></div><div><dt>Precio neto desde</dt><dd>${money(t.precio)}</dd></div><div><dt>Con IVA desde</dt><dd>${money(gross(t.precio))}</dd></div></dl>
  <p>Precios de referencia de diciembre de 2026, sin carrocería ni flete. Confirma disponibilidad y condiciones con el concesionario.</p>
  ${t.nota?'<p class="warn">'+t.nota+'</p>':''}
- <div class="actions"><button class="gold" onclick="openSheet([current])">Configurar equipo</button><button onclick="openSheet([current]);el('ownership').open=true;el('ownership').scrollIntoView({block:'center'})">Calcular TCO</button>
+ <div class="actions"><button class="gold" onclick="openSheet([current])">Configurar equipo</button><button onclick="openSheet([current]);jumpTo('ownership')">Calcular TCO</button>
  <button id="addModel" onclick="toggle(current)"></button>
  <button onclick="copyLink(this)">Copiar enlace</button>
  <a href="https://wa.me/?text=${encodeURIComponent('Chevrolet '+t.modelo+' · '+url)}" target="_blank" rel="noopener">WhatsApp ↗</a></div>
@@ -1655,16 +1687,26 @@ window.onafterprint=()=>document.body.classList.remove('printProfile')
 
 let list=[]
 function matching(){
- const term=el('q').value.toUpperCase().replace(/\s/g,''),order=el('sort').value
- return trucks.map((t,i)=>({t,i})).filter(({t})=>t.modelo.toUpperCase().replace(/\s/g,'').includes(term)&&t.caja.startsWith(el('box').value)&&(!el('drive').value||t.traccion===el('drive').value)&&t.carga>=Number(el('min').value)
+ const normalize=v=>v.toUpperCase().replace(/CHEVROLET|[\s-]/g,''),term=normalize(el('q').value),order=el('sort').value
+ return trucks.map((t,i)=>({t,i})).filter(({t})=>normalize(t.modelo).includes(term)&&t.caja.startsWith(el('box').value)&&(!el('drive').value||t.traccion===el('drive').value)&&t.carga>=Number(el('min').value)
  &&(!el('budget').value||t.precio<=Number(el('budget').value))
  &&(+el('bodyMin').value<=0||t.largo>=+el('bodyMin').value)
  &&parseInt(t.potencia)>=+el('power').value
  &&(!el('cab').value||el('cab').value===cabin(t))
  &&(!el('family').value||el('family').value===family(t))).sort((a,b)=>(order==='carga'?-1:1)*(a.t[order]-b.t[order]))
 }
+function updateMore(toggle=false){
+ const button=el('more'),panel=button.parentNode
+ if(toggle)panel.classList.toggle('expanded')
+ const count=['drive','budget','bodyMin','power','cab','family'].filter(k=>el(k).value!=='').length
+ const open=panel.classList.contains('expanded')
+ button.setAttribute('aria-expanded',String(open))
+ button.textContent=(open?'Menos filtros −':'Más filtros +')+(count?' ('+count+')':'')
+}
 function draw(){
- const items=matching()
+ updateMore()
+ const invalid=['min','power','budget','bodyMin'].some(k=>!el(k).validity.valid)
+ const items=invalid?[]:matching()
  el('lengthNote').hidden=+el('bodyMin').value<=0
  syncButton()
  el('count').textContent=items.length+' de '+trucks.length+' versiones'
@@ -1673,7 +1715,7 @@ function draw(){
  return '<article class="'+(on?'chosen':'')+'">'+photo(t)+'<div class="line"><h3>'+t.modelo+'</h3><span>'+t.traccion+'</span></div><dl>'+
  [['Carga de chasis',kg(t.carga)],['Largo carrozable',mm(t.largo)],['Potencia',t.potencia],['Torque',num(t.torque)+' Nm'],['Cabina',cabin(t)],['Transmisión',t.caja]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
  '</dl><div class="muted">Precio neto desde</div><strong>'+money(t.precio)+' <small>+ IVA</small></strong><div class="actions"><a href="'+slug(t)+'" aria-label="Ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
- }).join('')||'<section>No encontramos versiones con esos filtros. Prueba con menos carga o limpia los filtros.</section>'
+ }).join('')||(invalid?'<section role=alert>Revisa los filtros. Ingresa valores enteros iguales o mayores que cero.</section>':'<section>No encontramos versiones con esos filtros. Prueba con menos carga o limpia los filtros.</section>')
  el('total').textContent=selected.size+' / 4 elegidos'
  el('chips').innerHTML=[...selected].map(i=>'<button onclick="toggle('+i+')">'+trucks[i].modelo+' ×</button>').join('')
  el('compare').disabled=selected.size<2
@@ -1692,6 +1734,7 @@ const assumptions=[
  ['r1','Reventa al año (% de compra)',80,0,100],
  ['r3','Reventa a 3 años (%)',60,0,100],
  ['r5','Reventa a 5 años (%)',40,0,100]]
+let latestReport=null
 const valuesT=new Map()
 function setupT(){
  for(const t of list)if(!valuesT.has(t))valuesT.set(t,Object.fromEntries(assumptions.map(([k,,v])=>[k,v??costTotal(t)/100000])))
@@ -1730,14 +1773,21 @@ function refreshT(cost,report){
 el('tform').oninput=e=>{
  const {key,index}=e.target.dataset
  if(key)valuesT.get(list[+index])[key]=e.target.value
- render()
+ checkPrint()
+ if(el('params').checkValidity()&&latestReport){
+ const scroll=el('tout').querySelector('.scroll')
+ refreshT(latestReport.cost,latestReport.report)
+ const next=el('tout').querySelector('.scroll')
+ if(next&&scroll){next.scrollLeft=scroll.scrollLeft;next.scrollTop=scroll.scrollTop}
+ }
 }
 function openSheet(ids){
  list=ids.map(i=>trucks[i]);setupT()
+ el('ownership').open=false
  el('heading').textContent=list.length===1?'Chevrolet '+list[0].modelo:'Comparación Chevrolet'
  el('diffLabel').hidden=list.length===1
  el('diff').checked=false
- render();el('sheet').showModal();el('sheet').scrollTop=el('result').scrollTop=el('result').scrollLeft=0
+ render();el('sheet').showModal();el('sheet').querySelectorAll('.scroll').forEach(x=>{x.scrollLeft=0;x.scrollTop=0});el('sheet').scrollTop=el('result').scrollTop=el('result').scrollLeft=0
 }
 const ranges={"NKR 615":{"1":[4000,4800],"2":[4000,4800],"3":[4200,4800],"5":[4000,4800]},"NPR 718":{"1":[4800,5500],"3":[4800,5500],"5":[4800,5500],"6":[5000,5500]},"NPR 818":{"1":[5000,5500],"3":[5000,5500],"5":[5000,5500],"6":[5000,5500]},"NPR 818 AMT":{"1":[5000,5500],"5":[5000,5500],"6":[5000,5500]},"NPR 818 DC":{"1":[3800,4300],"3":[3800,4300],"7":[3600,4300]},"NPS 818 4X4":{"1":[3800,4300],"2":[3800,4300],"3":[3800,4300],"7":[3600,4300]},"NQR 919":{"1":[5500,6000],"3":[5500,6000],"5":[5500,6000],"6":[5500,6000],"8":[5000,6000],"10":[5000,6000]},"FRR 1121":{"1":[6200,6800],"5":[6200,6800],"6":[6200,6800],"9":[6000,6800],"10":[6000,6800]},"FRR 1121 AMT":{"1":[6200,6800],"5":[6200,6800],"6":[6200,6800]},"FRR 1121 EXT":{"1":[6200,6800]},"FRR 1121 AMT EXT":{"1":[6200,6800]},"FVR 1828 SWB":{"2":[5800,6300],"11":[5600,6300],"12":[5600,6300]},"FVR 1828 LWB":{"1":[6500,7600],"9":[6500,7600],"11":[6500,7600]},"FVR 1828 X-LWB":{"1":[7600,8800],"2":[7600,8800],"4":[7600,8800]},"FVZ MT":{"9":[5600,6149],"11":[5600,6149],"12":[5600,6149]},"FVZ AT":{"4":[5600,6149],"9":[5600,6149],"11":[5600,6149]}}
 const bodies=[
@@ -1875,13 +1925,22 @@ function analyze(models,w,len,cost,goal,priority){
  ['Diferencia conjunta',change(combined,money)]]
  return {verdict,fields,winners,eligible,state,unit}
 }
+function checkPrint(){
+ const badT=el('ownership').open&&!el('tform').checkValidity()
+ el('printIssue').textContent=badT?'Corrige los datos del TCO o cierra su sección para imprimir sin ese cálculo.':''
+ el('print').disabled=!el('params').checkValidity()||badT
+}
+el('ownership').ontoggle=checkPrint
 function render(){
  const parts=addItems()
  const out=el('result'),valid=el('params').checkValidity()
- el('print').disabled=!valid
+ checkPrint()
+ const alertBox=el('equipError')
+ alertBox.hidden=valid
+ alertBox.textContent=valid?'':(typeIndex()===4?'Equipo personalizado. Completa el largo, ancho, alto, peso y precio neto. ':'')+'Revisa los campos marcados. Usa valores enteros dentro de los límites indicados.'
  el('error').textContent=valid?'':'Completa los valores con números enteros válidos. Para equipos indica peso y largo mayores que cero.'
  el('decision').hidden=list.length<2||!valid
- if(!valid){el('tout').textContent='Completa el equipamiento para calcular el TCO.';el('build').innerHTML='';out.innerHTML='';el('verdict').innerHTML='';return}
+ if(!valid){latestReport=null;el('tout').textContent='Completa el equipamiento para calcular el TCO.';el('build').innerHTML='';out.innerHTML='';el('verdict').innerHTML='';return}
  const [base,len,net,goal,h,b,people]=['weight','length','cost','goal','height','width','people'].map(k=>Number(el(k).value))
  const bodyWeight=base+parts.reduce((s,x)=>s+x[1],0),w=bodyWeight+people,cost=net+parts.reduce((s,x)=>s+x[2],0)
  const spec=parts.map(([n,k,p])=>n+' · '+kg(k)+' · '+money(p)).join('<br>')
@@ -1891,6 +1950,7 @@ function render(){
  el('build').innerHTML+='<div class="quick">'+list.map(t=>'<div>'+photo(t,'mini')+'<b>'+t.modelo+'</b><br>'+money(gross(t.precio+cost))+' con IVA<br>'+ (t.carga<w?'Exceso de peso':kg(t.carga-w)+' disponibles')+'<br><strong class="'+(t.carga<w+goal||len&&(!t.largo||t.largo<len)?'warn':'ok')+'">'+(t.carga<w+goal?'Faltan '+kg(w+goal-t.carga):'Margen '+kg(t.carga-w-goal))+'</strong><br>'+guide(t,len)+'</div>').join('')+'</div>'
  const delta=(v,fmt)=>'<b class="'+(v<0?'warn':'ok')+'">'+(v===0?'Justo':(v<0?'Faltan ':'Sobran ')+fmt(Math.abs(v)))+'</b>'
  const report=analyze(list,w,len,cost,goal,el('priority').value)
+ latestReport={cost,report}
  refreshT(cost,report)
  el('verdict').innerHTML=report.verdict+'<p>Se evalúan peso y largo entre las versiones elegidas. ✓ destaca ventajas entre las que cumplen. Las diferencias se calculan sobre el menor valor de cada fila entre todos los seleccionados, incluso si alguno no cumple. La suma incluye solo compra y mantenciones de lista.</p>'
  const rows={...(list.length>1?{'Resumen de la comparación':report.fields}:{}),'Simulación':[
@@ -1899,7 +1959,7 @@ function render(){
  ['Carga tras equipar',t=>t.carga<w?'Equipo excede la carga':kg(t.carga-w)],
  ['Margen de peso',t=>delta(t.carga-w-goal,kg)],
  ['Margen de largo',t=>!len?'Sin equipo':!t.largo?'Por validar':delta(t.largo-len,mm)],
- ['Chasis neto',t=>money(t.precio)],['Equipo neto',()=>money(cost)],['Total neto',t=>money(t.precio+cost)],['IVA (19%)',t=>money(Math.round((t.precio+cost)*.19))],['Total con IVA',t=>'<b>'+money(Math.round((t.precio+cost)*1.19))+'</b>']]}
+ ['Chasis neto',t=>money(t.precio)],['Equipo neto',()=>money(cost)],['Total neto',t=>money(t.precio+cost)],['IVA (19%)',t=>money(gross(t.precio+cost)-(t.precio+cost))],['Total con IVA',t=>'<b>'+money(gross(t.precio+cost))+'</b>']]}
  rows['Mantenciones · nov. 2026 · fuera del precio de compra']=[
  ...intervals.map((km,i)=>[num(km)+' km neto',t=>money(costs(t)[i])]),
  ['Total neto a 100.000 km',t=>money(costTotal(t))],
@@ -1951,7 +2011,7 @@ function presetA(){
 function recommend(){
  const out=el('answers'),v=id=>el(id).value
  picks=[]
- if(!el('needs').checkValidity()){out.textContent='Completa los valores requeridos. Usa kilos, milímetros y pesos enteros.';return}
+ if(!el('needs').checkValidity()){out.textContent='Revisa los campos marcados. Completa el peso, largo y precio de la carrocería en kilos, milímetros y pesos enteros.';return}
  const q={job:el('job').selectedIndex,cargo:+v('cargoA'),people:+v('passA'),mass:+v('massA'),len:+v('lenA'),cost:+v('costA'),budget:+v('limitA'),ax:v('axA'),gear:v('gearA'),cab:v('cabA'),rank:v('rankA')}
  const {ok,review,over,fit,heavy,long}=shortlist(q)
  picks=ok.slice(0,3).map(x=>x.id)
@@ -1968,6 +2028,7 @@ function usePicks(){
  el('priority').value=el('rankA').value
  openSheet(picks)
 }
+el('assistant').firstElementChild.ontoggle=e=>{el('assistant').hidden=!e.target.open}
 el('job').innerHTML=bodies.map(b=>'<option>'+b[0]+'</option>').join('')
 el('rankA').innerHTML=el('priority').innerHTML
 el('job').selectedIndex=1
