@@ -519,7 +519,42 @@ body.printProfile #profile .specPanel[hidden]{display:block!important}
 .barRow>div:last-child{text-align:right}
 .barRow small{display:block;font-weight:500;letter-spacing:0;color:var(--muted)}
 @media screen and (max-width:780px){.barRow{grid-template-columns:1fr 1fr;gap:5px;font-size:13px}.track{grid-column:1/-1;grid-row:2;height:9px}}
-@media print{#result .group button{display:block!important;background:white;border:none;font-size:11px;padding:0}#bars,.versus>div,.barRow{break-inside:avoid}.barRow{grid-template-columns:1fr 1fr;font-size:12px}.track{display:none}.selectors select{font-size:10px;width:100%}.versus p{font-size:11px}}@media screen{#sheet[data-multi=true] #goCompare{order:-1;background:var(--navy);color:white}#sheet[data-multi=true] .jump button{flex-shrink:0}#sheet[data-multi=true] #decision{scroll-margin-top:140px}#result .group th:first-child{z-index:0}#sheet .selectors label{min-width:0}#sheet .selectors select{max-width:100%}}</style></head><body>
+@media print{#result .group button{display:block!important;background:white;border:none;font-size:11px;padding:0}#bars,.versus>div,.barRow{break-inside:avoid}.barRow{grid-template-columns:1fr 1fr;font-size:12px}.track{display:none}.selectors select{font-size:10px;width:100%}.versus p{font-size:11px}}@media screen{#sheet[data-multi=true] #goCompare{order:-1;background:var(--navy);color:white}#sheet[data-multi=true] .jump button{flex-shrink:0}#sheet[data-multi=true] #decision{scroll-margin-top:140px}#result .group th:first-child{z-index:0}#sheet .selectors label{min-width:0}#sheet .selectors select{max-width:100%}}@media screen{
+#wizard,#sheet #build{scroll-margin-top:138px}
+#wizard{padding-top:8px}
+.wizardHead small{color:var(--link)}
+#wizardTitle{margin:6px 0 14px;outline:none;box-shadow:none}
+#steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;counter-reset:phase}
+#steps button{flex:1 1 auto;text-align:left;padding:9px;border:1px solid var(--line);font-size:13px;counter-increment:phase}
+#steps button:before{content:counter(phase);display:inline-grid;place-items:center;border-radius:50%;width:23px;height:23px;background:var(--soft);color:var(--navy);margin-right:6px}
+#steps [aria-current=step]{background:var(--navy);color:white}
+#steps [aria-current=step]:before{background:var(--gold)}
+#workbench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:16px}
+#sheet #params{display:block;min-width:0;padding:20px}
+#params .stage>label{display:block;margin:16px 0}
+#params .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#params select{width:100%;text-overflow:ellipsis}
+.wizardNav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+#nextStep{margin-left:auto}
+#liveLoad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+.loadCard{background:white;border:1px solid var(--line);padding:15px;border-radius:14px;box-shadow:var(--shadow);font-size:13px}
+.loadCard h3{font-size:17px}
+.loadPrice{font-size:21px;font-weight:800;letter-spacing:-.6px}
+.loadPrice small{font-size:12px;letter-spacing:0}
+.loadMeter{display:flex;background:#e0e7ee;height:11px;border-radius:10px;overflow:hidden;margin:9px 0}
+.loadMeter i:first-child{background:var(--navy)}.loadMeter i+i{background:var(--gold)}
+.legend{color:var(--muted);font-size:12px;margin-bottom:7px}
+.loadCard strong{display:block}
+#drawing{margin-top:12px}
+#sheet #drawing .blueprint{padding:12px}
+#sheet #drawing .blueprint svg{max-height:145px}
+#sheet #extraList>div{grid-template-columns:1fr .6fr 1fr}
+@media(max-width:880px){#workbench{grid-template-columns:minmax(0,1fr)}#sheet #params{padding:14px}#sheet #extraList>div{grid-template-columns:1fr 1fr}#extraList>div>:first-child{grid-column:1/-1}#steps button{font-size:12px;padding:6px}#wizardTitle{font-size:19px}#params .duo{gap:8px}#liveLoad{grid-template-columns:1fr}}
+}
+.bill{display:block;margin:10px 0;padding:8px 0}
+.bill>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0}
+.bill dd{text-align:right;font-size:14px}
+@media print{#sheet #params{display:block}#sheet #params .stage{display:none!important}#sheet #params #stage4[hidden],#sheet #params #stage4{display:block!important}.wizardHead{display:none}#liveLoad{display:grid;grid-template-columns:1fr 1fr;gap:12px}.loadCard{break-inside:avoid}}</style></head><body>
 <nav aria-label="Principal"><a class="brand" href="#inicio" onclick="event.preventDefault();goHome('start')"><b>CAMIONES <i>/</i> CHILE</b></a>
 <button id="menuToggle" aria-expanded="false" aria-controls="navLinks" onclick="menu(!el('navLinks').classList.contains('shown'))">Menú ☰</button>
 <div id="navLinks"><button onclick="goHome('start')">Inicio</button><button onclick="goHome('catalog')">Catálogo</button><button onclick="compareNow()">Comparar</button><button onclick="choose('equip')">Configurar</button><button onclick="choose('tco')">Calculadora TCO</button><button id="favLink" onclick="choose('fav')">♡ Favoritos</button></div></nav>
@@ -578,21 +613,19 @@ body.printProfile #profile .specPanel[hidden]{display:block!important}
 <p>Precios referenciales de chasis cabina en CLP, diciembre de 2026. El selector aplica al catálogo y su presupuesto. IVA del 19 %. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><dialog id="zoom" aria-labelledby="zoomName"><div id="zoomContent"></div></dialog><div id="profile" hidden></div>
 <footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div></footer>
 <dialog id="sheet"><div class="line top"><h2 id="heading"></h2><button onclick="el('sheet').close()">Cerrar ×</button></div><div class="jump noprint"><button onclick="jumpTo('params')">Equipamiento</button><button onclick="jumpTo('build')">Resumen</button><button onclick="jumpTo('ownership')">Costo total</button><button id="goCompare" onclick="jumpTo('decision')">Comparación</button><button onclick="jumpTo('result')">Tabla técnica</button></div><div class="inner">
-<div id="decision"><div class="compareTitle"><h2>Comparación de versiones</h2><button class="noprint" id="sharePick" onclick="shareModels()">Copiar enlace de modelos</button></div><p class="noprint">El enlace abre los modelos en esta página con los valores iniciales. No incluye los ajustes de tu simulación.</p><p id="scenario"></p><div id="compareCards"></div><div class="selectors"><label>Prioridad para elegir<select id="priority"><option value="buy">Menor inversión inicial</option><option value="total">Menor compra + mantenciones a 100.000 km</option><option value="capacity">Mayor carga disponible</option><option value="unit">Menor inversión por kg disponible</option><option value="service">Menor costo de mantenciones</option></select></label><label>Versión de referencia<select id="reference" onchange="compareView()"></select></label><label>Gráfico<select id="metric" onchange="compareView()"><option value="0">Compra neta equipada</option><option value="1">Carga disponible</option><option value="2">Máximo carrozable</option><option value="3">Mantenciones a 100.000 km</option><option value="4">Compra + mantenciones</option><option value="5">Potencia</option><option value="6">Torque</option></select></label></div><div id="verdict" role="status"></div><div id="bars"></div><div id="tradeoffs"></div><p>Los gráficos muestran todas las versiones, incluso las que no cumplen. Las diferencias se calculan frente a la base elegida. Las cifras de compra y mantención son netas y no incluyen costos de operación.</p></div><div id="equipError" role="alert" hidden></div><form id="params" onsubmit="return false">
-<label>Carrocería<select id="bodyType"></select></label>
-<label>Mercadería (kg)<input id="goal" type="number" value="2500" min="0" max="100000" required></label>
-<label>Ocupantes y otros pesos (kg)<input id="people" type="number" value="0" min="0" max="5000" required></label>
-<label>Largo exterior (mm)<input id="length" type="number" value="0" min="0" max="30000" required readonly></label>
-<label>Ancho exterior (mm)<input id="width" type="number" value="0" min="0" max="5000" required readonly></label>
-<label>Alto del equipo (mm)<input id="height" type="number" value="0" min="0" max="6000" required readonly></label>
-<label>Material<select id="material"></select></label>
-<label>Terminación<select id="finish"></select></label>
-<label>Base sin extras (kg)<input id="weight" type="number" value="0" min="0" max="100000" required readonly></label>
-<label>Base neta (CLP)<input id="cost" type="number" value="0" min="0" max="1000000000" required readonly></label>
-<details id="addons"><summary>Accesorios · elegir y editar</summary><div id="extraList"></div></details>
-</form>
-<p>Simulación con ejemplos editables, sin valor de cotización. Las medidas no recalculan el precio ni el peso base. Actualiza ambos según el carrocero. Los materiales, terminaciones y accesorios suman los adicionales indicados. Al cambiar de carrocería se reinicia el equipo.</p>
-<div id="build"></div>
+<div id="decision"><div class="compareTitle"><h2>Comparación de versiones</h2><button class="noprint" id="sharePick" onclick="shareModels()">Copiar enlace de modelos</button></div><p class="noprint">El enlace abre los modelos en esta página con los valores iniciales. No incluye los ajustes de tu simulación.</p><p id="scenario"></p><div id="compareCards"></div><div class="selectors"><label>Prioridad para elegir<select id="priority"><option value="buy">Menor inversión inicial</option><option value="total">Menor compra + mantenciones a 100.000 km</option><option value="capacity">Mayor carga disponible</option><option value="unit">Menor inversión por kg disponible</option><option value="service">Menor costo de mantenciones</option></select></label><label>Versión de referencia<select id="reference" onchange="compareView()"></select></label><label>Gráfico<select id="metric" onchange="compareView()"><option value="0">Compra neta equipada</option><option value="1">Carga disponible</option><option value="2">Máximo carrozable</option><option value="3">Mantenciones a 100.000 km</option><option value="4">Compra + mantenciones</option><option value="5">Potencia</option><option value="6">Torque</option></select></label></div><div id="verdict" role="status"></div><div id="bars"></div><div id="tradeoffs"></div><p>Los gráficos muestran todas las versiones, incluso las que no cumplen. Las diferencias se calculan frente a la base elegida. Las cifras de compra y mantención son netas y no incluyen costos de operación.</p></div><div id="wizard">
+<div class="wizardHead"><small>CONFIGURADOR CHEVROLET</small><h2 id="wizardTitle" tabindex="-1">Configura tu camión</h2></div>
+<div id="steps" class="noprint" aria-label="Pasos de configuración"><button id="step0" onclick="goStep(0)">Carrocería</button><button id="step1" onclick="goStep(1)">Medidas y base</button><button id="step2" onclick="goStep(2)">Terminaciones</button><button id="step3" onclick="goStep(3)">Accesorios</button><button id="step4" onclick="goStep(4)">Revisión</button></div>
+<div id="workbench"><form id="params" onsubmit="return false">
+<div id="equipError" role="status" hidden></div>
+<div class="stage" id="stage0"><h3>¿Qué necesitas transportar?</h3><p>Elige la carrocería o continúa con el chasis cabina. Cambiar de carrocería restablece medidas, precios y accesorios.</p><label>Carrocería<select id="bodyType"></select></label><div class="duo"><label>Mercadería (kg)<input id="goal" type="number" value="2500" min="0" max="100000" required></label><label>Ocupantes y otros pesos (kg)<input id="people" type="number" value="0" min="0" max="5000" required></label></div><p>Incluye el peso de todos los ocupantes y otros elementos que no estén contabilizados en el equipo.</p></div>
+<div class="stage" id="stage1"><h3>Dimensiones y valor base</h3><p>Usa las medidas exteriores en milímetros. Si cambias las dimensiones, actualiza también el peso y el precio según la información del carrocero.</p><div class="duo"><label>Largo exterior (mm)<input id="length" type="number" value="0" min="0" max="30000" required readonly></label><label>Ancho exterior (mm)<input id="width" type="number" value="0" min="0" max="5000" required readonly></label><label>Alto del equipo (mm)<input id="height" type="number" value="0" min="0" max="6000" required readonly></label><label>Base sin extras (kg)<input id="weight" type="number" value="0" min="0" max="100000" required readonly></label><label>Base neta (CLP)<input id="cost" type="number" value="0" min="0" max="1000000000" required readonly></label></div></div>
+<div class="stage" id="stage2"><h3>Material y terminación</h3><p>Los adicionales se suman al peso y al precio neto de la carrocería.</p><label>Material<select id="material"></select></label><label>Terminación<select id="finish"></select></label></div>
+<div class="stage" id="stage3"><h3>Accesorios opcionales</h3><p>Puedes combinar varios accesorios y editar su peso y precio neto.</p><div id="addons"><div id="extraList"></div></div></div>
+<div class="stage" id="stage4"><h3>Revisa tu configuración</h3><div id="reviewItems"></div><p>Confirma dimensiones, carga por eje, montaje y valores con el carrocero antes de comprar.</p></div>
+<div class="wizardNav noprint"><button type="button" id="backStep" onclick="advance(-1)">← Anterior</button><button type="button" id="nextStep" class="gold" onclick="advance(1)">Continuar →</button></div>
+</form><div id="build"><div id="liveLoad" aria-live="polite"></div><div id="drawing"></div></div></div>
+<p>Simulación con valores de ejemplo editables. No constituye una cotización. En la comparación se aplica el mismo equipo a todos los camiones.</p></div>
 <details id="ownership"><summary>Calcular costo total de propiedad (TCO) · 1, 3 y 5 años</summary>
 <p>Escenario de ejemplo en pesos chilenos netos de IVA y sin inflación. Ajusta las cifras a tu operación. Los consumos y valores de reventa son supuestos, no datos de fábrica. Cada versión conserva sus ajustes mientras sigas en esta página.</p>
 <form id="tform" onsubmit="return false"><div class="filters">
@@ -1810,9 +1843,57 @@ function photo(t,mode='card'){
  const attr=mode==='card'?'loading="lazy"':''
  return `<div class="vehicle ${mode}"><img ${attr} decoding="async" referrerpolicy="no-referrer" alt="Chevrolet ${t.modelo} · referencia" src="${src}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.split('?')[0]}else{this.hidden=true;this.nextElementSibling.hidden=false}"><div class="substitute" hidden><svg viewBox="0 0 210 70" aria-hidden="true"><path fill="#afbdca" d="M5 51V30L15 5H59V41H205V51Z"/><path fill="#223f59" d="M12 29L20 10H49V29Z"/><g stroke="#18344d" stroke-width="7" fill="white"><circle cx="32" cy="52" r="12"/><circle cx="165" cy="52" r="12"/></g></svg>Esquema referencial</div></div>`+(mode==='detail'?`<span class="source">Imagen de referencia · Chevrolet Chile</span>`:'')
 }
+let step=0
+function stepPath(){return typeIndex()?[0,1,2,3,4]:[0,4]}
+function invalidStage(){
+ for(const n of stepPath()){
+ const field=el('stage'+n).querySelector('input:invalid,select:invalid')
+ if(field)return n
+ }
+ return -1
+}
+function showStep(n,scroll=false){
+ const path=stepPath()
+ step=path.includes(n)?n:0
+ for(let i=0;i<5;i++){
+ const button=el('step'+i)
+ el('stage'+i).hidden=i!==step
+ button.hidden=!path.includes(i)
+ button.setAttribute('aria-current',step===i?'step':'false')
+ }
+ el('wizardTitle').textContent='Paso '+(path.indexOf(step)+1)+' de '+path.length+' · '+(list.length===1?list[0].modelo:list.length+' versiones')
+ el('backStep').hidden=step===0
+ el('nextStep').textContent=step===4?(list.length>1?'Ver comparación ↑':'Calcular TCO →'):path[path.indexOf(step)+1]===4?'Revisar equipo →':'Continuar →'
+ if(scroll){el('wizardTitle').focus({preventScroll:true});el('wizard').scrollIntoView({block:'start'})}
+}
+function goStep(n){
+ const bad=invalidStage()
+ if(bad>=0&&bad<n){showStep(bad,true);el('stage'+bad).querySelector(':invalid').reportValidity();return}
+ showStep(n,true)
+}
+function advance(direction){
+ if(step===4&&direction===1){jumpTo(list.length>1?'decision':'ownership');return}
+ const path=stepPath()
+ goStep(path[path.indexOf(step)+direction])
+}
+function showLoad(base,net,parts,bodyWeight,cost,people,goal,len,b,h){
+ const line=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'
+ el('reviewItems').innerHTML='<h4>'+bodies[typeIndex()][0]+'</h4><dl class="bill">'+
+ (len?line('Largo × ancho × alto',num(len)+' × '+num(b)+' × '+mm(h))+line('Base · '+kg(base),money(net))+parts.map(([name,k,p])=>line(name+' · '+kg(k),money(p))).join(''):'')+
+ line('Equipo neto · '+kg(bodyWeight),money(cost))+line('Ocupantes y otros',kg(people))+line('Mercadería',kg(goal))+'</dl>'
+ el('liveLoad').innerHTML=list.map(t=>{
+ const free=t.carga-bodyWeight-people,margin=free-goal
+ const total=t.precio+cost,used=bodyWeight+people
+ const pct=x=>100*Math.max(0,Math.min(t.carga,x))/t.carga
+ const issue=len&&(!t.largo||len>t.largo)
+ return '<div class="loadCard"><h3>'+t.modelo+'</h3><div class="loadPrice">'+money(gross(total))+' <small>con IVA</small></div><dl class="bill">'+line('Chasis neto',money(t.precio))+line('Equipo neto',money(cost))+line('Total neto',money(total))+line('IVA',money(gross(total)-total))+'</dl><b>'+(free>=0?kg(free)+' para mercadería':'Equipo y ocupantes exceden la carga en '+kg(-free))+'</b><div class="loadMeter" aria-hidden="true"><i style="width:'+pct(used)+'%"></i><i style="width:'+pct(Math.min(free,goal))+'%"></i></div><div class="legend">Equipo y ocupantes '+kg(used)+' · Mercadería '+kg(goal)+' · Capacidad '+kg(t.carga)+' ('+((used+goal)*100/t.carga).toLocaleString('es-CL',{maximumFractionDigits:1})+' % utilizada)'+'</div><strong class="'+(margin<0?'warn':'ok')+'">'+(margin<0?'Sobrecarga de '+kg(-margin):'Margen de carga '+kg(margin))+'</strong><div class="'+(issue?'warn':'')+'">'+guide(t,len)+'</div></div>'
+ }).join('')
+}
 function jumpTo(id){
+ if(id==='params'){showStep(step,true);return}
+ if(id==='build'){goStep(4);return}
  const target=el(id)
- if(!el('params').checkValidity()){el('equipError').scrollIntoView({block:'start'});return}
+ if(!el('params').checkValidity()){goStep(4);return}
  if(id==='ownership')target.open=true
  target.scrollIntoView({block:'start'})
 }
@@ -2341,7 +2422,7 @@ function compareView(){
  }).join('')+'</div>'
 }
 function openSheet(ids){
- list=ids.map(i=>trucks[i]);setupT();initCompare()
+ list=ids.map(i=>trucks[i]);setupT();initCompare();showStep(0)
  el('ownership').open=false
  el('heading').textContent=list.length===1?'Chevrolet '+list[0].modelo:'Comparación Chevrolet'
  el('diffLabel').hidden=list.length===1
@@ -2383,7 +2464,7 @@ function equipment(){
  }
  opt('material',materials);opt('finish',finishes)
  el('material').disabled=el('finish').disabled=!i
- el('addons').hidden=!i;el('addons').open=false
+ el('addons').hidden=!i
  el('extraList').innerHTML=extras.map(([n,k,p,types],j)=>types&&!types.includes(shape)?'':'<div><label><input type="checkbox" id="x'+j+'"> '+n+'</label><label>kg<input type="number" id="k'+j+'" min="0" max="50000" required disabled value="'+k+'"></label><label>Neto ($)<input type="number" id="p'+j+'" min="0" max="1000000000" required disabled value="'+p+'"></label></div>').join('')
  render()
 }
@@ -2496,20 +2577,21 @@ function render(){
  checkPrint()
  const alertBox=el('equipError')
  alertBox.hidden=valid
- alertBox.textContent=valid?'':(typeIndex()===4?'Equipo personalizado. Completa el largo, ancho, alto, peso y precio neto. ':'')+'Revisa los campos marcados. Usa valores enteros dentro de los límites indicados.'
+ alertBox.textContent=valid?'':(typeIndex()===4?'Equipo personalizado. Completa largo, ancho, alto, peso y precio neto en Medidas y base. ':'')+'Revisa los campos marcados. Usa valores enteros dentro de los límites indicados.'
  el('error').textContent=valid?'':'Completa los valores con números enteros válidos. Para equipos indica peso y largo mayores que cero.'
  el('decision').hidden=list.length<2||!valid
- if(!valid){latestReport=null;el('tout').textContent='Completa el equipamiento para calcular el TCO.';el('build').innerHTML='';out.innerHTML='';el('verdict').innerHTML='';return}
+ if(!valid){latestReport=null;el('tout').textContent='Completa el equipamiento para calcular el TCO.';el('drawing').innerHTML='';el('liveLoad').innerHTML='';el('reviewItems').innerHTML='';out.innerHTML='';el('verdict').innerHTML='';return}
  const [base,len,net,goal,h,b,people]=['weight','length','cost','goal','height','width','people'].map(k=>Number(el(k).value))
  const bodyWeight=base+parts.reduce((s,x)=>s+x[1],0),w=bodyWeight+people,cost=net+parts.reduce((s,x)=>s+x[2],0)
  const spec=parts.map(([n,k,p])=>n+' · '+kg(k)+' · '+money(p)).join('<br>')
  const dim=len?num(len)+' × '+num(b)+' × '+mm(h):'Sin equipo'
- el('build').innerHTML='<div class="blueprint">'+sketch(list[0],len,h,parts)+'<div><b>'+bodies[typeIndex()][0]+' · '+dim+'</b><br>Equipo completo · '+kg(bodyWeight)+' · '+money(cost)+' neto<p>'+(len?spec:'')+'</p></div></div><p>Vista ilustrativa de '+list[0].modelo+'. La selección se aplica a todas las columnas. Solo se comprueban peso y largo máximo. Los rangos sugeridos son orientativos. Verifica ancho, altura, salientes, anclajes y cargas por eje con el carrocero.</p>'
+ showLoad(base,net,parts,bodyWeight,cost,people,goal,len,b,h)
+ el('drawing').innerHTML='<div class="blueprint">'+sketch(list[0],len,h,parts)+'<div><b>'+bodies[typeIndex()][0]+' · '+dim+'</b><br>Equipo completo · '+kg(bodyWeight)+' · '+money(cost)+' neto<p>'+(len?spec:'')+'</p></div></div><p>Vista ilustrativa de '+list[0].modelo+'. El equipo se aplica a todas las versiones seleccionadas. Solo se comprueban peso y largo máximo. Los rangos sugeridos son orientativos. Verifica ancho, altura, salientes, anclajes y cargas por eje con el carrocero.</p>'
  
  const report=analyze(list,w,len,cost,goal,el('priority').value)
  const preview='<div class="quick">'+list.map(t=>'<div class="'+(report.winners.includes(t)?'recommended':'')+'">'+photo(t,'mini')+'<b>'+t.modelo+'</b><br>'+money(gross(t.precio+cost))+' con IVA<br>'+ (t.carga<w?'Exceso de peso':kg(t.carga-w)+' disponibles')+'<br><strong class="'+(t.carga<w+goal||len&&(!t.largo||t.largo<len)?'warn':'ok')+'">'+(t.carga<w+goal?'Faltan '+kg(w+goal-t.carga):'Margen '+kg(t.carga-w-goal))+'</strong><br>'+guide(t,len)+'</div>').join('')+'</div>'
  const delta=(v,fmt)=>'<b class="'+(v<0?'warn':'ok')+'">'+(v===0?'Justo':(v<0?'Faltan ':'Sobran ')+fmt(Math.abs(v)))+'</b>'
- if(list.length>1)el('compareCards').innerHTML=preview;else el('build').innerHTML+=preview
+ if(list.length>1)el('compareCards').innerHTML=preview;else el('compareCards').innerHTML=''
  latestReport={cost,report,w,goal,len}
  compareView()
  refreshT(cost,report)
@@ -2537,7 +2619,7 @@ function render(){
 }
 for(const k of filterIDs)el(k).oninput=()=>{if(k==='budget')originalBudget=null;draw()}
 el('bodyType').innerHTML=bodies.map(x=>'<option>'+x[0]+'</option>').join('')
-el('bodyType').onchange=equipment
+el('bodyType').onchange=()=>{equipment();showStep(0)}
 el('params').oninput=e=>{if(e.target.id!=='bodyType')render()}
 el('diff').onchange=render
 el('priority').onchange=()=>{render();el('result').scrollTop=0}
