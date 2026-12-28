@@ -19,6 +19,13 @@
 #profile .warn{padding:10px;background:#fff4db;border-radius:8px}
 #profile dl{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 @media print{body.printProfile>div#profile{display:block!important;margin:0;width:100%}#profile .actions,#profile .noprint{display:none!important}#profile section{border:0;margin:0;padding:6px}#profile h2{break-after:avoid}#profile tr{break-inside:avoid}}
+#profile .services th,#profile .services td{font-variant-numeric:tabular-nums;width:auto;position:static;text-align:right;padding:9px 5px;white-space:nowrap}
+#profile .services th:first-child{text-align:left}
+#profile .services thead th{background:#e4edf6;color:#142337}
+#profile .services{overflow:auto}
+#profile .diagram,#profile .services{break-inside:avoid}
+@media(max-width:480px){#profile .services td,#profile .services th{font-size:12px;padding:8px 2px}#profile .services{padding:10px}}
+@media print{#profile .services{overflow:visible}}
 </style></head><body>
 <nav><b>CAMIONES / CHILE</b><span>DEMO INDEPENDIENTE &nbsp; · &nbsp; DICIEMBRE 2026</span></nav>
 <div id="listing"><header><div><div><small>CHEVROLET &nbsp; / &nbsp; EURO VI &nbsp; · &nbsp; PROTOTIPO INDEPENDIENTE</small><h1>Encuentra tu chasis cabina</h1><p>Elige hasta cuatro versiones y prueba la misma carrocería en cada una.</p></div>
@@ -1234,6 +1241,167 @@ const filterIDs=['q','min','box','drive','sort','budget','bodyMin','power','cab'
 for(const name of new Set(trucks.map(family)))el('family').add(new Option(name,name))
 let current=-1,priorScroll=0
 const originalTitle=document.title
+const intervals=[5000,20000,40000,60000,80000,100000]
+const scheduleKey=t=>t.modelo.toUpperCase().replace(/ EXT$/,'').replace(/ (SWB|LWB|X-LWB)/,'').replace(/^FVZ /,'FVZ 2728 ')
+function dimensions(t){
+ const tri=family(t)==='FVZ',d=t.detalle
+ const front=d['Voladizo delantero (mm)'],rear=d['Voladizo trasero (mm)']
+ const wb=tri?[4260,1300]:[t.ejes],s=610/t.largoTotal
+ const x=50+front*s,y=x+wb[0]*s,cab=x+d['Eje delantero a fin de cabina (mm)']*s
+ const wheel=a=>`<circle cx="${a}" cy="139" r="20" fill="#20344c"/><circle cx="${a}" cy="139" r="10" fill="#e0e8ee"/><circle cx="${a}" cy="139" r="4" fill="#20344c"/>`
+ const measure=(a,b,h,label)=>`<path stroke="#63778a" d="M${a} ${h-7}v14m0 -7H${b}m0 -7v14"/><text x="${(a+b)/2}" y="${h-8}" text-anchor="middle">${label}</text>`
+ return `<section class="diagram"><h2>Dimensiones del chasis</h2>
+ <svg viewBox="0 0 710 228" role="img" aria-label="Esquema lateral de ${t.modelo}, medidas en milímetros" style="display:block;width:100%;max-width:780px;margin:auto;font:15px system-ui;fill:#142337">
+ ${measure(50,660,31,'Largo total · '+mm(t.largoTotal))}
+ <path fill="#e4edf6" stroke="#193653" stroke-width="2" d="M50 134V90L66 51H${cab}V134Z"/>
+ <path fill="#35536e" d="M58 91L71 59H${cab-9}V91Z"/>
+ ${cabin(t)==='Doble'?'<path stroke="#e4edf6" stroke-width="5" d="M'+x+' 58V92"/>':''}
+ <path stroke="#193653" stroke-width="8" d="M${cab} 122H660"/>
+ ${measure(cab,660,92,'Bastidor tras cabina · '+mm(d['Cabina a fin de bastidor (mm)']))}
+ ${wheel(x)+wheel(y)+(tri?wheel(y+1300*s):'')}
+ ${measure(50,x,190,num(front))+measure(x,y,190,num(wb[0]))+(tri?measure(y,y+1300*s,190,'1.300'):'')+measure(y+(tri?1300*s:0),660,190,num(rear))}
+ <text x="355" y="217" text-anchor="middle">Voladizo delantero · Entre ejes · Voladizo trasero (mm)</text></svg>
+ <dl><div><dt>Altura</dt><dd>${mm(t.alto)}</dd></div><div><dt>Entre ejes</dt><dd>${mm(t.ejes)}</dd></div><div><dt>Máximo carrozable</dt><dd>${mm(t.largo)}</dd></div></dl>
+ <p>Esquema orientativo, sin escala de montaje. El bastidor y el largo máximo de la carrocería son medidas distintas. ${tri?'Las cotas parciales difieren del total en 215 mm. Solicita el plano validado antes de dimensionar el equipo.':''}</p></section>`
+}
+function uses(t){
+ const [use,options,why]={
+ NKR:['Reparto urbano','Furgón seco o plataforma liviana','Con 6.020 mm de largo total es el chasis 4x2 más corto del catálogo.'],
+ NPR:['Distribución de mercadería','Furgón general, refrigerado o barandas',t.modelo.includes(' DC')?'La doble cabina deja hasta 4.300 mm para la carrocería frente a 5.500 mm en las versiones de cabina simple.':t.modelo.includes('AMT')?'La caja automatizada reduce los cambios manuales en reparto con paradas frecuentes.':t.modelo.includes('718')?'Admite hasta 5.500 mm de carrocería con un precio de entrada inferior al del 818.':'Ofrece 465 kg más de carga de chasis que el NPR 718, con el mismo largo carrozable.'],
+ NPS:['Apoyo en terreno y servicios rurales','Plataforma de servicio o taller móvil','Su tracción 4x4 permite evaluar rutas con superficies de baja adherencia.'],
+ NQR:['Distribución regional','Furgón, plataforma o estanque sujeto a cálculo','Combina 6.430 kg de carga de chasis y hasta 6.000 mm de carrocería.'],
+ FRR:['Transporte interurbano','Furgón de gran volumen o plataforma',t.modelo.includes('EXT')?'La cabina extendida conserva el máximo carrozable de 6.800 mm.':'La cabina estándar reduce el largo total en 280 mm frente a la extendida.'],
+ FVR:['Distribución pesada','Plataforma, furgón o estanque sujeto a cálculo',t.modelo.includes('SWB')?'La distancia entre ejes de 4.350 mm es la menor de la gama FVR.':'La batalla larga prioriza el espacio para carrocerías de hasta '+mm(t.largo)+'.'],
+ FVZ:['Construcción y faena','Tolva o plataforma pesada bajo evaluación técnica','La configuración 6x4 dispone de dos ejes motrices traseros. Confirma el reparto de peso antes de elegir el equipo.']
+ }[family(t)]
+ return `<section><h2>${use}</h2><div>${why}</div><p><b>Carrocerías para evaluar</b> · ${options}.</p><p>Recomendación orientativa. Verifica peso de equipo, ocupantes, carga por eje y anclajes con el fabricante y el carrocero.</p></section>`
+}
+function explain(t){
+ const items=['<b>ABS</b> ayuda a evitar el bloqueo de ruedas al frenar.','<b>EBD</b> distribuye la fuerza de frenado entre las ruedas.']
+ if(t.seguridad.includes('ASR'))items.push('<b>ASR</b> limita el patinaje de las ruedas motrices al acelerar.')
+ if(t.detalle['Asistencia en pendiente']==='Sí')items.push('<b>HSA</b> mantiene brevemente la presión de frenado al iniciar la marcha en pendiente.')
+ items.push(t.airbags==='Doble'?'<b>Doble airbag</b> complementa la protección del cinturón para conductor y acompañante.':'La ficha de esta versión indica que <b>no incorpora airbags</b>.')
+ return '<section><h2>Seguridad en esta versión</h2><ul><li>'+items.join('</li><li>')+'</li></ul></section>'
+}
+const rates={
+ "NKR 615": [
+  238934,
+  399089,
+  731893,
+  557816,
+  791293,
+  566340
+ ],
+ "NPR 718": [
+  238934,
+  399089,
+  475007,
+  574225,
+  793648,
+  566340
+ ],
+ "NPR 818": [
+  238934,
+  399089,
+  475007,
+  574225,
+  793648,
+  566340
+ ],
+ "NPR 818 DC": [
+  238934,
+  399089,
+  475007,
+  574225,
+  793648,
+  566340
+ ],
+ "NPR 818 AMT": [
+  233534,
+  399089,
+  556381,
+  556647,
+  875022,
+  566340
+ ],
+ "NPS 818 4X4": [
+  238934,
+  399089,
+  512629,
+  612596,
+  892345,
+  566340
+ ],
+ "NQR 919": [
+  285980,
+  442221,
+  479211,
+  627714,
+  802605,
+  895727
+ ],
+ "FRR 1121": [
+  303829,
+  438847,
+  587034,
+  726773,
+  742726,
+  1151808
+ ],
+ "FRR 1121 AMT": [
+  298429,
+  438847,
+  587034,
+  858082,
+  742726,
+  1151808
+ ],
+ "FVR 1828": [
+  374133,
+  530037,
+  651030,
+  799820,
+  845277,
+  1343465
+ ],
+ "FVR 1828 AT": [
+  368733,
+  530037,
+  645630,
+  793695,
+  758310,
+  1343465
+ ],
+ "FVZ 2728 MT": [
+  381667,
+  542971,
+  663964,
+  993180,
+  858211,
+  1429556
+ ],
+ "FVZ 2728 AT": [
+  376267,
+  542971,
+  658564,
+  987055,
+  771244,
+  1429556
+ ]
+}
+const costs=t=>rates[scheduleKey(t)]
+const costTotal=t=>costs(t).reduce((a,b)=>a+b,0)
+const gross=n=>Math.round(n*119/100)
+function maintenance(t){
+ const net=costTotal(t)
+ return `<section class="services"><h2>Mantenciones hasta 100.000 km</h2>
+ <p>Seis servicios de referencia · Pauta de noviembre de 2026 · ${scheduleKey(t)}. Confirma plazos por tiempo, horas o uso intensivo con el taller.</p>
+ <table><thead><tr><th>Km</th><th>Neto</th><th>Con IVA</th></tr></thead><tbody>
+ ${costs(t).map((value,i)=>'<tr><th>'+num(intervals[i])+'</th><td>'+money(value)+'</td><td>'+money(gross(value))+'</td></tr>').join('')}
+ <tr><th>Total</th><td><b>${money(net)}</b></td><td><b>${money(gross(net))}</b></td></tr></tbody></table>
+ <p>Promedio neto de ${(net/100000).toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2})} pesos por km. IVA del 19% calculado sobre el total neto. El redondeo por visita puede generar diferencias de pesos.</p>
+ <p>Valores de lista sin descuentos ni reparaciones adicionales. No se suman al precio de compra. Las variantes de cabina y batalla utilizan la pauta de su modelo y transmisión.</p></section>`
+}
 function profile(){
  const t=trucks[current],on=selected.has(current)
  const data=technical([t])
@@ -1252,6 +1420,7 @@ function profile(){
  <a href="https://wa.me/?text=${encodeURIComponent('Chevrolet '+t.modelo+' · '+url)}" target="_blank" rel="noopener">WhatsApp ↗</a></div>
  <p>${data['Verificación'][1][1](t)}</p>
  </section>`
+ el('profile').innerHTML+=uses(t)+dimensions(t)+maintenance(t)+explain(t)
  delete data['Verificación']
  el('profile').innerHTML+=Object.entries(data).map(([name,fields])=>'<section><h2>'+name+'</h2><table>'+fields.map(([label,get])=>'<tr><th scope="row">'+label+'</th><td>'+get(t)+'</td></tr>').join('')+'</table></section>').join('')+'<p>— Sin dato confirmado. MT = manual · AMT = automatizada · AT = automática. Valida las dimensiones y cargas por eje antes de instalar el equipo.</p>'
  syncButton()
@@ -1351,6 +1520,10 @@ function render(){
  ['Margen de peso',t=>delta(t.carga-w-goal,kg)],
  ['Margen de largo',t=>!len?'Sin equipo':!t.largo?'Por validar':delta(t.largo-len,mm)],
  ['Chasis neto',t=>money(t.precio)],['Equipo neto',()=>money(cost)],['Total neto',t=>money(t.precio+cost)],['IVA (19%)',t=>money(Math.round((t.precio+cost)*.19))],['Total con IVA',t=>'<b>'+money(Math.round((t.precio+cost)*1.19))+'</b>']]}
+ rows['Mantenciones · nov. 2026 · fuera del precio de compra']=[
+ ...intervals.map((km,i)=>[num(km)+' km neto',t=>money(costs(t)[i])]),
+ ['Total neto a 100.000 km',t=>money(costTotal(t))],
+ ['Total con IVA a 100.000 km',t=>money(gross(costTotal(t)))]]
  Object.assign(rows,technical(list))
  out.innerHTML='<table><thead><tr><th>Chevrolet</th>'+list.map(t=>'<th>'+t.modelo+'</th>').join('')+'</tr></thead><tbody>'+Object.entries(rows).map(([name,fields])=>{
  const body=fields.map(([label,get])=>{const vals=list.map(get)
