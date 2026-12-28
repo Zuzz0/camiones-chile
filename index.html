@@ -429,7 +429,7 @@ main{margin-top:-24px}.jobs{padding:16px}.jobs>div{grid-template-columns:1fr 1fr
 .enlarge{position:absolute;bottom:37px;right:9px;background:var(--navy);color:white;border:0;min-height:38px;padding:8px 12px;font-size:12px}
 #zoom{padding:20px;width:min(920px,96vw)}
 #zoom .detail{height:min(65vh,580px);margin-top:12px}
-#zoom .source{color:var(--link)}
+#zoom .source{color:var(--muted)}
 #profile>section:first-of-type{margin-bottom:16px}
 #profile>section:first-of-type .actions{gap:8px}
 #profile>section:first-of-type dl dd{font-size:clamp(17px,2vw,23px)}
@@ -1740,6 +1740,7 @@ body.printProfile #profile .specPanel[hidden]{display:block!important}
 <script>
 const el=id=>document.getElementById(id),num=n=>n.toLocaleString('es-CL'),kg=n=>num(n)+' kg',money=n=>'$'+num(n),mm=n=>n?num(n)+' mm':'Por validar'
 
+for(const t of trucks)if(t.nota)t.nota=t.nota.replace(' El enlace muestra la gama NPR.','')
 const selected=new Set()
 const officialPhotos={
  "NKR 615": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-nkr-eurovi-camion/versiones/versiones-camiones-chevrolet-nkr-615.png?imwidth=1200",
@@ -1762,9 +1763,9 @@ const officialPhotos={
 }
 function photo(t,mode='card'){
  const src=officialPhotos[t.modelo]
- const source='https://www.chevrolet.cl/camiones/'+family(t).toLowerCase()+'-camion'
+
  const attr=mode==='card'?'loading="lazy"':''
- return `<div class="vehicle ${mode}"><img ${attr} decoding="async" referrerpolicy="no-referrer" alt="Chevrolet ${t.modelo} · referencia" src="${src}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.split('?')[0]}else{this.hidden=true;this.nextElementSibling.hidden=false}"><div class="substitute" hidden><svg viewBox="0 0 210 70" aria-hidden="true"><path fill="#afbdca" d="M5 51V30L15 5H59V41H205V51Z"/><path fill="#223f59" d="M12 29L20 10H49V29Z"/><g stroke="#18344d" stroke-width="7" fill="white"><circle cx="32" cy="52" r="12"/><circle cx="165" cy="52" r="12"/></g></svg>Esquema referencial</div></div>`+(mode==='detail'?`<a class="source" target="_blank" rel="noopener noreferrer" href="${source}">Referencia · Chevrolet Chile ↗</a>`:'')
+ return `<div class="vehicle ${mode}"><img ${attr} decoding="async" referrerpolicy="no-referrer" alt="Chevrolet ${t.modelo} · referencia" src="${src}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.split('?')[0]}else{this.hidden=true;this.nextElementSibling.hidden=false}"><div class="substitute" hidden><svg viewBox="0 0 210 70" aria-hidden="true"><path fill="#afbdca" d="M5 51V30L15 5H59V41H205V51Z"/><path fill="#223f59" d="M12 29L20 10H49V29Z"/><g stroke="#18344d" stroke-width="7" fill="white"><circle cx="32" cy="52" r="12"/><circle cx="165" cy="52" r="12"/></g></svg>Esquema referencial</div></div>`+(mode==='detail'?`<span class="source">Imagen de referencia · Chevrolet Chile</span>`:'')
 }
 function jumpTo(id){
  const target=el(id)
@@ -1966,9 +1967,7 @@ function specSections(t,data){
  const weight=name=>/peso|tara|carga|capacidad eje/i.test(name)
  const block=(title,body)=>'<section><h2>'+title+'</h2>'+body+'</section>'
  const stats=rows=>'<dl class="highlights">'+rows.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'
- const link=(url,label)=>'<a class="sourceLink" target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>'
- const pdf=/\.pdf($|\?)/i.test(t.fuente)
- const docs=(pdf?link(t.fuente,'Ficha técnica oficial · PDF'):'<p>Para esta versión de doble cabina está disponible el enlace a la gama NPR. No hay un PDF individual vinculado.</p>')+link(t.web||t.fuente,'Chevrolet Chile · '+family(t))
+ const docs='<p>La ficha completa del Chevrolet '+t.modelo+' reúne las especificaciones, las dimensiones, los precios y la pauta de mantenciones hasta los 100.000 km. Para descargarla, selecciona «Guardar como PDF» en la ventana de impresión.</p>'
  const alternatives=trucks.filter(x=>x!==t).sort((a,b)=>Math.abs(a.carga-t.carga)-Math.abs(b.carga-t.carga)).slice(0,3)
  const panels=[
  ['Resumen',block('Datos destacados',stats([['Potencia',t.potencia],['Torque',num(t.torque)+' Nm'],['Peso bruto',kg(t.pbv)],['Entre ejes',mm(t.ejes)]]))+uses(t)],
@@ -1979,7 +1978,7 @@ function specSections(t,data){
  ['Cabina',table('Cabina y respaldo','Cabina, equipamiento y garantía')],
  ['Mantenciones',maintenance(t)],
  ['Costos',block('Compra y mantenciones a 100.000 km',stats([['Chasis neto',money(t.precio)],['Mantenciones netas',money(costTotal(t))],['Suma neta',money(t.precio+costTotal(t))],['Suma con IVA',money(gross(t.precio+costTotal(t)))]])+'<p>Valores de referencia sin carrocería, accesorios, flete ni gastos de operación. Para incluir consumo, depreciación y otros gastos, configura tu escenario.</p><button class="gold" onclick="openSheet([current]);jumpTo(&quot;ownership&quot;)">Simular costos a 1, 3 y 5 años</button>')],
- ['Documentos',block('Documentación oficial',docs+'<p>Confirma la versión, la transmisión y las dimensiones antes de definir la carrocería.</p><button onclick="window.print()">Imprimir ficha completa / Guardar PDF</button>')]
+ ['Documentos',block('Ficha del camión',docs+'<button onclick="window.print()">Imprimir ficha completa / Guardar PDF</button>')]
  ]
  return '<div class="specWrap noprint"><div id="specTabs" role="tablist" aria-label="Ficha del camión">'+panels.map(([name],i)=>'<button role="tab" id="spec'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" aria-controls="panel'+i+'" onclick="selectSpec('+i+')" onkeydown="specKey(event,'+i+')">'+name+'</button>').join('')+'</div></div>'+
  panels.map(([name,html],i)=>'<div class="specPanel" role="tabpanel" tabindex="0" id="panel'+i+'" aria-labelledby="spec'+i+'" '+(i?'hidden':'')+'>'+html+'</div>').join('')+
@@ -1989,7 +1988,7 @@ function specSections(t,data){
 function profile(){
  const t=trucks[current],on=selected.has(current)
  const data=technical([t])
- const url=location.href.split('#')[0]+slug(t)
+
  const topCard=`
  <div class="line noprint"><a href="#catalogo">← Volver al catálogo</a><button class="heart" aria-pressed="${favorites.has(slug(t))}" onclick="favorite(current,this);draw()">${favorites.has(slug(t))?'♥ Favorito':'♡ Favorito'}</button><button onclick="window.print()">Imprimir / Guardar PDF</button></div>
  <section><div class="photoBlock">${photo(t,"detail")}<button class="enlarge" onclick="zoomPhoto()">Ampliar foto ⤢</button></div><div class="muted">CHASIS CABINA · EURO VI · CHILE</div>
@@ -2001,7 +2000,7 @@ function profile(){
  <div class="actions"><button class="gold" onclick="openSheet([current])">Configurar equipo</button><button onclick="openSheet([current]);jumpTo('ownership')">Calcular TCO</button>
  <button id="addModel" onclick="toggle(current)"></button>
  <button onclick="copyLink(this)">Copiar enlace</button>
- <a href="https://wa.me/?text=${encodeURIComponent('Chevrolet '+t.modelo+' · '+url)}" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+ </div>
  </section>`
  el('profile').innerHTML=topCard+specSections(t,data)
  syncButton()
@@ -2324,7 +2323,7 @@ function technical(list){
  const group=/eje|voladizo|bastidor|trocha|RTW/i.test(key)?'Pesos y dimensiones':/Cilindros|rpm|Postratamiento|Combustible|Caja|Alternador/.test(key)?'Motor y transmisión':/freno|alarma|estacionamiento|limitador|tracción|pendiente|suspensión|certificación|rodado/i.test(key)?'Chasis y seguridad':'Cabina y respaldo'
  rows[group].push([key,t=>t.detalle[key]==null?'—':num(t.detalle[key])])
  }
- rows['Verificación']=[['Observaciones',t=>t.nota||'—'],['Fuente',t=>'<a target="_blank" rel="noopener" href="'+t.fuente+'">'+(t.web?'Ficha PDF':'Gama NPR')+' ↗</a>'+(t.web?' · <a target="_blank" rel="noopener" href="'+t.web+'">Marca ↗</a>':'')]]
+ rows['Verificación']=[['Observaciones',t=>t.nota||'—'],['Fuente',()=> 'Chevrolet Chile']]
  return rows
 }
 function analyze(models,w,len,cost,goal,priority){
@@ -2465,7 +2464,7 @@ function recommend(){
  const q={job:el('job').selectedIndex,cargo:+v('cargoA'),people:+v('passA'),mass:+v('massA'),len:+v('lenA'),cost:+v('costA'),budget:+v('limitA'),ax:v('axA'),gear:v('gearA'),cab:v('cabA'),rank:v('rankA')}
  const {ok,review,over,fit,heavy,long}=shortlist(q)
  picks=ok.slice(0,3).map(x=>x.id)
- const cards=ok.slice(0,3).map(({t,price,margin,cap},i)=>'<article>'+photo(t)+'<small>'+(i===0?'PRIMERA OPCIÓN':'ALTERNATIVA '+(i+1))+'</small><h3>'+t.modelo+'</h3><p>'+t.traccion+' · '+t.caja+' · Cabina '+cabin(t)+'</p><b>'+money(price)+' neto</b><p>'+kg(cap)+' disponibles · '+kg(margin)+' de margen'+(q.len?'<br>'+num(t.largo-q.len)+' mm de margen de largo':'')+'</p><p>Mantenciones a 100.000 km · '+money(costTotal(t))+' netos<br>Compra + mantenciones · '+money(price+costTotal(t))+' netos<br>Compra por kg disponible · '+money(Math.round(price/cap))+'</p><a href="'+slug(t)+'">Ver ficha ↗</a></article>').join('')
+ const cards=ok.slice(0,3).map(({t,price,margin,cap},i)=>'<article>'+photo(t)+'<small>'+(i===0?'PRIMERA OPCIÓN':'ALTERNATIVA '+(i+1))+'</small><h3>'+t.modelo+'</h3><p>'+t.traccion+' · '+t.caja+' · Cabina '+cabin(t)+'</p><b>'+money(price)+' neto</b><p>'+kg(cap)+' disponibles · '+kg(margin)+' de margen'+(q.len?'<br>'+num(t.largo-q.len)+' mm de margen de largo':'')+'</p><p>Mantenciones a 100.000 km · '+money(costTotal(t))+' netos<br>Compra + mantenciones · '+money(price+costTotal(t))+' netos<br>Compra por kg disponible · '+money(Math.round(price/cap))+'</p><a href="'+slug(t)+'">Ver ficha →</a></article>').join('')
  out.innerHTML='<h3>'+(ok.length?ok.length+' de 17 versiones cumplen los criterios':'Sin coincidencias confirmadas')+'</h3><p>'+(fit?'Descartes sucesivos por peso ('+heavy+'), largo ('+long+') y presupuesto ('+over.length+').':'Prueba otra combinación de tracción, transmisión o cabina.')+(over.length&&!ok.length?' La opción más barata que supera tu presupuesto requiere '+money(Math.min(...over)-q.budget)+' adicionales, antes de validar la carrocería.':'')+'</p>'+
  (cards?'<p>Orden según la prioridad elegida. En empate se prioriza el menor precio de compra.</p><div class="grid">'+cards+'</div><p><button class="gold" onclick="usePicks()">'+(picks.length>1?'Comparar las '+picks.length+' opciones':'Configurar esta opción')+'</button></p><p>Se cargará esta simulación en el configurador, reemplazando los accesorios anteriores. Revisa el ancho y alto de ejemplo.</p>':'')+
  (review.length?'<details><summary>Requieren revisión del carrocero ('+review.length+')</summary>'+review.map(({t,reason})=>'<p><a href="'+slug(t)+'">'+t.modelo+'</a> · '+reason+'</p>').join('')+'</details>':'')
