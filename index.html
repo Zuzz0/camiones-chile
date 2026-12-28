@@ -333,6 +333,92 @@ main{margin-top:-24px}.jobs{padding:16px}.jobs>div{grid-template-columns:1fr 1fr
 #navLinks.shown{grid-template-columns:1fr 1fr}#navLinks button{padding:8px;font-size:13px}
 #pickList{grid-template-columns:1fr}
 }
+}@media screen{
+#browse{display:grid;grid-template-columns:244px minmax(0,1fr);gap:22px;align-items:start}
+#rail,.bar{background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius)}
+#rail{padding:17px;min-width:0}
+#rail h3{font-size:19px}
+#rail .line{gap:2px;border-bottom:1px solid var(--line);margin-bottom:13px}
+#rail .line button{padding:0;border:0;color:var(--link);font-size:12px}
+#refine{display:grid;gap:13px;margin-top:13px}
+#rail label{min-width:0;display:block}
+#rail input,#rail select{background-color:#f9fbfd;font-size:14px;min-height:43px}
+#rail .find{position:relative}
+.find label:after{content:"";position:absolute;bottom:13px;left:12px;width:18px;height:18px;background:var(--muted);mask:var(--i-search) center/contain no-repeat;pointer-events:none}
+#more,#showResults{display:none}
+#catalog{min-width:0;scroll-margin-top:12px}
+.bar,.switches,.bar label,#tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{padding:12px 14px;margin-bottom:14px}
+.bar label{gap:6px;font-size:12px}
+#sort{width:auto;margin:0;font-size:13px;min-height:42px;padding:8px}
+#count{font-size:17px;margin-right:auto}
+.switches{background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.switches button{background:transparent;border:0;min-height:38px;padding:8px 12px;font-size:13px}
+.switches button[aria-pressed=true]{background:var(--navy);color:white}
+.views svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;width:18px}
+#tags{gap:7px;margin-bottom:14px}
+#tags:empty{display:none}
+#tags button{min-height:34px;border:1px solid #c9daef;padding:6px 11px;background:#e8f1fd;color:#174574;font-size:13px;border-radius:20px;overflow-wrap:anywhere}
+#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards>section{grid-column:1/-1}
+#cards .vehicle{height:185px;background:white}
+#cards .chosen .vehicle{background:#fff8e7}
+#cards .cost{margin-top:auto}
+#cards .cost small{letter-spacing:0;font-size:12px;white-space:nowrap}
+#cards .actions>*{font-size:14px}
+#cards.asList{grid-template-columns:minmax(0,1fr)}
+#cards.asList article{display:grid;grid-template-columns:24% minmax(0,1fr);grid-template-areas:"pic title" "pic specs" "price actions";align-items:center;gap:10px 20px;padding:17px}
+#cards.asList .vehicle{grid-area:pic;margin:0;height:135px}
+#cards.asList article .line{grid-area:title;margin:0}
+#cards.asList article .line span{position:static}
+#cards.asList dl{grid-area:specs;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:10px 0}
+#cards.asList dl dd{font-size:15px}
+#cards.asList .actions{grid-area:actions;margin:0}
+#cards.asList .cost{grid-area:price;margin:0}
+#cards.asList .cost strong{font-size:20px;margin:2px 0 0}
+#cards.asList .cost small{display:block;font-size:11px}
+@media(max-width:1080px){
+#browse{grid-template-columns:215px minmax(0,1fr);gap:14px}
+#cards .actions>*{font-size:12px}
+#cards article{padding:14px}
+#cards .vehicle{margin:-6px -6px 12px}
+#cards.asList dl dt:before{display:none}
+.bar label{font-size:0;gap:0}
+}
+@media(max-width:950px){
+#browse{grid-template-columns:minmax(0,1fr)}
+#rail{padding:14px}
+#rail .line{margin-bottom:6px}
+#rail .find{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px}
+#more,#showResults{display:block}
+#refine{display:none}
+#refine.expanded{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+#showResults{grid-column:1/-1}
+#rail:has(.expanded) .line{display:flex}
+#rail input,#rail select{font-size:16px}
+}
+@media(max-width:700px){
+#cards{grid-template-columns:minmax(0,1fr)}
+.bar{display:grid;grid-template-columns:1fr auto;padding:10px;gap:8px}
+.bar label{grid-column:1;grid-row:2}
+#sort{width:100%}
+#count{font-size:15px}
+.bar .switches{justify-self:end}
+#cards.asList article{grid-template-columns:34% minmax(0,1fr);grid-template-areas:"pic title" "pic price" "specs specs" "actions actions";gap:6px 10px;padding:12px}
+#cards.asList .vehicle{height:104px}
+#cards.asList .heart{top:5px;left:5px;min-height:32px;width:32px;font-size:19px}
+#cards.asList h3{font-size:17px}
+#cards.asList h3:before,#cards.asList .cost .muted{display:none}
+#cards.asList .line{gap:4px}
+#cards.asList .line span{font-size:11px;padding:3px 6px}
+#cards.asList dl{grid-template-columns:1fr 1fr;padding:8px 0;gap:6px}
+#cards.asList dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#cards.asList dl dt{font-size:11px}
+#cards.asList dl dd{font-size:13px}
+#cards .actions>*{font-size:13px}
+#cards.asList .cost strong{font-size:18px}
+}
+@media(max-width:380px){.bar .switches button{padding:6px;font-size:12px}#cards .actions>*{font-size:12px}#count{font-size:13px}}
 }</style></head><body>
 <nav aria-label="Principal"><a class="brand" href="#inicio" onclick="event.preventDefault();goHome('start')"><b>CAMIONES <i>/</i> CHILE</b></a>
 <button id="menuToggle" aria-expanded="false" aria-controls="navLinks" onclick="menu(!el('navLinks').classList.contains('shown'))">Menú ☰</button>
@@ -376,9 +462,20 @@ main{margin-top:-24px}.jobs{padding:16px}.jobs>div{grid-template-columns:1fr 1fr
 <label>Cabina<select id="cabA"><option value="">Cualquiera</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label>
 <label>Prioridad<select id="rankA"></select></label>
 </div><p>Al cambiar el trabajo se restablecen las cifras del equipo. El cálculo verifica peso y largo. Ancho, altura, montaje y cargas por eje requieren validación técnica.</p></form>
-<div id="answers" aria-live="polite"></div></details></section><div id="catalogStart"><h2>Catálogo Chevrolet</h2><p id="compareTip" role="status" hidden>Selecciona entre dos y cuatro versiones con «+ Comparar». Luego usa el botón de la barra inferior.</p></div><section class="filters"><label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label><label>Carga mínima (kg)<input type="number" id="min" min="0" placeholder="Sin mínimo"></label><label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label><label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label><button id="more" aria-expanded="false" onclick="updateMore(true)">Más filtros +</button><label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label><label>Presupuesto neto de chasis ($)<input type="number" min="0" id="budget" placeholder="Sin máximo"></label><label>Largo carrozable mín. (mm)<input id="bodyMin" type="number" min="0" placeholder="Sin mínimo"></label><label>Potencia mínima (CV)<input type="number" min="0" id="power" placeholder="Sin mínimo"></label><label>Cabina<select id="cab"><option value="">Todas</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label><label>Familia<select id="family"><option value="">Todas</option></select></label></section><p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
-<div id="catalog"><div class="line"><h2 id="count" aria-live="polite"></h2><button onclick="resetFilters()">Limpiar filtros</button></div><div class="grid" id="cards"></div></div>
-<p>Precios netos de referencia en CLP, diciembre de 2026. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><div id="profile" hidden></div>
+<div id="answers" aria-live="polite"></div></details></section><div id="catalogStart"><h2>Catálogo Chevrolet</h2><p id="compareTip" role="status" hidden>Selecciona entre dos y cuatro versiones con «+ Comparar». Luego usa el botón de la barra inferior.</p></div><div id="browse">
+<aside id="rail" aria-label="Filtros de camiones">
+<div class="line"><h3>Filtros</h3><button onclick="resetFilters()">Limpiar filtros</button></div>
+<div class="find"><label>Buscar versión<input id="q" type="search" placeholder="Ej. NPR 818"></label><button id="more" aria-expanded="false" aria-controls="refine" onclick="updateMore(true)">Filtros</button></div>
+<div id="refine"><label>Familia<select id="family"><option value="">Todas</option></select></label><label><span id="budgetLabel">Presupuesto neto ($)</span><input type="number" min="0" id="budget" placeholder="Sin máximo"></label><label>Carga mínima (kg)<input type="number" id="min" min="0" placeholder="Sin mínimo"></label><label>Largo carrozable mín. (mm)<input id="bodyMin" type="number" min="0" placeholder="Sin mínimo"></label><label>Transmisión<select id="box"><option value="">Todas</option><option value="MT">Manual</option><option value="AMT">Automatizada</option><option value="AT">Automática</option></select></label><label>Tracción<select id="drive"><option value="">Todas</option><option>4x2</option><option>4x4</option><option>6x4</option></select></label><label>Cabina<select id="cab"><option value="">Todas</option><option>Simple</option><option>Doble</option><option>Extendida</option></select></label><label>Potencia mínima (CV)<input type="number" min="0" id="power" placeholder="Sin mínimo"></label><button id="showResults" class="gold" onclick="updateMore(true);el('catalog').scrollIntoView()">Ver resultados</button></div></aside>
+<div id="catalog">
+<div class="bar"><h3 id="count" aria-live="polite"></h3>
+<div class="switches" role="group" aria-label="Precio del chasis"><button id="netMode" aria-pressed="true" onclick="pricing(false)">Neto</button><button id="taxMode" aria-pressed="false" onclick="pricing(true)">Con IVA</button></div>
+<label>Ordenar por<select id="sort"><option value="pbv">Peso bruto</option><option value="precio">Menor precio</option><option value="carga">Mayor carga</option></select></label>
+<div class="switches views" role="group" aria-label="Presentación del catálogo"><button id="tiles" title="Cuadrícula" aria-label="Cuadrícula" aria-pressed="true" onclick="layout(false)"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button><button id="rows" title="Lista" aria-label="Lista" aria-pressed="false" onclick="layout(true)"><svg viewBox="0 0 20 20"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg></button></div></div>
+<div id="tags" aria-label="Filtros aplicados"></div>
+<p id="lengthNote" hidden>El filtro de largo excluye los FVZ porque su máximo carrozable está por confirmar.</p>
+<div class="grid" id="cards"></div></div></div>
+<p>Precios referenciales de chasis cabina en CLP, diciembre de 2026. El selector aplica al catálogo y su presupuesto. IVA del 19 %. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><div id="profile" hidden></div>
 <footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div></footer>
 <dialog id="sheet"><div class="line top"><h2 id="heading"></h2><button onclick="el('sheet').close()">Cerrar ×</button></div><div class="jump noprint"><button onclick="jumpTo('params')">Equipamiento</button><button onclick="jumpTo('build')">Resumen</button><button onclick="jumpTo('ownership')">Costo total</button><button onclick="jumpTo('result')">Tabla técnica</button></div><div class="inner">
 <div id="equipError" role="alert" hidden></div><form id="params" onsubmit="return false">
@@ -1902,19 +1999,56 @@ let list=[]
 function matching(){
  const normalize=v=>v.toUpperCase().replace(/CHEVROLET|[\s-]/g,''),term=normalize(el('q').value),order=el('sort').value
  return trucks.map((t,i)=>({t,i})).filter(({t})=>normalize(t.modelo).includes(term)&&t.caja.startsWith(el('box').value)&&(!el('drive').value||t.traccion===el('drive').value)&&t.carga>=Number(el('min').value)
- &&(!el('budget').value||t.precio<=Number(el('budget').value))
+ &&(!el('budget').value||(withTax?gross(t.precio):t.precio)<=Number(el('budget').value))
  &&(+el('bodyMin').value<=0||t.largo>=+el('bodyMin').value)
  &&parseInt(t.potencia)>=+el('power').value
  &&(!el('cab').value||el('cab').value===cabin(t))
  &&(!el('family').value||el('family').value===family(t))).sort((a,b)=>(order==='carga'?-1:1)*(a.t[order]-b.t[order]))
 }
+let withTax=false,compact=false,expanded=false,originalBudget=null
+function layout(rows){
+ compact=rows
+ el('cards').className=rows?'grid asList':'grid'
+ el('tiles').setAttribute('aria-pressed',String(!rows))
+ el('rows').setAttribute('aria-pressed',String(rows))
+}
+function pricing(tax){
+ if(tax===withTax)return
+ const field=el('budget')
+ if(!field.validity.valid){expanded=true;updateMore();field.reportValidity();return}
+ if(field.value!==''){
+ if(!originalBudget)originalBudget={tax:withTax,value:Number(field.value)}
+ const x=originalBudget.value
+ field.value=originalBudget.tax===tax?x:tax?gross(x):Math.floor((x*100+49)/119)
+ }
+ withTax=tax
+ el('budgetLabel').textContent=tax?'Presupuesto con IVA ($)':'Presupuesto neto ($)'
+ el('netMode').setAttribute('aria-pressed',String(!tax))
+ el('taxMode').setAttribute('aria-pressed',String(tax))
+ draw()
+}
+function displayPrice(t){
+ const amount=withTax?gross(t.precio):t.precio
+ return '<div class="cost"><div class="muted">Chasis cabina desde</div><strong>'+money(amount)+' <small>'+(withTax?'IVA incluido':'+ IVA')+'</small></strong></div>'
+}
+const names={q:'Buscar',family:'Familia',min:'Carga mín.',budget:'Hasta',power:'Potencia mín.',bodyMin:'Largo mín.',drive:'Tracción',cab:'Cabina',box:'Caja'}
+function dropFilter(k){
+ el(k).value=''
+ if(k==='budget')originalBudget=null
+ draw()
+}
 function updateMore(toggle=false){
- const button=el('more'),panel=button.parentNode
- if(toggle)panel.classList.toggle('expanded')
- const count=['drive','budget','bodyMin','power','cab','family'].filter(k=>el(k).value!=='').length
- const open=panel.classList.contains('expanded')
- button.setAttribute('aria-expanded',String(open))
- button.textContent=(open?'Menos filtros −':'Más filtros +')+(count?' ('+count+')':'')
+ if(toggle)expanded=!expanded
+ const keys=Object.keys(names).filter(k=>el(k).value!=='')
+ el('more').setAttribute('aria-expanded',String(expanded))
+ el('refine').className=expanded?'expanded':''
+ el('more').textContent=expanded?'Cerrar −':'Filtros'+(keys.length?' ('+keys.length+')':'')
+ el('tags').innerHTML=keys.map(k=>{
+ const val=String(el(k).value)
+ const safe=val.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const label=k==='budget'?money(+val)+(withTax?' con IVA':' neto'):safe+({power:' CV',min:' kg',bodyMin:' mm'}[k]||'')
+ return '<button onclick="dropFilter(&quot;'+k+'&quot;)">'+names[k]+' · '+label+' ×</button>'
+ }).join('')
 }
 function draw(){
  updateMore()
@@ -1922,12 +2056,13 @@ function draw(){
  const items=invalid?[]:matching()
  el('lengthNote').hidden=+el('bodyMin').value<=0
  syncButton()
+ el('showResults').textContent='Ver resultados ('+items.length+')'
  el('count').textContent=items.length+' de '+trucks.length+' versiones'
  el('cards').innerHTML=items.map(({t,i})=>{
  const on=selected.has(i)
  return '<article class="'+(on?'chosen':'')+'">'+photo(t)+heart(t,i)+'<div class="line"><h3>'+t.modelo+'</h3><span>'+t.traccion+'</span></div><dl>'+
  [['Carga de chasis',kg(t.carga)],['Largo carrozable',mm(t.largo)],['Potencia',t.potencia],['Torque',num(t.torque)+' Nm'],['Cabina',cabin(t)],['Transmisión',t.caja]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
- '</dl><div class="muted">Precio neto desde</div><strong>'+money(t.precio)+' <small>+ IVA</small></strong><div class="actions"><a href="'+slug(t)+'" aria-label="Ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
+ '</dl>'+displayPrice(t)+'<div class="actions"><a href="'+slug(t)+'" aria-label="Ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
  }).join('')||(invalid?'<section role=alert>Revisa los filtros. Ingresa valores enteros iguales o mayores que cero.</section>':'<section>No encontramos versiones con esos filtros. Prueba con menos carga o limpia los filtros.</section>')
  el('total').textContent=selected.size+' / 4 elegidos'
  el('chips').innerHTML=[...selected].map(i=>'<button onclick="toggle('+i+')">'+trucks[i].modelo+' ×</button>').join('')
@@ -1935,7 +2070,7 @@ function draw(){
  el('compare').disabled=selected.size<2
  el('compare').textContent=selected.size<2?'Elige al menos 2':'Comparar '+selected.size+' →'
 }
-function resetFilters(){for(const id of filterIDs)el(id).value='';el('sort').value='pbv';draw()}
+function resetFilters(){originalBudget=null;for(const id of filterIDs)el(id).value='';el('sort').value='pbv';draw()}
 function toggle(i){if(selected.has(i))selected.delete(i);else if(selected.size<4)selected.add(i);draw()}
 const assumptions=[
  ['eff','Rendimiento (km/L)',5,0.1,50],
@@ -2187,7 +2322,7 @@ function render(){
  return body?'<tr class="group"><th colspan="'+(list.length+1)+'">'+name+'</th></tr>'+body:''
  }).join('')+'</tbody></table>'
 }
-for(const k of filterIDs)el(k).oninput=draw
+for(const k of filterIDs)el(k).oninput=()=>{if(k==='budget')originalBudget=null;draw()}
 el('bodyType').innerHTML=bodies.map(x=>'<option>'+x[0]+'</option>').join('')
 el('bodyType').onchange=equipment
 el('params').oninput=e=>{if(e.target.id!=='bodyType')render()}
