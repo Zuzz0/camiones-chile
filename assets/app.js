@@ -264,6 +264,7 @@ function goHome(where,job){
 window.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 updateFavorites()
 function route(){
+ for(const id of ['saveDialog','myConfigs'])if(el(id).open)el(id).close()
  if(el('zoom').open)el('zoom').close()
  if(el('sheet').open)el('sheet').close()
  const next=trucks.findIndex(t=>slug(t)===location.hash)
@@ -274,6 +275,7 @@ function route(){
  document.title=current<0?originalTitle:'Chevrolet '+trucks[current].modelo+' · Ficha técnica'
  if(current>=0)profile()
  window.scrollTo(0,current>=0?0:priorScroll)
+ configRoute()
  const shared=readSelection(location.hash)
  if(shared.length){selected.clear();shared.forEach(i=>selected.add(i));draw();openSheet(shared)}
  if(current<0&&destination){const args=destination;destination=null;goHome(...args)}
@@ -445,12 +447,20 @@ function compareView(){
  return '<div><h4>'+t.modelo+'</h4><b>'+(d===0?'Mismo precio neto':money(Math.abs(d))+(d>0?' más':' menos')+' en la compra neta')+'</b><p>Carga disponible · '+change(load,'kg')+'<br>Largo carrozable · '+length+'<br>Potencia · '+change(parseInt(t.potencia)-parseInt(base.potencia),'CV')+'<br>Torque · '+change(t.torque-base.torque,'Nm')+'</p><p>Mantenciones a 100.000 km<br><b>'+difference(t,costTotal,money)+'</b></p><p>Compra + mantenciones<br><b>'+difference(t,x=>price(x)+costTotal(x),money)+'</b></p><strong class="'+(report.eligible.includes(t)?'ok':'warn')+'">'+report.state(t)+'</strong></div>'
  }).join('')+'</div>'
 }
-function openSheet(ids){
+function openSheet(ids,saved=null){
  list=ids.map(i=>trucks[i]);setupT();initCompare();showStep(0)
  el('ownership').open=false
  el('heading').textContent=list.length===1?'Chevrolet '+list[0].modelo:'Comparación Chevrolet'
  el('diffLabel').hidden=list.length===1
  el('diff').checked=false
+ if(saved){
+ el('reference').selectedIndex=saved.s[3]
+ el('focusT').selectedIndex=saved.s[5]
+ changeColumn(0,saved.s[5])
+ el('diff').checked=saved.d
+ el('ownership').open=saved.o
+ showStep(4)
+ }
  render();el('sheet').showModal();el('sheet').querySelectorAll('.scroll').forEach(x=>{x.scrollLeft=0;x.scrollTop=0});el('sheet').scrollTop=el('result').scrollTop=el('result').scrollLeft=0;el('sheet').querySelectorAll('.jump').forEach(x=>x.scrollLeft=0)
 }
 const bodies=[
