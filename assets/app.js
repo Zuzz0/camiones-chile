@@ -280,6 +280,11 @@ function route(){
  if(shared.length){selected.clear();shared.forEach(i=>selected.add(i));draw();openSheet(shared)}
  if(current<0&&destination){const args=destination;destination=null;goHome(...args)}
 }
+el('sheet').onclose=()=>{
+ if(!el('sheet').open && /^(#sim|#comparar)\//.test(location.hash)){
+  history.replaceState(history.state,'',location.pathname+location.search)
+ }
+}
 history.scrollRestoration='manual'
 window.addEventListener('hashchange',route)
 window.onbeforeprint=()=>document.body.classList.toggle('printProfile',current>=0&&!el('sheet').open)

@@ -10,8 +10,8 @@
 <script defer src="chevrolet.js?v=9"></script>
 <script defer src="assets/chevrolet-data.js?v=9"></script>
 <script defer src="assets/tco.js?v=9"></script>
-<script defer src="assets/configs.js?v=10"></script>
-<script defer src="assets/app.js?v=10"></script><style>
+<script defer src="assets/configs.js?v=12"></script>
+<script defer src="assets/app.js?v=12"></script><style>
 .vault{width:min(540px,94vw);padding:22px;max-height:88dvh;overflow-wrap:anywhere}
 .vault input{font-size:16px;margin:10px 0}
 .vault hr{border:0;border-top:1px solid var(--line);margin:20px 0}
@@ -95,7 +95,7 @@
 <hr><h3>Compartir la simulación</h3>
 <p>Quien reciba el enlace verá modelos, accesorios, valores de equipo y supuestos de operación. El nombre privado queda fuera. Los precios de chasis y mantenciones se recalculan con el catálogo disponible al abrirlo.</p>
 <button id="copyFull" onclick="copyConfig()">Copiar enlace completo</button>
-<input id="fullUrl" aria-label="Enlace de la simulación" readonly hidden>
+<input id="fullUrl" onclick="this.select()" aria-label="Enlace de la simulación" readonly hidden>
 </dialog>
 <dialog class="vault" id="myConfigs" aria-labelledby="libraryTitle">
 <div class="line"><h2 id="libraryTitle">Mis simulaciones</h2><button onclick="el('myConfigs').close()">Cerrar ×</button></div>

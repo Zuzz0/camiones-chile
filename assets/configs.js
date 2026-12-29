@@ -76,6 +76,8 @@ function prepareConfig(){
  try{
  if(!el('params').checkValidity()||!el('tform').checkValidity())throw Error()
  pendingConfig=encodeConfig(captureConfig())
+ el('fullUrl').value=location.href.split('#')[0]+'#sim/'+pendingConfig
+ el('fullUrl').hidden=false
  configMessage(bodies[typeIndex()][0]+' · '+kg(+el('goal').value)+' de mercadería')
  }catch{configMessage('Revisa los campos de equipamiento y los supuestos del TCO antes de guardar.')}
  el('saveNow').disabled=el('copyFull').disabled=!pendingConfig
