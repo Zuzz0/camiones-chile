@@ -453,7 +453,12 @@ function compareView(){
  }).join('')+'</div>'
 }
 function openSheet(ids,saved=null){
- list=ids.map(i=>trucks[i]);setupT();initCompare();showStep(0)
+ list=ids.map(i=>trucks[i]);viewTruck=0;overhead=false
+ el('truckView').innerHTML=list.map((t,i)=>'<option value="'+i+'">'+t.modelo+'</option>').join('')
+ el('truckView').hidden=list.length===1
+ el('sideView').setAttribute('aria-pressed','true')
+ el('roofView').setAttribute('aria-pressed','false')
+ setupT();initCompare();showStep(0)
  el('ownership').open=false
  el('heading').textContent=list.length===1?'Chevrolet '+list[0].modelo:'Comparación Chevrolet'
  el('diffLabel').hidden=list.length===1
@@ -522,23 +527,81 @@ function guide(t,len){
  const r=ranges[t.modelo.toUpperCase()]?.[typeIndex()]
  return !r?'Sin referencia · consultar':(len<r[0]||len>r[1]?'Fuera del rango sugerido':'En rango sugerido')+' · '+num(r[0])+'–'+mm(r[1])
 }
-function sketch(t,len,h,parts){
- const shape=bodies[typeIndex()][6],L=Math.min(405,Math.max(70,len*0.046)),H=Math.min(119,Math.max(10,h*.044))
- const color=['#86a9c0','#e6a540','#279a89'][el('finish').selectedIndex]
- const has=j=>parts.some(x=>x[0]===extras[j][0])
- const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+fill+'"/>'
- let body=rect(151,148-H,L,H,color)
- if(shape==='tank')body='<rect x="151" y="'+(148-H)+'" width="'+L+'" height="'+H+'" rx="'+H/2+'" fill="'+color+'"/>'
- if(shape==='tip')body='<path d="M151 '+(148-H)+'h'+L+'l-16 '+H+'H160Z" fill="'+color+'"/>'
- if(shape==='crane')body=rect(151,137,L,11,color)+'<path d="M170 137V53L260 30l65 51" stroke="#bb6a28" stroke-width="12" fill="none"/>'
- if(shape==='rail')for(let a=1;a<4;a++)body+=rect(151+L*a/4,148-H,3,H,'#fff')
- if(shape==='cold')body+=rect(137,148-H,22,30,'#325471')
- if(has(3))body+=rect(167,155-H,34,Math.max(5,H-10),'#eef3fa')
- if(has(4))body+=rect(152+L,108,7,65,'#955128')
- const end=Math.max(265,151+(len?L:225))
- const wheel=x=>'<circle cx="'+x+'" cy="174" r="23" fill="#17293b"/><circle cx="'+x+'" cy="174" r="11" fill="#bdcad4"/>'
- return '<svg viewBox="0 0 590 215" style="width:100%;max-width:380px" role="img" aria-label="Vista ilustrativa de '+t.modelo+' · '+bodies[typeIndex()][0]+'"><path d="M10 198H580" stroke="#bccbd8"/>'+rect(38,147,end-38,16,'#354861')+'<path d="M28 165V105L49 60H143V165Z" fill="#cad8e5" stroke="#253c52"/>'+rect(53,71,72,39,'#244562')+(len?body:'')+(has(2)?rect(146,164,46,27,'#536277'):'')+wheel(86)+wheel(end-50)+(t.traccion==='6x4'?wheel(end-100):'')+'</svg>'
+let viewTruck=0, overhead=false
+function changeView(index,topView){
+ viewTruck=index;overhead=topView
+ const model=list[index]
+ el('sideView').setAttribute('aria-pressed',String(!overhead))
+ el('roofView').setAttribute('aria-pressed',String(overhead))
+ el('truckView').value=String(index)
+ if(el('drawing').innerHTML) drawTruck(model)
 }
+function drawTruck(t){
+ const parts=addItems(),len=+el('length').value,h=+el('height').value,b=+el('width').value
+ const weight=+el('weight').value+parts.reduce((s,x)=>s+x[1],0),cost=+el('cost').value+parts.reduce((s,x)=>s+x[2],0)
+ const margin=t.carga-weight-Number(el('people').value)-Number(el('goal').value)
+ el('drawing').innerHTML='<div class="blueprint">'+sketch(t,len,h,parts)+'<div><b>'+t.modelo+' · '+bodies[typeIndex()][0]+'</b>'+
+ (len?'<br>'+num(len)+' × '+num(b)+' × '+mm(h)+' (largo × ancho × alto)<br>Equipo · '+kg(weight)+' · '+money(cost)+' neto':'')+
+ '<br><strong class="'+(margin<0?'warn':'ok')+'">'+(margin<0?'Faltan ':'Margen ')+kg(Math.abs(margin))+'</strong>'+
+ (len?'<br>'+(!t.largo?'Largo máximo sin confirmar':len>t.largo?'<strong class="warn">Excede el largo en '+mm(len-t.largo)+'</strong>':'Largo máximo · '+mm(t.largo)):'')+
+ '<p>'+(len?parts.map(([n,k,p])=>n+' · '+kg(k)+' · '+money(p)).join('<br>'):'')+'</p></div></div><p>Esquema referencial sin escala. El equipo se aplica a todas las versiones. Se evalúan peso y largo disponible. Confirma ancho, altura, salientes, anclajes y cargas por eje con el carrocero.</p>'
+}
+function sketch(t,len,h,parts){
+ const i=typeIndex(),shape=bodies[i][6],has=j=>parts.some(x=>x[0]===extras[j][0])
+ const ink='#172f46',steel='#748fa4',sun='#f5ac30',white='#f8fbff',paint=['#b4cfdf',sun,'#14968d'][el('finish').selectedIndex]||steel
+ const dc=t.modelo.endsWith(' DC'),x=dc?174:126,ax=78+parseInt(t.ejes,10)*.047
+ const L=Math.min(560-x,Math.max(90,(len||t.largo||4900)*.047)),end=x+L,tail=Math.max(end,ax+(t.traccion==="6x4"?92:36))
+ const rect=(a,b,w,d,c,r=2)=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+d+'" rx="'+r+'" fill="'+c+'"/>'
+ const circle=(a,b,r,c)=>'<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+c+'"/>'
+ const path=(d,c,w=3)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>'
+ const label=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="19" font-weight="700" fill="'+ink+'">'+s+'</text>'
+ const wheel=a=>circle(a,185,25,ink)+circle(a,185,17,steel)+circle(a,185,12,white)+circle(a,185,6,ink)
+ let art=''
+ if(overhead){
+ const W=Math.max(40,Math.min(142,+el('width').value*.047)),y=128-W/2
+ for(const a of [78,ax,...(t.traccion==='6x4'?[ax+61]:[])])for(const z of [80,158])art+=rect(a-20,z,40,18,ink,6)
+ for(const z of [103,145])art+=rect(46,z,tail-46,8,steel)
+ art+=rect(24,75,x-32,106,ink,12)+rect(27,78,x-38,100,white,9)+rect(35,83,22,90,ink,8)
+ if(len){
+ art+=rect(x,y,L,W,paint,shape==='tank'?W/2:4)
+ if(shape==='tank')art+=circle(x+L*.5,128,14,ink)+circle(x+L*.5,128,10,white)
+ else if(shape==='crane')art+=rect(x+10,y,24,W,ink)+rect(x+18,118,L*.6,18,sun)
+ else if(shape==='cold')art+=rect(x+5,99,29,58,ink)
+ if(has(3))art+=rect(x+18,y+W-6,44,6,ink)
+ if(has(4))art+=rect(end,y,9,W,sun)
+ if(has(6))art+=rect(x,y,L,W,ink)
+ art+=label(x+L/2,233,'Ancho '+mm(+el('width').value))
+ }
+ }else{
+ art=path('M14 211H592','#c3d4df',2)+rect(34,155,tail-34,15,ink)+rect(123,171,72,26,steel,6)
+ art+='<path d="M23 170V121L42 72H'+(x-9)+'V170Z" fill="'+white+'" stroke="'+ink+'" stroke-width="3"/>'+rect(46,81,59,39,ink,5)+rect(23,152,18,9,sun)+rect(87,128,13,4,steel)+rect(14,166,39,12,steel)
+ if(dc)art+=rect(110,81,47,39,ink)
+ if(len){
+ const H=Math.max(10,Math.min(116,h*.045)),y=155-H
+ art+=rect(x,y,L,H,paint,shape==='tank'?H/2:3)
+ if(shape==='tank'){
+ for(const f of [.26,.72])art+=rect(x+L*f,y,7,H,steel)
+ art+=rect(x+L*.45,y-6,26,7,ink)
+ }else if(shape==='crane'){
+ art+=rect(x,y,L,H,'#edf4f8')+path('M'+(x+17)+' 151V64l68 -18 50 56',ink,16)+rect(x,143,L,12,paint)+circle(x+17,64,9,sun)
+ }else if(shape==='tip'||shape==='rail'){
+ for(let j=1;j<5;j++)art+=rect(x+L*j/5,y,5,H,steel)
+ if(has(6))art+=rect(x-3,y-4,L+6,9,ink)
+ }else if(shape==='cold')art+=rect(x-7,y+4,29,33,ink)+rect(x-4,y+11,23,6,white)
+ if(has(3))art+=rect(x+29,y+5,44,Math.max(5,H-7),white)+rect(x+60,y+H*.6,6,5,ink)
+ if(has(4))art+=rect(end,111,8,66,sun)
+ if(has(5))art+=rect(x,149,L,6,steel)
+ if(has(2))art+=rect(x,168,46,28,ink)+rect(x+16,173,12,4,white)
+ if(has(7))art+=circle(end-17,171,14,sun)+circle(end-17,171,6,ink)
+ if(has(0))art+=circle(end,y+6,7,ink)
+ art+=label(x+L/2,234,'Alto '+mm(h))
+ }
+ art+=wheel(78)+wheel(ax)+(t.traccion==='6x4'?wheel(ax+61):'')
+ }
+ if(has(1))art+=circle(75,68,7,sun)
+ return '<svg viewBox="0 0 612 248" role="img" aria-label="Vista '+(overhead?'superior':'lateral')+' de '+t.modelo+' · '+bodies[i][0]+'">'+art+(len?label(x+L/2,24,'Largo '+mm(len)):'')+'</svg>'
+}
+
 const groups={
  'Pesos y dimensiones':{pbv:'Peso bruto vehicular (kg)',tara:'Tara (kg)',carga:'Carga publicada (kg)',ejes:'Entre ejes (mm)',largo:'Máx. carrozable (mm)',largoTotal:'Largo total (mm)',alto:'Altura (mm)'},
  'Motor y transmisión':{motor:'Motor',potencia:'Potencia',torque:'Torque (Nm)',cc:'Cilindrada (cc)',caja:'Transmisión',traccion:'Tracción',norma:'Norma',combustible:'Estanque (L)',urea:'Urea (L)',pto:'Toma de fuerza'},
@@ -618,6 +681,7 @@ function render(){
  const out=el('result'),valid=el('params').checkValidity()
  checkPrint()
  const alertBox=el('equipError')
+ el('viewBar').hidden=!valid
  alertBox.hidden=valid
  alertBox.textContent=valid?'':(typeIndex()===4?'Equipo personalizado. Completa largo, ancho, alto, peso y precio neto en Medidas y base. ':'')+'Revisa los campos marcados. Usa valores enteros dentro de los límites indicados.'
  el('error').textContent=valid?'':'Completa los valores con números enteros válidos. Para equipos indica peso y largo mayores que cero.'
@@ -625,10 +689,8 @@ function render(){
  if(!valid){latestReport=null;el('tout').textContent='Completa el equipamiento para calcular el TCO.';el('drawing').innerHTML='';el('liveLoad').innerHTML='';el('reviewItems').innerHTML='';out.innerHTML='';el('verdict').innerHTML='';return}
  const [base,len,net,goal,h,b,people]=['weight','length','cost','goal','height','width','people'].map(k=>Number(el(k).value))
  const bodyWeight=base+parts.reduce((s,x)=>s+x[1],0),w=bodyWeight+people,cost=net+parts.reduce((s,x)=>s+x[2],0)
- const spec=parts.map(([n,k,p])=>n+' · '+kg(k)+' · '+money(p)).join('<br>')
- const dim=len?num(len)+' × '+num(b)+' × '+mm(h):'Sin equipo'
  showLoad(base,net,parts,bodyWeight,cost,people,goal,len,b,h)
- el('drawing').innerHTML='<div class="blueprint">'+sketch(list[0],len,h,parts)+'<div><b>'+bodies[typeIndex()][0]+' · '+dim+'</b><br>Equipo completo · '+kg(bodyWeight)+' · '+money(cost)+' neto<p>'+(len?spec:'')+'</p></div></div><p>Vista ilustrativa de '+list[0].modelo+'. El equipo se aplica a todas las versiones seleccionadas. Solo se comprueban peso y largo máximo. Los rangos sugeridos son orientativos. Verifica ancho, altura, salientes, anclajes y cargas por eje con el carrocero.</p>'
+ drawTruck(list[viewTruck])
  
  const report=analyze(list,w,len,cost,goal,el('priority').value)
  const preview=list.length<2?'':'<div class="quick">'+list.map(t=>'<div class="'+(report.winners.includes(t)?'recommended':'')+'">'+photo(t,'mini')+'<b>'+t.modelo+'</b><br>'+money(gross(t.precio+cost))+' con IVA<br>'+ (t.carga<w?'Exceso de peso':kg(t.carga-w)+' disponibles')+'<br><strong class="'+(t.carga<w+goal||len&&(!t.largo||t.largo<len)?'warn':'ok')+'">'+(t.carga<w+goal?'Faltan '+kg(w+goal-t.carga):'Margen '+kg(t.carga-w-goal))+'</strong><br>'+guide(t,len)+'</div>').join('')+'</div>'

@@ -672,3 +672,8 @@ footer .mobileDock{display:grid;width:100%;grid-template-columns:1fr 1.1fr 1.55f
 @media(max-width:380px){#needs .filters,#sheet #params .duo,#sheet #ownership #tform .filters{grid-template-columns:minmax(0,1fr)}#sheet .indicators{grid-template-columns:1fr}#sheet .inner{padding-inline:6px}#sheet #params{padding:10px}.bar .switches button{font-size:11px}}
 @media(max-height:520px){#sheet .smallJump{position:static}#sheet .inner :is(#decision,#wizard,#result,#ownership),#sheet[data-multi=true] .inner :is(#decision,#wizard,#result,#ownership){scroll-margin-top:72px}footer .mobileDock button{min-height:42px}footer .mobileDock svg{display:none}}
 }
+#viewBar:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px}
+#viewBar select{flex:1 1 155px;max-width:100%;min-width:0}
+#viewBar button[aria-pressed=true]{background:#173952;color:white;border-color:#173952}
+#sheet #drawing .blueprint svg{background:#edf4f8;border-radius:10px;width:100%;flex:1 1 420px;max-height:245px}
+@media print{#viewBar:not([hidden]){display:none}#sheet #drawing .blueprint svg{max-height:135px}}
