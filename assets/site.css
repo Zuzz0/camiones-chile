@@ -677,3 +677,100 @@ footer .mobileDock{display:grid;width:100%;grid-template-columns:1fr 1.1fr 1.55f
 #viewBar button[aria-pressed=true]{background:#173952;color:white;border-color:#173952}
 #sheet #drawing .blueprint svg{background:#edf4f8;border-radius:10px;width:100%;flex:1 1 420px;max-height:245px}
 @media print{#viewBar:not([hidden]){display:none}#sheet #drawing .blueprint svg{max-height:135px}}
+
+/* Sistema visual · catálogo y herramientas */
+:root{--navy:#10243a;--gold:#ffb800;--canvas:#f5f7fa;--line:#d9e2eb;--muted:#506278;--radius:16px;--shadow:0 5px 20px #10243a09}
+body{font-family:Inter,Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+:is(button,a,input,select,summary):focus-visible{outline:3px solid #1680cc;outline-offset:3px;box-shadow:0 0 0 3px white}
+body button.gold,#sheet .top #saveAction{background:#ffb800;color:#10243a;border-color:transparent}
+body button.gold:hover{background:#ffcb42}
+body .ok{color:#116647}
+body .warn{color:#ad2639}
+.caution{color:#874500;background:#fff1cf;padding:3px 5px;border-radius:5px}
+#fastFind{display:flex;background:white;gap:4px;padding:5px;border-radius:12px;max-width:440px;margin:18px 0 12px}
+#fastFind input{min-width:0;flex:1;border:none;font-size:16px;margin:0;padding:8px;color:var(--navy);background:white}
+#fastFind button{min-height:44px}
+#listing .heroActions{margin:0;gap:20px}
+#listing .heroActions button{padding:4px 0;min-height:40px;background:none;border:none;color:white}
+#listing .heroActions button:hover{text-decoration:underline}
+#recent{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 20px;font-size:14px}
+#recent a{padding:8px 12px;border-radius:24px;background:white;color:var(--navy);border:1px solid var(--line)}
+#cards .variant{display:block;color:var(--muted);margin:4px 0 10px;font-size:14px}
+#cards article dl>div:first-child dd{color:#125c79;font-weight:800}
+#cards article dl>div:nth-child(2) dd{font-size:14px}
+#chips button{display:inline-flex;align-items:center;gap:7px}
+#chips .vehicle{height:30px;width:44px;margin:0;border-radius:6px;padding:2px}
+#chips .vehicle img{object-fit:contain}
+#profile .highlights dd,#profile h1,#cards h3{letter-spacing:-.035em}
+#profile .specPanel{line-height:1.55}
+#sheet .jump button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy);box-shadow:inset 0 -3px var(--gold)}
+#sheet .jump button{border-radius:8px}
+.bodyChoices{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));margin:14px 0}
+#sheet .bodyChoices button{background:white;border:1px solid #c7d4de;border-radius:10px;padding:8px 4px;color:#263e56;font-size:13px;line-height:1.25}
+#sheet .bodyChoices button[aria-pressed=true]{background:#fff7db;border-color:#d69900;box-shadow:inset 0 0 0 1px #d69900}
+.bodyChoices svg{display:block;margin:0 auto 4px;width:48px;height:30px}
+#sizeList>div{padding:7px 0;border-bottom:1px solid var(--line)}
+#breathing,#sensitivity{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px;margin:14px 0}
+#breathing>div,#sensitivity>div{background:#eaf2f8;padding:15px;border-radius:12px;border-left:4px solid #236282;font-size:14px}
+#breathing>div+div,#sensitivity>div+div{background:#e7f5ef;border-color:#16845b}
+#breathing b,#sensitivity b{display:inline-block;font-size:16px;margin-bottom:5px}
+#sheet #ownership>summary{font-size:21px;letter-spacing:-.025em}
+#sheet #compareCards .quick>div{line-height:1.65}
+#sheet #compareCards .quick b{font-size:18px}
+#sheet #drawing .blueprint svg{background-color:#edf4f8;background-image:radial-gradient(#b2c8d8 1px,transparent 1px);background-size:14px 14px}
+@media screen{
+#sheet:not([data-pane=decision]) #decision,#sheet:not([data-pane=params],[data-pane=build]) #wizard,#sheet:not([data-pane=ownership]) #ownership,#sheet:not([data-pane=result],[data-pane=service]) :is(#result,#tableTitle,#diffLabel,#result+p),#sheet[data-pane=service] #diffLabel,#sheet[data-pane=service] #result tbody[data-kind=spec],#sheet[data-pane=result] #result tbody[data-kind=service],#sheet:is([data-pane=params],[data-pane=build],[data-pane=decision]) #tableSwitch,#sheet:is([data-pane=params],[data-pane=build],[data-pane=decision]) .smallJump:after{display:none!important}
+#sheet .inner{max-width:1220px;margin:auto}
+#sheet #result{max-height:calc(100dvh - 254px)}
+#sheet #result thead th{position:sticky;top:0;z-index:2;background:var(--navy);color:white}
+#sheet .inner>.line{margin-top:16px}
+#sheet .smallJump #sectionNav{width:100%;font-weight:700}
+#sheet .smallJump:not(:has(#tableSwitch:not([hidden]))),#sheet:is([data-pane=params],[data-pane=build],[data-pane=decision]) .smallJump{grid-template-columns:1fr}
+#sheet input[readonly]{background:#eff4f9;color:#304a60}
+}
+@media screen and (min-width:781px){
+#listing header>div{padding:28px 0 50px;min-height:0}
+#listing header h1{font-size:clamp(36px,3.55vw,51px);margin:12px 0;line-height:1.06}
+#listing header p{margin:8px 0;line-height:1.45;font-size:16px}
+#listing .jobs{padding:16px;margin-bottom:18px}
+#listing .jobs>div{grid-template-columns:repeat(3,1fr)}
+#listing .jobs button{padding:10px}
+#cards article:not(.chosen):hover{border-color:#9dafbf;box-shadow:0 9px 26px #10243a15}
+}
+@media screen and (min-width:1190px){#listing .jobs>div{grid-template-columns:repeat(6,minmax(0,1fr))}#listing .jobs button{display:flex;flex-direction:column;align-items:start;gap:4px;font-size:14px}}
+@media screen and (max-width:780px){
+#listing header>div{padding:22px 0 46px}
+#listing header p{max-width:340px;font-size:15px}
+#fastFind input{font-size:16px;width:1px}
+#listing .jobs>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+#listing .jobs button{padding:10px;min-width:0;overflow-wrap:anywhere}
+#chips .vehicle{display:none}
+#sheet .bodyChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet #compareCards .quick>div{padding:8px;font-size:13px}
+#sheet #compareCards .quick b{font-size:15px}
+#sheet .inner input:not([type=checkbox]),#sheet .inner select{font-size:16px}
+#sheet #result{max-height:65dvh}
+#sheet #viewBar button{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){button,#cards article{transition:background-color .16s,border-color .16s,box-shadow .16s}}
+@media(prefers-reduced-motion:reduce){html,body,#sheet{scroll-behavior:auto!important}*{transition:none!important;animation:none!important}}
+@media print{#recent,.bodyChoices{display:none!important}#breathing>div,#sensitivity>div,.loadCard{break-inside:avoid}}
+
+#sheet[data-multi=true] #goCompare[aria-pressed=false]{color:var(--navy);background:white}
+#cards.asList .variant{display:none}
+#cards.asList dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards.asList dl>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:780px){
+#listing .jobs button:last-child{grid-column:auto;display:flex}
+#listing header:has(.scene.ready)>div{padding-bottom:145px}
+#sheet .smallJump select{min-height:44px}
+#sheet[data-multi=true]:is([data-pane=params],[data-pane=build],[data-pane=decision]) .smallJump{grid-template-columns:1fr}
+}
+@media screen and (max-width:780px) and (min-width:420px){
+#sheet[data-pair=true] #result table tr:not(.group)>td{display:table-cell}
+#sheet[data-pair=true] #result table tr:not(.group)>th{display:table-cell}
+#sheet[data-pair=true] #result table tr:not(.group)>:first-child{width:34%}
+#sheet[data-pair=true]:is([data-pane=result],[data-pane=service]) #tableSwitch,#sheet[data-pair=true]:is([data-pane=result],[data-pane=service]) .smallJump:after{display:none}
+#sheet[data-pair=true]:is([data-pane=result],[data-pane=service]) .smallJump{grid-template-columns:1fr}
+}

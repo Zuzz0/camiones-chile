@@ -67,6 +67,7 @@ function dashboard(calc,years,report,best){
 }
 function refreshT(cost,report){
  const out=el('tout')
+ el('sensitivity').innerHTML=''
  if(!el('tform').checkValidity()){const bad=el('tinputs').querySelector(':invalid');if(bad)el('advancedT').open=true;out.textContent=(bad?'Revisa los supuestos de '+list[+bad.dataset.index].modelo+'. ':'')+'Revisa los valores del TCO. El kilometraje, rendimiento y vida útil deben ser positivos.';return}
  const years=+el('yearsT').value
  // Reutiliza los resultados solo durante esta actualización del panel.
@@ -83,6 +84,10 @@ function refreshT(cost,report){
  const row=(label,fn)=>'<tr><th>'+label+'</th>'+list.map(t=>'<td>'+fn(t,calc(t,years))+'</td>').join('')+'</tr>'
  const detail={buy:'Chasis y accesorios',resale:'Reventa estimada',depreciation:'Depreciación',fuel:'Diésel',fluid:'AdBlue',scheduled:'Servicios según pauta',projected:'Servicios proyectados',rubber:'Neumáticos',insurance:'Seguro',permit:'Permiso de circulación',total:'TCO acumulado',year:'Promedio anual',month:'Promedio mensual'}
  const distance=calc(list[0],years).km
+ const focus=list[+el('focusT').value]||list[0],sample=calc(focus,years)
+ const annual=eligible.includes(focus)?Math.round((sample.total-low)/years):null
+ el('sensitivity').innerHTML='<div><b>'+focus.modelo+' · Diésel +10 %</b><br>Sumaría '+money(Math.round(sample.fuel*.1))+' en '+years+(years===1?' año':' años')+' con el mismo consumo.</div>'+
+ (eligible.length>1&&annual!==null?'<div><b>Diferencia anual estimada</b><br>'+(annual?money(annual)+' más que '+best[0].modelo:'Menor costo entre las versiones que cumplen')+'</div>':'')
  out.innerHTML='<h3>'+num(distance)+' km en '+years+(years===1?' año':' años')+'</h3><p>'+(best.length?(list.length>1?'Menor TCO entre quienes cumplen peso y largo · ':'TCO estimado · ')+best.map(t=>t.modelo).join(' y ')+' · '+money(low):'Sin versiones que cumplan peso y largo verificables. Costos solo informativos.')+'</p>'+dashboard(calc,years,report,best)+'<h3>Desglose por versión</h3><div class="scroll"><table><thead>'+el('tcols').innerHTML.replace('Supuestos editables','Costo estimado')+'</thead><tbody>'+
  row('Peso y largo',t=>report.state(t))+
  [1,3,5].map(y=>row('TCO '+y+(y===1?' año':' años')+(calc(list[0],y).km>100000?' *':''),t=>money(calc(t,y).total))).join('')+
