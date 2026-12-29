@@ -60,7 +60,7 @@ function dashboard(calc,years,report,best){
  '<p>Promedios de costo económico en CLP netos. El promedio mensual incluye depreciación y no equivale a una cuota de crédito.</p>'+projection+
  '<div class="ecoGrid"><section><h3>Distribución del costo</h3><div class="ringLayout"><div aria-hidden="true" class="ring" style="background:'+(r.total?'conic-gradient('+segments+')':'#e6ecf3')+'"><b>'+years+(years===1?' año':' años')+'</b></div><div class="expenseList">'+
  groups.map(([label,v],i)=>'<div><span><i style="background:'+costColors[i]+'"></i>'+label+'</span><b>'+money(v)+'</b><span>'+(r.total?100*v/r.total:0).toLocaleString('es-CL',{maximumFractionDigits:1})+' %</span></div>').join('')+
- '</div></div></section><section><h3>Valor del camión equipado</h3><dl class="bill">'+line('Compra neta',money(r.buy))+line('Reventa estimada ('+num(+a['r'+years])+' %)',money(r.resale))+line('Depreciación',money(r.depreciation))+'</dl>'+warning+
+ '</div></div></section><section><h3>Valor del chasis y los accesorios</h3><dl class="bill">'+line('Compra neta',money(r.buy))+line('Reventa estimada ('+num(+a['r'+years])+' %)',money(r.resale))+line('Depreciación',money(r.depreciation))+'</dl>'+warning+
  '<h4>Si el diésel sube un 10 %</h4><p>Con el mismo recorrido, el TCO del período aumentaría en <b>'+money(fuelChange)+'</b> y llegaría a <b>'+money(r.total+fuelChange)+'</b>.</p></section></div>'+
  '<section class="cycles"><h3>'+({total:'Costo acumulado',month:'Promedio mensual',perKm:'Costo por kilómetro',resale:'Reventa estimada',depreciation:'Depreciación'}[metric])+' por plazo</h3>'+graph+
  '<p>* Incluye proyecciones de mantención en los costos. Cada plazo se calcula por separado. El gráfico incluye todas las versiones seleccionadas.</p></section></div>'
@@ -81,7 +81,7 @@ function refreshT(cost,report){
  const low=eligible.length?Math.min(...eligible.map(t=>calc(t,years).total)):null
  const best=eligible.filter(t=>calc(t,years).total===low)
  const row=(label,fn)=>'<tr><th>'+label+'</th>'+list.map(t=>'<td>'+fn(t,calc(t,years))+'</td>').join('')+'</tr>'
- const detail={buy:'Compra equipada',resale:'Reventa estimada',depreciation:'Depreciación',fuel:'Diésel',fluid:'AdBlue',scheduled:'Servicios según pauta',projected:'Servicios proyectados',rubber:'Neumáticos',insurance:'Seguro',permit:'Permiso de circulación',total:'TCO acumulado',year:'Promedio anual',month:'Promedio mensual'}
+ const detail={buy:'Chasis y accesorios',resale:'Reventa estimada',depreciation:'Depreciación',fuel:'Diésel',fluid:'AdBlue',scheduled:'Servicios según pauta',projected:'Servicios proyectados',rubber:'Neumáticos',insurance:'Seguro',permit:'Permiso de circulación',total:'TCO acumulado',year:'Promedio anual',month:'Promedio mensual'}
  const distance=calc(list[0],years).km
  out.innerHTML='<h3>'+num(distance)+' km en '+years+(years===1?' año':' años')+'</h3><p>'+(best.length?(list.length>1?'Menor TCO entre quienes cumplen peso y largo · ':'TCO estimado · ')+best.map(t=>t.modelo).join(' y ')+' · '+money(low):'Sin versiones que cumplan peso y largo verificables. Costos solo informativos.')+'</p>'+dashboard(calc,years,report,best)+'<h3>Desglose por versión</h3><div class="scroll"><table><thead>'+el('tcols').innerHTML.replace('Supuestos editables','Costo estimado')+'</thead><tbody>'+
  row('Peso y largo',t=>report.state(t))+

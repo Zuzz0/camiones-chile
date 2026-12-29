@@ -46,14 +46,15 @@ function advance(direction){
 function showLoad(base,net,parts,bodyWeight,cost,people,goal,len,b,h){
  const line=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'
  el('reviewItems').innerHTML='<h4>'+bodies[typeIndex()][0]+'</h4><dl class="bill">'+
- (len?line('Largo × ancho × alto',num(len)+' × '+num(b)+' × '+mm(h))+line('Base · '+kg(base),money(net))+parts.map(([name,k,p])=>line(name+' · '+kg(k),money(p))).join(''):'')+
- line('Equipo neto · '+kg(bodyWeight),money(cost))+line('Ocupantes y otros',kg(people))+line('Mercadería',kg(goal))+'</dl>'
+ (len?list.map(t=>line(t.modelo,bodyDimensions(t))).join('')+line('Alto',mm(h))+line('Carrocería · '+kg(base),'Por cotizar')+parts.map(([name,k,p])=>line(name+' · '+kg(k),(p?money(p):'—'))).join(''):'')+
+ line('Accesorios netos · '+kg(bodyWeight),money(cost))+line('Ocupantes y otros',kg(people))+line('Mercadería',kg(goal))+'</dl>'
  el('liveLoad').innerHTML=list.map(t=>{
+ const len=typeIndex()?t.largo:0
  const free=t.carga-bodyWeight-people,margin=free-goal
  const total=t.precio+cost,used=bodyWeight+people
  const pct=x=>100*Math.max(0,Math.min(t.carga,x))/t.carga
  const issue=len&&(!t.largo||len>t.largo)
- return '<div class="loadCard"><h3>'+t.modelo+'</h3><div class="loadPrice">'+money(gross(total))+' <small>con IVA</small></div><dl class="bill">'+line('Chasis neto',money(t.precio))+line('Equipo neto',money(cost))+line('Total neto',money(total))+line('IVA',money(gross(total)-total))+'</dl><b>'+(free>=0?kg(free)+' para mercadería':'Equipo y ocupantes exceden la carga en '+kg(-free))+'</b><div class="loadMeter" aria-hidden="true"><i style="width:'+pct(used)+'%"></i><i style="width:'+pct(Math.min(free,goal))+'%"></i></div><div class="legend">Equipo y ocupantes '+kg(used)+' · Mercadería '+kg(goal)+' · Capacidad '+kg(t.carga)+' ('+((used+goal)*100/t.carga).toLocaleString('es-CL',{maximumFractionDigits:1})+' % utilizada)'+'</div><strong class="'+(margin<0?'warn':'ok')+'">'+(margin<0?'Sobrecarga de '+kg(-margin):'Margen de carga '+kg(margin))+'</strong><div class="'+(issue?'warn':'')+'">'+guide(t,len)+'</div></div>'
+ return '<div class="loadCard"><h3>'+t.modelo+'</h3><div class="loadPrice">'+money(gross(total))+' <small>con IVA</small></div><dl class="bill">'+(len?line('Largo × ancho',bodyDimensions(t))+line('Carrocería','Por cotizar'):'')+line('Chasis neto',money(t.precio))+line('Accesorios netos',money(cost))+line('Total neto',money(total))+line('IVA',money(gross(total)-total))+'</dl><b>'+(free>=0?kg(free)+' para mercadería':'Equipo y ocupantes exceden la carga en '+kg(-free))+'</b><div class="loadMeter" aria-hidden="true"><i style="width:'+pct(used)+'%"></i><i style="width:'+pct(Math.min(free,goal))+'%"></i></div><div class="legend">Equipo y ocupantes '+kg(used)+' · Mercadería '+kg(goal)+' · Capacidad '+kg(t.carga)+' ('+((used+goal)*100/t.carga).toLocaleString('es-CL',{maximumFractionDigits:1})+' % utilizada)'+'</div><strong class="'+(margin<0?'warn':'ok')+'">'+(margin<0?'Sobrecarga de '+kg(-margin):'Margen de carga '+kg(margin))+'</strong><div class="'+(issue?'warn':'')+'">'+guide(t,len?t.largo:0)+'</div></div>'
  }).join('')
 }
 function jumpTo(id){
@@ -428,7 +429,7 @@ function compareView(){
  const base=list[+el('reference').value]||list[0]
  const price=t=>t.precio+cost,cap=t=>t.carga-w
  const metrics=[
- ['Compra neta equipada',price,money],
+ ['Chasis y accesorios netos',price,money],
  ['Carga disponible',cap,kg],
  ['Máximo carrozable',t=>t.largo,mm],
  ['Mantenciones netas · 100.000 km',costTotal,money],
@@ -438,7 +439,7 @@ function compareView(){
  const difference=(t,get,format)=>deltaText(get(t),get(base),format)
  const [title,get,format]=metrics[+el('metric').value]||metrics[0]
  const scale=Math.max(1,...list.map(t=>get(t)||0))
- el('scenario').textContent=bodies[typeIndex()][0]+' · Mercadería '+kg(goal)+' · Equipo y ocupantes '+kg(w)+(len?' · Largo solicitado '+mm(len):'')+' · Equipo neto '+money(cost)
+ el('scenario').textContent=bodies[typeIndex()][0]+' · Mercadería '+kg(goal)+' · Equipo y ocupantes '+kg(w)+(len?' · Medidas por versión · Carrocería por cotizar':'')+' · Accesorios netos '+money(cost)
  el('bars').innerHTML='<h3>'+title+'</h3>'+list.map(t=>{
  const n=get(t)
  const amount=n==null?'Por validar':n<0?'Exceso de '+format(-n):format(n)
@@ -475,35 +476,45 @@ function openSheet(ids,saved=null){
 }
 const bodies=[
  ['Solo chasis',0,0,0,0,0,'none'],
- ['Furgón general',4500,1900,1900,850,4500000,'box'],
- ['Plataforma plana',4200,2100,180,550,2600000,'flat'],
- ['Barandas abatibles',4200,2100,600,700,3200000,'rail'],
+ ['Furgón general',0,0,1900,850,0,'box'],
+ ['Plataforma plana',0,0,180,550,0,'flat'],
+ ['Barandas abatibles',0,0,600,700,0,'rail'],
  ['Personalizado',0,0,0,0,0,'custom'],
- ['Furgón refrigerado',5000,2200,2200,1300,12500000,'cold'],
- ['Furgón congelado',5100,2200,2200,1550,15800000,'cold'],
- ['Taller móvil',3900,2000,2000,1100,8500000,'box'],
- ['Aljibe liviano',5200,2200,1800,1250,18000000,'tank'],
- ['Aljibe mediano o pesado',6800,2400,2100,2400,22000000,'tank'],
- ['Tolva para ramas',5500,2300,2100,1800,10500000,'tip'],
- ['Tolva pesada',5800,2400,1500,3800,16500000,'tip'],
- ['Plataforma con grúa',5900,2350,2600,3500,29000000,'crane']]
+ ['Furgón refrigerado',0,0,2200,1300,0,'cold'],
+ ['Furgón congelado',0,0,2200,1550,0,'cold'],
+ ['Taller móvil',0,0,2000,1100,0,'box'],
+ ['Aljibe liviano',0,0,1800,1250,0,'tank'],
+ ['Aljibe mediano o pesado',0,0,2100,2400,0,'tank'],
+ ['Tolva para ramas',0,0,2100,1800,0,'tip'],
+ ['Tolva pesada',0,0,1500,3800,0,'tip'],
+ ['Plataforma con grúa',0,0,2600,3500,0,'crane']]
 const extras=[
  ['Cámara de retroceso',2,180000],['GPS',1,95000],['Caja de herramientas',35,220000],
  ['Puerta lateral',45,330000,['box','cold']],['Plataforma elevadora',430,3800000,['box','cold','flat','rail']],
  ['Piso reforzado',120,480000,['box','cold','rail','flat','tip']],['Lona',30,260000,['rail','tip']],
  ['Bomba de descarga',90,950000,['tank']],['Accesorio personalizado',0,0]]
 const typeIndex=()=>el('bodyType').selectedIndex
-const opt=(id,arr)=>{el(id).innerHTML=arr.map(([n,w,p])=>'<option>'+n+(w||p?' (+'+kg(w)+' · +'+money(p)+')':'')+'</option>').join('')}
+const opt=(id,arr)=>{el(id).innerHTML=arr.map(([n,w,p])=>'<option>'+n+(w||p?' (+'+kg(w)+(p?' · +'+money(p):'')+')':'')+'</option>').join('')}
 let materials,finishes
+const bodyWidth=t=>({NKR:2000,NPR:2400,NPS:2400,NQR:2400,FRR:2500,FVR:2600,FVZ:2600})[family(t)]
+const bodyDimensions=t=>num(t.largo)+' × '+mm(bodyWidth(t))
+function syncSize(){
+ const t=list[viewTruck]
+ const active=typeIndex()&&t
+ el('length').value=active?t.largo:0
+ el('width').value=active?bodyWidth(t):0
+ el('sizeModel').textContent=active?'Medidas de '+t.modelo+' · Largo máximo carrozable y ancho definido para la serie. El alto y el peso son editables.':''
+ el('sizeList').innerHTML=active?list.map(m=>'<div><b>'+m.modelo+'</b> · '+bodyDimensions(m)+'</div>').join(''):''
+}
 function equipment(update=true){
  const i=typeIndex(),[name,l,b,h,w,c,shape]=bodies[i]
  ;['weight','length','cost','width','height'].forEach((key,j)=>{
- const x=el(key);x.readOnly=!i;x.min=i&&key!=='cost'?1:0;x.value=i===4?'':[w,l,c,b,h][j]})
+ const x=el(key);x.readOnly=!i||['length','width','cost'].includes(key);x.min=i&&key!=='cost'?1:0;x.value=i===4&&key!=='cost'?'':[w,l,c,b,h][j]})
  materials=[['Incluido en base',0,0]]
  finishes=[['Estándar',0,0]]
  if(i){
- materials.push(...(shape==='cold'?[['Panel aislante extra',80,600000]]:shape==='tank'?[['Acero inoxidable',180,2200000]]:[['Acero reforzado',150,650000],['Revestimiento de aluminio',45,420000]]))
- finishes.push(['Pintura personalizada',5,300000],['Rotulación',3,180000])
+ materials.push(...(shape==='cold'?[['Panel aislante extra',80,0]]:shape==='tank'?[['Acero inoxidable',180,0]]:[['Acero reforzado',150,0],['Revestimiento de aluminio',45,0]]))
+ finishes.push(['Pintura personalizada',5,0],['Rotulación',3,0])
  }
  opt('material',materials);opt('finish',finishes)
  el('material').disabled=el('finish').disabled=!i
@@ -529,7 +540,7 @@ function guide(t,len){
 }
 let viewTruck=0, overhead=false
 function changeView(index,topView){
- viewTruck=index;overhead=topView
+ viewTruck=index;overhead=topView;syncSize()
  const model=list[index]
  el('sideView').setAttribute('aria-pressed',String(!overhead))
  el('roofView').setAttribute('aria-pressed',String(overhead))
@@ -537,14 +548,14 @@ function changeView(index,topView){
  if(el('drawing').innerHTML) drawTruck(model)
 }
 function drawTruck(t){
- const parts=addItems(),len=+el('length').value,h=+el('height').value,b=+el('width').value
+ const parts=addItems(),len=typeIndex()?t.largo:0,h=+el('height').value,b=bodyWidth(t)
  const weight=+el('weight').value+parts.reduce((s,x)=>s+x[1],0),cost=+el('cost').value+parts.reduce((s,x)=>s+x[2],0)
  const margin=t.carga-weight-Number(el('people').value)-Number(el('goal').value)
  el('drawing').innerHTML='<div class="blueprint">'+sketch(t,len,h,parts)+'<div><b>'+t.modelo+' · '+bodies[typeIndex()][0]+'</b>'+
- (len?'<br>'+num(len)+' × '+num(b)+' × '+mm(h)+' (largo × ancho × alto)<br>Equipo · '+kg(weight)+' · '+money(cost)+' neto':'')+
+ (len?'<br>'+num(len)+' × '+num(b)+' × '+mm(h)+' (largo × ancho × alto)<br>Equipo · '+kg(weight)+' · Carrocería por cotizar':'')+
  '<br><strong class="'+(margin<0?'warn':'ok')+'">'+(margin<0?'Faltan ':'Margen ')+kg(Math.abs(margin))+'</strong>'+
  (len?'<br>'+(!t.largo?'Largo máximo sin confirmar':len>t.largo?'<strong class="warn">Excede el largo en '+mm(len-t.largo)+'</strong>':'Largo máximo · '+mm(t.largo)):'')+
- '<p>'+(len?parts.map(([n,k,p])=>n+' · '+kg(k)+' · '+money(p)).join('<br>'):'')+'</p></div></div><p>Esquema referencial sin escala. El equipo se aplica a todas las versiones. Se evalúan peso y largo disponible. Confirma ancho, altura, salientes, anclajes y cargas por eje con el carrocero.</p>'
+ '<p>'+(len?parts.map(([n,k,p])=>n+' · '+kg(k)+(p?' · '+money(p):'')).join('<br>'):'')+'</p></div></div><p>Esquema referencial sin escala. El largo y el ancho cambian por versión. El alto y el peso son estimaciones comunes. Se evalúan peso y largo disponible. Confirma ancho, altura, salientes, anclajes y cargas por eje con el carrocero.</p>'
 }
 function sketch(t,len,h,parts){
  const i=typeIndex(),shape=bodies[i][6],has=j=>parts.some(x=>x[0]===extras[j][0])
@@ -558,7 +569,7 @@ function sketch(t,len,h,parts){
  const wheel=a=>circle(a,185,25,ink)+circle(a,185,17,steel)+circle(a,185,12,white)+circle(a,185,6,ink)
  let art=''
  if(overhead){
- const W=Math.max(40,Math.min(142,+el('width').value*.047)),y=128-W/2
+ const W=Math.max(40,Math.min(142,bodyWidth(t)*.047)),y=128-W/2
  for(const a of [78,ax,...(t.traccion==='6x4'?[ax+61]:[])])for(const z of [80,158])art+=rect(a-20,z,40,18,ink,6)
  for(const z of [103,145])art+=rect(46,z,tail-46,8,steel)
  art+=rect(24,75,x-32,106,ink,12)+rect(27,78,x-38,100,white,9)+rect(35,83,22,90,ink,8)
@@ -570,7 +581,7 @@ function sketch(t,len,h,parts){
  if(has(3))art+=rect(x+18,y+W-6,44,6,ink)
  if(has(4))art+=rect(end,y,9,W,sun)
  if(has(6))art+=rect(x,y,L,W,ink)
- art+=label(x+L/2,233,'Ancho '+mm(+el('width').value))
+ art+=label(x+L/2,233,'Ancho '+mm(bodyWidth(t)))
  }
  }else{
  art=path('M14 211H592','#c3d4df',2)+rect(34,155,tail-34,15,ink)+rect(123,171,72,26,steel,6)
@@ -618,11 +629,12 @@ function technical(list){
  rows['Verificación']=[['Observaciones',t=>t.nota||'—'],['Fuente',()=> 'Chevrolet Chile']]
  return rows
 }
-function analyze(models,w,len,cost,goal,priority){
+function analyze(models,w,len,cost,goal,priority,auto=false){
+ const requested=t=>auto&&len?t.largo:len
  const price=t=>t.precio+cost, capacity=t=>t.carga-w
  const unit=t=>capacity(t)>0?price(t)/capacity(t):null
  const combined=t=>price(t)+costTotal(t)
- const state=t=>capacity(t)<goal||(len&&t.largo!=null&&t.largo<len)?'Insuficiente':len&&t.largo==null?'Largo por validar':'Cumple peso y largo'
+ const state=t=>capacity(t)<goal||(len&&t.largo!=null&&t.largo<requested(t))?'Insuficiente':len&&t.largo==null?'Largo por validar':'Cumple peso y largo'
  const eligible=models.filter(t=>state(t)==='Cumple peso y largo')
  const best=(metric,max=false)=>{
   const valid=eligible.filter(t=>Number.isFinite(metric(t)))
@@ -639,7 +651,7 @@ function analyze(models,w,len,cost,goal,priority){
  const [label,metric,max,fmt]=criteria[priority]||criteria.buy
  const winners=best(metric,max)
  const chosen=winners.map(t=>t.modelo).join(' y ')
- const margin=t=>kg(capacity(t)-goal)+' de margen de carga'+(len?' y '+num(t.largo-len)+' mm de margen de largo':'')
+ const margin=t=>kg(capacity(t)-goal)+' de margen de carga'+(len?' y '+num(t.largo-requested(t))+' mm de margen de largo':'')
  const verdict=winners.length?'<b>'+label+' · '+chosen+'</b> — '+fmt(metric(winners[0]))+'. '+(winners.length===1?margin(winners[0])+'.':'Hay empate en este criterio.'):
  !eligible.length?'Ninguna versión seleccionada cumple todos los requisitos verificables. Revisa los márgenes y las medidas pendientes.':'No queda capacidad positiva para calcular la inversión por kg.'
  const low=fn=>Math.min(...models.map(fn))
@@ -654,7 +666,7 @@ function analyze(models,w,len,cost,goal,priority){
  const status=t=>'<b class="'+(eligible.includes(t)?'ok':'warn')+'">'+state(t)+'</b>'
  const fields=[
  ['Peso y largo',status],
- ['Compra neta equipada',highlight(price,money)],
+ ['Chasis y accesorios netos',highlight(price,money)],
  ['Compra frente al mínimo',change(price,money)],
  ['Carga disponible',highlight(capacity,v=>v<0?'Exceso de '+kg(-v):kg(v),true)],
  ['Capacidad frente al mínimo',change(t=>t.carga,kg)],
@@ -677,13 +689,15 @@ el('ownership').ontoggle=()=>{
  if(el('ownership').open&&latestReport)refreshT(latestReport.cost,latestReport.report)
 }
 function render(){
+ el('cost').value=0
+ syncSize()
  const parts=addItems()
  const out=el('result'),valid=el('params').checkValidity()
  checkPrint()
  const alertBox=el('equipError')
  el('viewBar').hidden=!valid
  alertBox.hidden=valid
- alertBox.textContent=valid?'':(typeIndex()===4?'Equipo personalizado. Completa largo, ancho, alto, peso y precio neto en Medidas y base. ':'')+'Revisa los campos marcados. Usa valores enteros dentro de los límites indicados.'
+ alertBox.textContent=valid?'':(typeIndex()===4?'Equipo personalizado. Completa alto y peso en Medidas y base. ':'')+'Revisa los campos marcados. Usa valores enteros dentro de los límites indicados.'
  el('error').textContent=valid?'':'Completa los valores con números enteros válidos. Para equipos indica peso y largo mayores que cero.'
  el('decision').hidden=list.length<2||!valid
  if(!valid){latestReport=null;el('tout').textContent='Completa el equipamiento para calcular el TCO.';el('drawing').innerHTML='';el('liveLoad').innerHTML='';el('reviewItems').innerHTML='';out.innerHTML='';el('verdict').innerHTML='';return}
@@ -692,21 +706,21 @@ function render(){
  showLoad(base,net,parts,bodyWeight,cost,people,goal,len,b,h)
  drawTruck(list[viewTruck])
  
- const report=analyze(list,w,len,cost,goal,el('priority').value)
- const preview=list.length<2?'':'<div class="quick">'+list.map(t=>'<div class="'+(report.winners.includes(t)?'recommended':'')+'">'+photo(t,'mini')+'<b>'+t.modelo+'</b><br>'+money(gross(t.precio+cost))+' con IVA<br>'+ (t.carga<w?'Exceso de peso':kg(t.carga-w)+' disponibles')+'<br><strong class="'+(t.carga<w+goal||len&&(!t.largo||t.largo<len)?'warn':'ok')+'">'+(t.carga<w+goal?'Faltan '+kg(w+goal-t.carga):'Margen '+kg(t.carga-w-goal))+'</strong><br>'+guide(t,len)+'</div>').join('')+'</div>'
+ const report=analyze(list,w,len,cost,goal,el('priority').value,true)
+ const preview=list.length<2?'':'<div class="quick">'+list.map(t=>'<div class="'+(report.winners.includes(t)?'recommended':'')+'">'+photo(t,'mini')+'<b>'+t.modelo+'</b><br>'+money(gross(t.precio+cost))+' con IVA<br>'+ (t.carga<w?'Exceso de peso':kg(t.carga-w)+' disponibles')+'<br><strong class="'+(t.carga<w+goal||len&&!t.largo?'warn':'ok')+'">'+(t.carga<w+goal?'Faltan '+kg(w+goal-t.carga):'Margen '+kg(t.carga-w-goal))+'</strong><br>'+guide(t,len?t.largo:0)+'</div>').join('')+'</div>'
  const delta=(v,fmt)=>'<b class="'+(v<0?'warn':'ok')+'">'+(v===0?'Justo':(v<0?'Faltan ':'Sobran ')+fmt(Math.abs(v)))+'</b>'
  if(list.length>1)el('compareCards').innerHTML=preview;else el('compareCards').innerHTML=''
  latestReport={cost,report,w,goal,len}
  compareView()
  if(el('ownership').open)refreshT(cost,report)
- el('verdict').innerHTML=report.verdict+'<p>La recomendación considera peso y largo máximo. Confirma con el carrocero la compatibilidad del montaje y las cargas por eje.</p>'
+ el('verdict').innerHTML=report.verdict+'<p>La carrocería se cotiza por separado y queda fuera de los totales. La recomendación considera peso y largo máximo. Confirma con el carrocero la compatibilidad del montaje y las cargas por eje.</p>'
  const rows={...(list.length>1?{'Resumen de la comparación':report.fields}:{}),'Simulación':[
- ['Referencia de carrocería',t=>guide(t,len)],
+ ['Referencia de carrocería',t=>guide(t,len?t.largo:0)],
  ['Peso del equipo',()=>kg(bodyWeight)],['Ocupantes y otros',()=>kg(people)],
  ['Carga tras equipar',t=>t.carga<w?'Equipo excede la carga':kg(t.carga-w)],
  ['Margen de peso',t=>delta(t.carga-w-goal,kg)],
- ['Margen de largo',t=>!len?'Sin equipo':!t.largo?'Por validar':delta(t.largo-len,mm)],
- ['Chasis neto',t=>money(t.precio)],['Equipo neto',()=>money(cost)],['Total neto',t=>money(t.precio+cost)],['IVA (19%)',t=>money(gross(t.precio+cost)-(t.precio+cost))],['Total con IVA',t=>'<b>'+money(gross(t.precio+cost))+'</b>']]}
+ ['Carrocería · largo × ancho',t=>len?bodyDimensions(t):'Sin equipo'],
+ ['Chasis neto',t=>money(t.precio)],['Accesorios netos',()=>money(cost)],['Total neto',t=>money(t.precio+cost)],['IVA (19%)',t=>money(gross(t.precio+cost)-(t.precio+cost))],['Total con IVA',t=>'<b>'+money(gross(t.precio+cost))+'</b>']]}
  rows['Mantenciones · nov. 2026 · fuera del precio de compra']=[
  ...intervals.map((km,i)=>[num(km)+' km neto',t=>money(costs(t)[i])]),
  ['Total neto a 100.000 km',t=>money(costTotal(t))],
@@ -731,16 +745,17 @@ function shortlist(q){
  const ok=[],review=[],over=[]
  let fit=0,heavy=0,long=0
  for(const [id,t] of trucks.entries()){
+ const requested=q.auto&&q.job?t.largo:q.len
  if((q.cab&&cabin(t)!==q.cab)||(q.ax&&q.ax!==t.traccion)||!t.caja.startsWith(q.gear))continue
  fit++
  const cap=t.carga-q.mass-q.people,margin=cap-q.cargo,price=t.precio+q.cost
  if(margin<0){heavy++;continue}
- if(q.len&&t.largo!=null&&q.len>t.largo){long++;continue}
+ if(requested&&t.largo!=null&&requested>t.largo){long++;continue}
  if(q.budget&&price>q.budget){over.push(price);continue}
  const range=ranges[t.modelo.toUpperCase()]?.[q.job]
  const score={buy:price,total:price+costTotal(t),capacity:-cap,unit:price/cap,service:costTotal(t)}[q.rank]
  const item={id,t,price,cap,margin,score}
- if(q.job&&(!t.largo||!range||q.len<range[0]||q.len>range[1])){
+ if(q.job&&(!t.largo||!range||requested<range[0]||requested>range[1])){
  item.reason=!t.largo?'largo máximo sin confirmar':!range?'sin referencia para este equipo':'rango sugerido '+num(range[0])+'–'+mm(range[1])
  review.push(item)
  }else ok.push(item)
@@ -754,20 +769,20 @@ function presetA(){
  assistantReady=true
  const i=el('job').selectedIndex,b=bodies[i]
  for(const [key,j] of [['massA',4],['lenA',1],['costA',5]]){
- const input=el(key);input.readOnly=!i;input.min=i&&j!==5?1:0;input.value=i===4?'':b[j]
+ const input=el(key);input.readOnly=!i;input.min=i&&j!==5?1:0;input.value=i===4&&j===4?'':b[j]
  }
  recommend()
 }
 function recommend(){
  const out=el('answers'),v=id=>el(id).value
  picks=[]
- if(!el('needs').checkValidity()){out.textContent='Revisa los campos marcados. Completa el peso, largo y precio de la carrocería en kilos, milímetros y pesos enteros.';return}
- const q={job:el('job').selectedIndex,cargo:+v('cargoA'),people:+v('passA'),mass:+v('massA'),len:+v('lenA'),cost:+v('costA'),budget:+v('limitA'),ax:v('axA'),gear:v('gearA'),cab:v('cabA'),rank:v('rankA')}
+ if(!el('needs').checkValidity()){out.textContent='Revisa los campos marcados. Completa el peso en kilos enteros.';return}
+ const q={auto:true,job:el('job').selectedIndex,cargo:+v('cargoA'),people:+v('passA'),mass:+v('massA'),len:+v('lenA'),cost:+v('costA'),budget:+v('limitA'),ax:v('axA'),gear:v('gearA'),cab:v('cabA'),rank:v('rankA')}
  const {ok,review,over,fit,heavy,long}=shortlist(q)
  picks=ok.slice(0,3).map(x=>x.id)
- const cards=ok.slice(0,3).map(({t,price,margin,cap},i)=>'<article>'+photo(t)+'<small>'+(i===0?'PRIMERA OPCIÓN':'ALTERNATIVA '+(i+1))+'</small><h3>'+t.modelo+'</h3><p>'+t.traccion+' · '+t.caja+' · Cabina '+cabin(t)+'</p><b>'+money(price)+' neto</b><p>'+kg(cap)+' disponibles · '+kg(margin)+' de margen'+(q.len?'<br>'+num(t.largo-q.len)+' mm de margen de largo':'')+'</p><p>Mantenciones a 100.000 km · '+money(costTotal(t))+' netos<br>Compra + mantenciones · '+money(price+costTotal(t))+' netos<br>Compra por kg disponible · '+money(Math.round(price/cap))+'</p><a href="'+slug(t)+'">Ver ficha →</a></article>').join('')
+ const cards=ok.slice(0,3).map(({t,price,margin,cap},i)=>'<article>'+photo(t)+'<small>'+(i===0?'PRIMERA OPCIÓN':'ALTERNATIVA '+(i+1))+'</small><h3>'+t.modelo+'</h3><p>'+t.traccion+' · '+t.caja+' · Cabina '+cabin(t)+'</p><b>'+money(price)+' neto</b><p>'+kg(cap)+' disponibles · '+kg(margin)+' de margen'+(q.job?'<br>Largo × ancho · '+bodyDimensions(t):'')+'</p><p>Mantenciones a 100.000 km · '+money(costTotal(t))+' netos<br>Compra + mantenciones · '+money(price+costTotal(t))+' netos<br>Compra por kg disponible · '+money(Math.round(price/cap))+'</p><a href="'+slug(t)+'">Ver ficha →</a></article>').join('')
  out.innerHTML='<h3>'+(ok.length?ok.length+' de 17 versiones cumplen los criterios':'Sin coincidencias confirmadas')+'</h3><p>'+(fit?'Descartes sucesivos por peso ('+heavy+'), largo ('+long+') y presupuesto ('+over.length+').':'Prueba otra combinación de tracción, transmisión o cabina.')+(over.length&&!ok.length?' La opción más barata que supera tu presupuesto requiere '+money(Math.min(...over)-q.budget)+' adicionales, antes de validar la carrocería.':'')+'</p>'+
- (cards?'<p>Orden según la prioridad elegida. En empate se prioriza el menor precio de compra.</p><div class="grid">'+cards+'</div><p><button class="gold" onclick="usePicks()">'+(picks.length>1?'Comparar las '+picks.length+' opciones':'Configurar esta opción')+'</button></p><p>Se cargará esta simulación en el configurador, reemplazando los accesorios anteriores. Revisa el ancho y alto de ejemplo.</p>':'')+
+ (cards?'<p>Orden según la prioridad elegida. En empate se prioriza el menor precio de compra.</p><div class="grid">'+cards+'</div><p><button class="gold" onclick="usePicks()">'+(picks.length>1?'Comparar las '+picks.length+' opciones':'Configurar esta opción')+'</button></p><p>Se cargará esta simulación en el configurador, reemplazando los accesorios anteriores. Revisa el alto y el peso con el carrocero.</p>':'')+
  (review.length?'<details><summary>Requieren revisión del carrocero ('+review.length+')</summary>'+review.map(({t,reason})=>'<p><a href="'+slug(t)+'">'+t.modelo+'</a> · '+reason+'</p>').join('')+'</details>':'')
 }
 function usePicks(){

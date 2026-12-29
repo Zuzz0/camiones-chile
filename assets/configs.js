@@ -6,7 +6,7 @@ let pendingConfig=null
 function captureConfig(){
  const b=typeIndex(),x=[]
  if(b)extras.forEach((_,j)=>{if(el('x'+j)?.checked)x.push([j,+el('k'+j).value,+el('p'+j).value])})
- return {v:1,m:list.map(t=>slug(t).split('/')[1]),b,x,f:configFields.map(k=>+el(k).value),
+ return {v:1,m:list.map(t=>slug(t).split('/')[1]),b,x,f:configFields.map(k=>k==='length'&&b?list[0].largo:k==='width'&&b?bodyWidth(list[0]):+el(k).value),
  a:list.map(t=>assumptions.map(([k])=>Number(valuesT.get(t)[k]))),
  s:['material','finish','priority','reference','metric','focusT','metricT'].map(k=>el(k).selectedIndex),
  d:el('diff').checked,o:el('ownership').open}
@@ -56,7 +56,7 @@ function restoreConfig(c){
  if(el('myConfigs').open)el('myConfigs').close()
  if(el('sheet').open)el('sheet').close()
  el('bodyType').selectedIndex=c.b;equipment(false)
- configFields.forEach((k,i)=>el(k).value=c.f[i])
+ configFields.forEach((k,i)=>el(k).value=k==='cost'?0:c.f[i])
  for(const [j,k,p] of c.x){el('x'+j).checked=true;el('k'+j).value=k;el('p'+j).value=p}
  ids.forEach((id,i)=>valuesT.set(trucks[id],Object.fromEntries(assumptions.map(([key],j)=>[key,c.a[i][j]]))))
  selected.clear();ids.forEach(id=>selected.add(id));draw()
