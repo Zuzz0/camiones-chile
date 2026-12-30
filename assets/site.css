@@ -774,3 +774,30 @@ body .warn{color:#ad2639}
 #sheet[data-pair=true]:is([data-pane=result],[data-pane=service]) #tableSwitch,#sheet[data-pair=true]:is([data-pane=result],[data-pane=service]) .smallJump:after{display:none}
 #sheet[data-pair=true]:is([data-pane=result],[data-pane=service]) .smallJump{grid-template-columns:1fr}
 }
+
+#resumeBox:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+#resumeBox button:first-child{background:#163651;color:white;overflow-wrap:anywhere}
+button.toolEntry{display:block;padding:16px;width:100%;margin:12px 0;text-align:left;font-size:15px;white-space:normal}
+.toolEntry b{display:block;color:#125c79;font-size:18px;margin-bottom:5px}
+#sheet .resetTruck{margin:6px 0 6px 14px;min-height:36px;font-size:13px}
+#sheet #footprints{margin-block:24px}
+.plans,.tripCards,.shipGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.plans>div,.tripCards article{min-width:0;padding:16px;background:#fff;border:1px solid #d4e2ed;border-radius:14px;break-inside:avoid}
+.plans svg{width:100%;max-width:460px;display:block;margin:8px auto;background-image:radial-gradient(#b6cad8 1px,transparent 1px);background-size:13px 13px}
+.plans small{display:block;font-size:14px;color:#405975;margin-top:6px}
+#freight{background:white;padding:clamp(12px,3vw,28px);border:1px solid var(--line);border-radius:16px}
+#shipment .shipGrid{background:#f0f5f9;padding:14px;border-radius:12px}
+#shipment :is(label,fieldset){min-width:0}
+#shipment fieldset{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:10px}
+#shipment legend{font-weight:700}
+#shipment input,#shipment select{font-size:16px;min-height:45px;max-width:100%;width:100%}
+#packDetails{margin-top:16px}
+#freightResults{margin-block:20px}
+.tripCards strong{display:block;font-size:clamp(20px,2vw,26px);margin:10px 0;color:#15456b}
+.tripCards span{font-weight:700}
+.tripCards p{font-size:14px;line-height:1.65}
+#sheet .bodyChoices{max-height:320px;overflow:auto;overscroll-behavior:contain;padding:5px}
+#sheet[data-pane=freight] #tableSwitch,#sheet[data-pane=freight] .smallJump:after{display:none!important}
+#sheet[data-pane=freight] .smallJump{grid-template-columns:1fr}
+@media(max-width:780px){#sheet #freight .line{flex-wrap:wrap}#sheet #freight h2{font-size:20px}#sheet .bodyChoices{max-height:245px}#sheet .resetTruck{margin-left:0}}
+@media print{#resumeBox,#freight form,#freight[hidden]{display:none!important}.tripCards,.plans{grid-template-columns:1fr 1fr}}
