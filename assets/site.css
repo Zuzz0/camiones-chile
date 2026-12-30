@@ -830,3 +830,54 @@ button.toolEntry{display:block;padding:16px;width:100%;margin:12px 0;text-align:
 #guideBook summary{font-weight:700;cursor:pointer}
 @media screen and (max-width:1050px){#sheet .jump{display:none}#sheet .smallJump{display:grid;gap:8px;padding:10px;background:white}}
 @media screen and (max-width:470px){#sheet #toneWrap{max-width:100%}#sheet .galleryStrip button{padding:8px;flex:1}}
+
+/* Navegación táctil y planos ampliables */
+@media screen {
+ body:has(dialog[open]){overflow:hidden}
+ dialog[open]{overscroll-behavior:contain}
+ #navLinks.shown{max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain}
+ #cards article{scroll-margin-block:90px 150px}
+ #catalog{scroll-margin-top:80px}
+ #zoom .galleryStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:6px}
+ #zoom .galleryStrip button{padding:6px;min-height:44px;font-size:14px}
+ .galleryNav{display:flex;align-items:center;gap:8px;margin:10px 0}
+ .galleryNav button{min-width:44px;min-height:44px}
+ .galleryNav button[aria-label]{font-size:24px;padding:0 10px}
+ #galleryCount{font-variant-numeric:tabular-nums;font-size:14px;min-width:42px;text-align:center}
+ #magnify{margin-left:auto}
+ #galleryFrame{overflow:auto;max-height:58dvh;overscroll-behavior-x:contain;touch-action:pan-y pinch-zoom}
+ #galleryFrame.magnified{touch-action:auto}
+ #galleryFrame.magnified>:is(.detail,.seriesShot,.diagram){width:185%;max-width:none;min-width:720px;max-height:none}
+ #galleryFrame.magnified .detail{height:auto}
+ #galleryFrame.magnified .detail img{width:100%;height:auto;max-height:none}
+ #galleryFrame.magnified .diagram svg{max-width:none!important}
+ #galleryFrame:not(.magnified) .detail{height:min(45dvh,460px);margin:0}
+ #galleryFrame .seriesShot{max-height:45dvh}
+ #galleryFrame:focus-visible{outline:3px solid #2165b6;outline-offset:2px}
+ #zoom .line{flex-wrap:nowrap}
+ #zoom h2{min-width:0;font-size:clamp(17px,3vw,24px)}
+ #zoom .line button{flex-shrink:0}
+}
+@media screen and (max-width:780px){
+ #listing header>div,#listing header:has(.scene.ready)>div{position:relative;padding-bottom:145px}
+ #listing header>div>svg{position:absolute;bottom:38px;left:50%;width:230px;transform:translateX(-50%)}
+ #listing header h1{text-wrap:balance}
+ #listing .heroActions button,#navLinks button{min-height:44px}
+ #zoom{padding:12px}
+ #zoom .galleryStrip{grid-template-columns:1fr 1fr}
+ #zoom .galleryStrip button{font-size:13px}
+ #galleryFrame{max-height:calc(90dvh - 248px);min-height:140px}
+ #galleryFrame:not(.magnified) .detail{height:clamp(145px,32dvh,310px)}
+ #sheet .top h2{line-height:1.15}
+ #sheet input:not([type=radio]):not([type=checkbox]),#rail input,#rail select,#sheet select{font-size:16px}
+ #sheet input,#sheet select,#rail input,#rail select{scroll-margin-block:184px 85px}
+ #cards .actions>*{min-height:44px}
+}
+
+#galleryFrame .diagram svg{display:block}
+.galleryStrip button[aria-pressed]{transition:none}
+@media screen and (max-width:780px){
+ #galleryFrame .diagram{padding:12px}
+ #galleryFrame .diagram dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #galleryFrame .diagram dd{font-size:16px}
+}

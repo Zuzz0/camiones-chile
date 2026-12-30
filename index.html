@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="es-CL">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Compara camiones Chevrolet en Chile por carga, medidas, precio y mantenciones. Configura tu carrocería y estima los costos por viaje.">
 <title>Chevrolet · Comparador de camiones Chile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=Manrope:wght@700;800&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=26">
 <link rel="preconnect" href="https://www.chevrolet.cl">
-<script defer src="chevrolet.js?v=14"></script>
+<script defer src="chevrolet.js?v=26"></script>
 <script defer src="assets/chevrolet-data.js?v=14"></script>
 <script defer src="assets/tco.js?v=15"></script>
-<script defer src="assets/configs.js?v=21"></script>
-<script defer src="assets/study.js?v=21"></script>
-<script defer src="assets/app.js?v=21"></script><style>
+<script defer src="assets/configs.js?v=26"></script>
+<script defer src="assets/study.js?v=26"></script>
+<script defer src="assets/app.js?v=26"></script><style>
 .vault{width:min(540px,94vw);padding:22px;max-height:88dvh;overflow-wrap:anywhere}
 .vault input{font-size:16px;margin:10px 0}
 .vault hr{border:0;border-top:1px solid var(--line);margin:20px 0}
@@ -35,7 +37,7 @@
 <button class="toolEntry" onclick="el('toolsMenu').close();choose('tco')"><b>Costo de operación y propiedad →</b>Compara el TCO a 1, 3 y 5 años.</button><button class="toolEntry" onclick="el('toolsMenu').close();el('guideBook').showModal()"><b>Guía del comprador →</b>Entiende las fichas y los costos.</button>
 </dialog>
 <dialog id="guideBook" class="vault" aria-labelledby="guideName"><div class="line"><h2 id="guideName">Guía del comprador</h2><button onclick="el('guideBook').close()">Cerrar ×</button></div><details><summary>Carga de chasis y carga disponible</summary><p>La carga de chasis incluye lo que ocuparán el equipo, los accesorios y las personas. Descuéntalos antes de asignar mercadería.</p></details><details><summary>PBV y tara</summary><p>PBV significa peso bruto vehicular. La tara es el peso en vacío declarado. Revisa también las cargas por eje en la ficha.</p></details><details><summary>Entre ejes y largo carrozable</summary><p>La distancia entre ejes se mide entre los centros de los ejes. El máximo carrozable de referencia corresponde al largo del equipo. No equivale al espacio interior.</p></details><details><summary>Transmisión MT, AMT o AT</summary><p>MT es manual. AMT automatiza el embrague y los cambios de una caja mecánica. AT identifica la transmisión automática.</p></details><details><summary>Torque y potencia</summary><p>El torque se expresa en Nm e indica el par de giro del motor. La potencia se muestra en CV. Revisa también la caja al comparar.</p></details><details><summary>Carrocería y espacio útil</summary><p>Elige un tipo de equipo y reemplaza el peso de ejemplo con el del carrocero. En Capacidad ingresa medidas interiores y considera el embalaje.</p></details><details><summary>Costo total de propiedad</summary><p>El TCO suma depreciación, combustible, AdBlue, servicios, neumáticos, permiso y seguro. Edita el kilometraje mensual, los consumos y el valor de reventa.</p></details><details><summary>Flujo de caja y cuota</summary><p>La proyección de flujo descuenta la cuota seleccionada. El resultado económico usa depreciación. Presupuesta el pie y la opción de compra por separado.</p></details><details><summary>Primer camión</summary><p>Comienza con el tipo de carga y los kilos de cada viaje. Compara el margen de peso y los viajes necesarios antes de revisar compra y costos mensuales.</p></details></dialog><dialog id="picker" aria-labelledby="pickTitle"><div class="line"><h2 id="pickTitle"></h2><button onclick="el('picker').close()">Cerrar ×</button></div><p id="pickInfo"></p><div id="pickList"></div></dialog>
-<div id="listing"><header><img fetchpriority="high" class="scene" alt="" referrerpolicy="no-referrer" src="https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvr-euro-vi/mh/masthead-fvr-euro-desktop.jpg?imwidth=1200" onload="this.classList.add('ready')" onerror="this.hidden=true"><div><div><small>CATÁLOGO INDEPENDIENTE　/　CHEVROLET EURO VI</small><h1>Elige el camión<br>para tu negocio.</h1><p>17 versiones Chevrolet. Compara hasta cuatro por carga, medidas y costo de operación.</p><form id="fastFind" role="search" onsubmit="event.preventDefault();resetFilters();el('q').value=el('queryHome').value.trim();draw();goHome('catalog')"><input id="queryHome" aria-label="Buscar modelo Chevrolet" type="search" placeholder="Busca un modelo, por ejemplo NPR 818"><button class="gold">Buscar</button></form><div class="heroActions"><button onclick="goHome('catalog')">Ver catálogo →</button><button onclick="goHome('help')">Ayúdame a elegir</button></div></div>
+<div id="listing"><header><img fetchpriority="high" id="catalogHero" decoding="async" class="scene" alt="" referrerpolicy="no-referrer" data-photo="https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvr-euro-vi/mh/masthead-fvr-euro-desktop.jpg?imwidth=1200" onload="this.classList.add('ready')" onerror="this.hidden=true"><script>if(!location.hash.startsWith('#chevrolet/')){const banner=document.getElementById('catalogHero');banner.src=banner.dataset.photo;delete banner.dataset.photo}</script><div><div><small>CATÁLOGO INDEPENDIENTE　/　CHEVROLET EURO VI</small><h1>Elige el camión <br>para tu negocio.</h1><p>17 versiones Chevrolet. Compara hasta cuatro por carga, medidas y costo de operación.</p><form id="fastFind" role="search" onsubmit="event.preventDefault();resetFilters();el('q').value=el('queryHome').value.trim();draw();goHome('catalog')"><input id="queryHome" aria-label="Buscar modelo Chevrolet" type="search" placeholder="Ej. NPR 818"><button class="gold">Buscar</button></form><div class="heroActions"><button onclick="goHome('catalog')">Ver catálogo →</button><button onclick="goHome('help')">Ayúdame a elegir</button></div></div>
 <svg viewBox="0 0 520 206" aria-hidden="true">
 <defs>
 <linearGradient id="paint" x2=".18" y2="1"><stop stop-color="white"/><stop offset=".58" stop-color="#eaf1f6"/><stop offset="1" stop-color="#94aabc"/></linearGradient>
@@ -86,7 +88,7 @@
 <div id="tags" aria-label="Filtros aplicados"></div>
 <p id="lengthNote" hidden>FVZ · Largo máximo carrozable de referencia comercial de 6.500 mm.</p>
 <div class="grid" id="cards"></div></div></div>
-<p>Precios referenciales de chasis cabina en CLP, diciembre de 2026. El selector aplica al catálogo y su presupuesto. IVA del 19 %. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><dialog id="zoom" aria-labelledby="zoomName"><div id="zoomContent"></div></dialog><div id="profile" hidden></div>
+<p>Precios referenciales de chasis cabina en CLP, <span id="catalogDate"></span>. El selector aplica al catálogo y su presupuesto. IVA del 19 %. Confirma condiciones, disponibilidad y flete. La carga anunciada incluye el peso disponible para montar la carrocería. Fotos de referencia de Chevrolet Chile. Los esquemas son ilustrativos.</p></main></div><dialog id="zoom" aria-labelledby="zoomName"><div id="zoomContent"></div></dialog><div id="profile" hidden></div>
 <footer><div><b id="total"></b><div id="chips"></div><button id="compare" class="gold" onclick="openSheet([...selected])">Comparar →</button></div><div class="mobileDock" role="navigation" aria-label="Accesos rápidos">
 <button onclick="goHome('start')"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Inicio</button>
 <button onclick="goHome('catalog')"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Catálogo</button>
@@ -181,5 +183,5 @@
 <details id="advancedT"><summary>Ajustar rendimiento, seguros, neumáticos, mantenciones y reventa</summary><div class="scroll"><table><thead id="tcols"></thead><tbody id="tinputs"></tbody></table></div></details></form>
 <div id="sensitivity"></div><div id="tout" aria-live="polite"></div><p>El cálculo incluye el chasis y los accesorios elegidos. Excluye el precio de la carrocería. La depreciación se calcula restando la reventa a la compra. El gasto en neumáticos se prorratea por km. Desde los 100.000 km se usa la tarifa adicional editable, inicialmente igual al promedio de la pauta de los primeros 100.000 km. No incluye intereses, chofer, peajes, reparaciones imprevistas ni tiempo detenido.</p></details><div class="line noprint"><label id="diffLabel"><input id="diff" type="checkbox"> Solo diferencias</label><span class="warn" id="printIssue" role="status"></span><button id="print" onclick="window.print()">Imprimir vista completa</button><button onclick="jumpTo('exporter')">Personalizar informe</button></div>
 <p id="error" role="alert"></p><h3 id="tableTitle" class="noprint"></h3><div class="scroll" id="result"></div>
-<p>— Sin dato verificado. MT = manual · AMT = automatizada · AT = automática. Precios netos desde, diciembre de 2026. Confirma las dimensiones con el carrocero y la marca.</p></div></dialog>
+<p>— Sin dato verificado. MT = manual · AMT = automatizada · AT = automática. Precios netos desde, <span id="tableDate"></span>. Confirma las dimensiones con el carrocero y la marca.</p></div></dialog>
 </body></html>

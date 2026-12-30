@@ -115,7 +115,7 @@ function buildStudy(pages){
  txt(477,808,page.today,10,false,'1 1 1')
  txt(36,763,page.title,23,true,'1 1 1')
  txt(36,58,'Simulación referencial en CLP. Carrocería por cotizar. Verifica el montaje y las cargas por eje.',9)
- txt(36,41,'Precios de chasis de diciembre de 2026. Los supuestos financieros no son una oferta.',9)
+ txt(36,41,'Precios de chasis de '+priceLabel+'. Los supuestos financieros no son una oferta.',9)
  txt(511,41,'Pág. '+(streams.length+1),9,true)
  y=712
  }

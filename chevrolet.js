@@ -1172,3 +1172,4 @@ const trucks = [
     "frenos": "Aire, doble circuito"
   }
 ];
+const pricePeriod = "2026-12";

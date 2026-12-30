@@ -3,12 +3,26 @@ const clNumber=new Intl.NumberFormat('es-CL')
 const el=id=>document.getElementById(id),num=n=>typeof n==='number'?clNumber.format(n):String(n),kg=n=>num(n)+' kg',money=n=>'$'+num(n),mm=n=>n?num(n)+' mm':'Por validar'
 
 for(const t of trucks)if(t.nota)t.nota=t.nota.replace(' El enlace muestra la gama NPR.','')
+const priceLabel=new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(pricePeriod+'-01T12:00:00Z'))
+for(const id of ['catalogDate','tableDate'])el(id).textContent=priceLabel
 const selected=new Set()
-function photo(t,mode='card'){
+// Limita las descargas iniciales a las tarjetas próximas a la pantalla.
+const nearCatalog=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  const img=entry.target
+  nearCatalog.unobserve(img)
+  img.srcset=img.dataset.set
+  img.src=img.dataset.photo
+  img.removeAttribute('data-set')
+  img.removeAttribute('data-photo')
+ }
+},{rootMargin:'480px 0px'}):null
+function photo(t,mode='card',defer=false){
  const src=officialPhotos[t.modelo]
 
- const attr=mode==='card'||mode==='mini'?'loading="lazy"':''
- return `<div class="vehicle ${mode}"><img ${attr} decoding="async" referrerpolicy="no-referrer" alt="Chevrolet ${t.modelo} · referencia" src="${src}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.split('?')[0]}else{this.hidden=true;this.nextElementSibling.hidden=false}"><div class="substitute" hidden><svg viewBox="0 0 210 70" aria-hidden="true"><path fill="#afbdca" d="M5 51V30L15 5H59V41H205V51Z"/><path fill="#223f59" d="M12 29L20 10H49V29Z"/><g stroke="#18344d" stroke-width="7" fill="white"><circle cx="32" cy="52" r="12"/><circle cx="165" cy="52" r="12"/></g></svg>Esquema referencial</div></div>`+(mode==='detail'?`<span class="source">Imagen de referencia · Chevrolet Chile</span>`:'')
+ const pending=defer&&nearCatalog
+ const attr=mode==='card'||mode==='mini'?`loading="lazy" fetchpriority="low" ${pending?'data-set':'srcset'}="${src.replace('imwidth=1200','imwidth=640')} 640w, ${src} 1200w" sizes="(max-width: 780px) 90vw, 320px"`:'fetchpriority="high"'
+ return `<div class="vehicle ${mode}"><img ${attr} decoding="async" referrerpolicy="no-referrer" alt="Chevrolet ${t.modelo} · referencia" ${pending?'data-photo':'src'}="${src}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.removeAttribute('srcset');this.src=this.src.split('?')[0]}else{this.hidden=true;this.nextElementSibling.hidden=false}"><div class="substitute" hidden><svg viewBox="0 0 210 70" aria-hidden="true"><path fill="#afbdca" d="M5 51V30L15 5H59V41H205V51Z"/><path fill="#223f59" d="M12 29L20 10H49V29Z"/><g stroke="#18344d" stroke-width="7" fill="white"><circle cx="32" cy="52" r="12"/><circle cx="165" cy="52" r="12"/></g></svg>Esquema referencial</div></div>`+(mode==='detail'?`<span class="source">Imagen de referencia · Chevrolet Chile</span>`:'')
 }
 let step=0
 function stepPath(){return typeIndex()?[0,1,2,3,4]:[0,4]}
@@ -171,14 +185,57 @@ const seriesPhoto={
  "FVZ": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvz-eurovi-camion/mh/masthead-chevrolet-fvz-euro-desktop.jpg?imwidth=1200"
 }
 const palette=['','#e5e8eb','#214e83','#ca4d39','#edab27','#147862','#485764']
+const galleryLabels=['Versión','Foto de la serie','Plano del chasis','Carrocería']
+let galleryIndex=0
+function bodyPlan(t){
+ const width=bodyWidth(t),height=500*width/t.largo
+ return `<section class="diagram"><h2>Carrocería · vista superior</h2>
+ <svg role="img" aria-label="Medidas exteriores de referencia ${bodyDimensions(t)}" viewBox="0 0 620 ${height+116}" style="display:block;width:100%;font:bold 23px system-ui;fill:#10243a">
+ <path stroke="#59728c" stroke-width="2" d="M36 43v15m0 -7h500m0 -8v15M550 70h14m-7 0v${height}m-7 0h14"/>
+ <text x="286" y="33" text-anchor="middle">${mm(t.largo)}</text>
+ <text transform="translate(590 ${70+height/2}) rotate(-90)" text-anchor="middle">${mm(width)}</text>
+ <rect x="36" y="70" width="500" height="${height}" rx="5" stroke="#124874" stroke-width="4" fill="#e8f0f8"/>
+ <path d="M46 81v${height-22}" stroke="#ffb800" stroke-width="10"/>
+ <text x="286" y="${78+height/2}" text-anchor="middle">${t.modelo}</text></svg>
+ <dl><div><dt>Largo máximo carrozable</dt><dd>${mm(t.largo)}</dd></div><div><dt>Ancho de referencia</dt><dd>${mm(width)}</dd></div></dl>
+ <p>Medidas exteriores para configurar la carrocería. El espacio interior útil dependerá de las paredes, la estructura y el tipo de equipo. Confirma las medidas de montaje con el carrocero.</p></section>`
+}
+function galleryScale(zoomed){
+ const frame=el('galleryFrame')
+ frame.className=zoomed?'magnified':''
+ frame.scrollLeft=frame.scrollTop=0
+ el('magnify').setAttribute('aria-pressed',String(zoomed))
+ el('magnify').textContent=zoomed?'Ajustar':'Ampliar'
+}
+function galleryMove(dir){
+ galleryFrame((galleryIndex+dir+galleryLabels.length)%galleryLabels.length)
+}
 function galleryFrame(n){
  const t=trucks[current]
- el('galleryFrame').innerHTML=n===0?photo(t,'detail'):n===1?'<img class="seriesShot" alt="Chevrolet '+family(t)+' en imagen de referencia" referrerpolicy="no-referrer" src="'+seriesPhoto[family(t)]+'" onerror="this.hidden=true;el(&quot;noSeries&quot;).hidden=false"><p id="noSeries" hidden>La foto de serie no está disponible. Revisa la vista de versión o el plano.</p><p>Chevrolet Chile · Serie '+family(t)+'. El equipo y la versión pueden variar.</p>':dimensions(t)
+ galleryIndex=n
+ galleryScale(false)
+ el('galleryCount').textContent=(n+1)+' / '+galleryLabels.length
+ el('galleryFrame').innerHTML=n===0?photo(t,'detail'):n===1?'<img class="seriesShot" alt="Chevrolet '+family(t)+' en imagen de referencia" referrerpolicy="no-referrer" src="'+seriesPhoto[family(t)]+'" onerror="this.hidden=true;el(&quot;noSeries&quot;).hidden=false"><p id="noSeries" hidden>La foto de serie no está disponible. Revisa la vista de versión o el plano.</p><p>Chevrolet Chile · Serie '+family(t)+'. El equipo y la versión pueden variar.</p>':n===2?dimensions(t):bodyPlan(t)
  el('zoomContent').querySelectorAll('[data-picture]').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
 }
 function zoomPhoto(){
  const t=trucks[current]
- el('zoomContent').innerHTML='<div class="line"><h2 id="zoomName">Chevrolet '+t.modelo+'</h2><button onclick="el(&quot;zoom&quot;).close()">Cerrar ×</button></div><div class="galleryStrip">'+['Versión','Foto de la serie','Plano del chasis'].map((x,i)=>'<button data-picture onclick="galleryFrame('+i+')">'+x+'</button>').join('')+'</div><div id="galleryFrame"></div>'
+ el('zoomContent').innerHTML='<div class="line"><h2 id="zoomName">Chevrolet '+t.modelo+'</h2><button onclick="el(&quot;zoom&quot;).close()">Cerrar ×</button></div><div class="galleryStrip">'+galleryLabels.map((x,i)=>'<button data-picture onclick="galleryFrame('+i+')">'+x+'</button>').join('')+'</div><div class="galleryNav"><button aria-label="Vista anterior" onclick="galleryMove(-1)">‹</button><span id="galleryCount" aria-live="polite"></span><button aria-label="Vista siguiente" onclick="galleryMove(1)">›</button><button id="magnify" onclick="galleryScale(this.getAttribute(&quot;aria-pressed&quot;)!==&quot;true&quot;)"></button></div><div id="galleryFrame" tabindex="0" role="region" aria-label="Vista del camión"></div>'
+ const frame=el('galleryFrame')
+ let start=null
+ frame.ontouchstart=e=>{start=e.touches.length===1&&!frame.className?e.touches[0]:null}
+ frame.ontouchcancel=()=>{start=null}
+ frame.ontouchend=e=>{
+  if(!start||e.touches.length)return
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)galleryMove(dx>0?-1:1)
+ }
+ el('zoom').onkeydown=e=>{
+  if(frame.className||!['ArrowRight','ArrowLeft'].includes(e.key))return
+  e.preventDefault()
+  galleryMove(e.key==='ArrowRight'?1:-1)
+ }
  galleryFrame(0)
  el('zoom').showModal()
 }
@@ -220,7 +277,7 @@ function profile(){
  <h1>Chevrolet ${t.modelo}</h1>
  <div>Cabina ${cabin(t).toLowerCase()} · ${t.traccion} · ${t.caja}</div>
  <dl><div><dt>Carga de chasis</dt><dd>${kg(t.carga)}</dd></div><div><dt>Carrocería · largo × ancho</dt><dd>${bodyDimensions(t)}</dd></div><div><dt>Precio neto desde</dt><dd>${money(t.precio)}</dd></div><div><dt>Con IVA desde</dt><dd>${money(gross(t.precio))}</dd></div></dl>
- <p>Precios de referencia de diciembre de 2026, sin carrocería ni flete. Confirma disponibilidad y condiciones con el concesionario.</p>
+ <p>Precios de referencia de ${priceLabel}, sin carrocería ni flete. Confirma disponibilidad y condiciones con el concesionario.</p>
  ${t.nota?'<p class="warn">'+t.nota+'</p>':''}
  <div class="actions"><button class="gold" onclick="openSheet([current])">Configurar equipo</button><button onclick="openSheet([current]);jumpTo('ownership')">Calcular TCO</button>
  <button id="addModel" onclick="toggle(current)"></button>
@@ -302,7 +359,12 @@ function goHome(where,job){
  el('catalogStart').scrollIntoView({block:'start'})
  }
 }
-window.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&el('navLinks').classList.contains('shown')){menu(false);el('menuToggle').focus()}
+})
+window.addEventListener('pointerdown',e=>{
+ if(el('navLinks').classList.contains('shown')&&!e.target.closest('nav'))menu(false)
+})
 updateFavorites()
 function route(){
  for(const id of ['saveDialog','myConfigs'])if(el(id).open)el(id).close()
@@ -315,6 +377,11 @@ function route(){
  el('profile').hidden=current<0
  document.title=current<0?originalTitle:'Chevrolet '+trucks[current].modelo+' · Ficha técnica'
  if(current>=0)profile()
+ else if(el('catalogHero').dataset?.photo){
+  const hero=el('catalogHero')
+  hero.src=hero.dataset.photo
+  delete hero.dataset.photo
+ }
  window.scrollTo(0,current>=0?0:priorScroll)
  configRoute()
  const shared=readSelection(location.hash)
@@ -397,12 +464,17 @@ function draw(){
  syncButton()
  el('showResults').textContent='Ver resultados ('+items.length+')'
  el('count').textContent=items.length+' de '+trucks.length+' versiones'
+ nearCatalog?.disconnect()
  el('cards').innerHTML=items.map(({t,i})=>{
  const on=selected.has(i)
- return '<article class="'+(on?'chosen':'')+'">'+photo(t)+heart(t,i)+'<div class="line"><h3>'+t.modelo+'</h3><span>'+t.traccion+'</span></div><small class="variant">Cabina '+cabin(t).toLowerCase()+' · '+t.caja+'</small><dl>'+
+ return '<article data-truck="'+i+'" class="'+(on?'chosen':'')+'">'+photo(t,'card',true)+heart(t,i)+'<div class="line"><h3>'+t.modelo+'</h3><span>'+t.traccion+'</span></div><small class="variant">Cabina '+cabin(t).toLowerCase()+' · '+t.caja+'</small><dl>'+
  [['Carga de chasis',kg(t.carga)],['Largo × ancho',bodyDimensions(t)],['Potencia',t.potencia],['Transmisión',t.caja.startsWith('AMT')?'Automatizada':t.caja.startsWith('AT')?'Automática':'Manual']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
- '</dl>'+displayPrice(t)+'<div class="actions"><a href="'+slug(t)+'" aria-label="Ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
+ '</dl>'+displayPrice(t)+'<div class="actions"><a href="'+slug(t)+'" aria-label="Ver ficha Chevrolet '+t.modelo+'">Ver ficha</a><button onclick="openSheet(['+i+'])">Equipar</button><button aria-pressed="'+on+'" class="'+(on?'active':'gold')+'" onclick="toggle('+i+')" '+(!on&&selected.size===4?'disabled':'')+'>'+(on?'✓ Quitar':'+ Comparar')+'</button></div></article>'
  }).join('')||(invalid?'<section role=alert>Revisa los filtros. Ingresa valores enteros iguales o mayores que cero.</section>':'<section>No encontramos versiones con esos filtros. Prueba con menos carga o limpia los filtros.</section>')
+ if(nearCatalog)el('cards').querySelectorAll('img[data-photo]').forEach(img=>nearCatalog.observe(img))
+ refreshSelection()
+}
+function refreshSelection(){
  el('dockCount').textContent='Comparar'+(selected.size?' ('+selected.size+')':'')
  el('total').textContent=selected.size+' / 4 elegidos'
  el('chips').innerHTML=[...selected].map(i=>'<button onclick="toggle('+i+')">'+photo(trucks[i],'mini')+trucks[i].modelo+' ×</button>').join('')
@@ -411,7 +483,22 @@ function draw(){
  el('compare').textContent=selected.size<2?'Elige al menos 2':'Comparar '+selected.size+' →'
 }
 function resetFilters(){originalBudget=null;for(const id of filterIDs)el(id).value='';el('sort').value='pbv';draw()}
-function toggle(i){if(selected.has(i))selected.delete(i);else if(selected.size<4)selected.add(i);draw()}
+function toggle(i){
+ if(selected.has(i))selected.delete(i)
+ else if(selected.size<4)selected.add(i)
+ else return
+ syncButton()
+ for(const card of el('cards').querySelectorAll('[data-truck]')){
+  const active=selected.has(Number(card.dataset.truck)),btn=card.querySelector('.actions button:last-child')
+  btn.disabled=!active&&selected.size===4
+  if(btn.getAttribute('aria-pressed')===String(active))continue
+  card.classList.toggle('chosen',active)
+  btn.className=active?'active':'gold'
+  btn.setAttribute('aria-pressed',String(active))
+  btn.textContent=active?'✓ Quitar':'+ Comparar'
+ }
+ refreshSelection()
+}
 const folded=new Set()
 function foldTable(id,b){
  if(folded.has(id))folded.delete(id);else folded.add(id)
