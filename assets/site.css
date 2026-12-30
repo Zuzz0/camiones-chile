@@ -801,3 +801,32 @@ button.toolEntry{display:block;padding:16px;width:100%;margin:12px 0;text-align:
 #sheet[data-pane=freight] .smallJump{grid-template-columns:1fr}
 @media(max-width:780px){#sheet #freight .line{flex-wrap:wrap}#sheet #freight h2{font-size:20px}#sheet .bodyChoices{max-height:245px}#sheet .resetTruck{margin-left:0}}
 @media print{#resumeBox,#freight form,#freight[hidden]{display:none!important}.tripCards,.plans{grid-template-columns:1fr 1fr}}
+
+.galleryStrip{display:flex;gap:6px;flex-wrap:wrap;margin-block:14px}
+.galleryStrip button[aria-pressed=true]{background:#10243a;color:white;box-shadow:inset 0 -3px #ffb800}
+#galleryFrame .seriesShot{width:100%;max-height:60vh;object-fit:contain;background:#f5f7fa;border-radius:12px}
+#sheet #toneWrap{flex:1 1 132px;max-width:210px}
+#business,#exporter{padding:clamp(14px,2vw,28px);border:1px solid var(--line);border-radius:16px;background:white}
+#sheet #business .line{flex-wrap:wrap}
+#business .shipGrid{padding:15px;background:#eff4f9;border-radius:12px}
+#business .shipGrid label{min-width:0}
+#business :is(input,select){width:100%;min-height:44px;font-size:16px}
+.bizGrid,.reportChecks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin:20px 0}
+.bizGrid article{padding:18px;min-width:0;box-shadow:none;border:1px solid var(--line);border-top:4px solid #187565}
+.bizGrid h3{margin:0 0 14px}
+.bizGrid strong{display:block;font-size:clamp(22px,2vw,30px);color:#15456b;letter-spacing:-.035em}
+.bizGrid dd{margin-left:auto;font-weight:700}
+.bizGrid .bill>div{flex-wrap:wrap}
+.reportChecks label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}
+.reportChecks input{accent-color:var(--navy);width:18px;height:18px;margin:0}
+.reportChecks label:has(:checked){background:#eef5f9;border-color:#396584}
+#pdfPreview{padding:14px;border-left:4px solid #ffb800;background:#eff4f9;margin-bottom:15px}
+#sheet:is([data-pane=business],[data-pane=exporter]) #tableSwitch,#sheet:is([data-pane=business],[data-pane=exporter]) .smallJump:after,#sheet[data-pane=exporter] .inner>.line{display:none!important}
+#sheet:is([data-pane=business],[data-pane=exporter]) .smallJump{grid-template-columns:1fr}
+#sheet .jump{justify-content:safe center;overflow-x:auto}
+#sheet .jump button{font-size:14px;padding-inline:10px;white-space:nowrap}
+#sheet .jump button:before{display:none}
+#guideBook details{border-bottom:1px solid var(--line);padding-block:9px}
+#guideBook summary{font-weight:700;cursor:pointer}
+@media screen and (max-width:1050px){#sheet .jump{display:none}#sheet .smallJump{display:grid;gap:8px;padding:10px;background:white}}
+@media screen and (max-width:470px){#sheet #toneWrap{max-width:100%}#sheet .galleryStrip button{padding:8px;flex:1}}

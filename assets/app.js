@@ -7,7 +7,7 @@ const selected=new Set()
 function photo(t,mode='card'){
  const src=officialPhotos[t.modelo]
 
- const attr=mode==='card'?'loading="lazy"':''
+ const attr=mode==='card'||mode==='mini'?'loading="lazy"':''
  return `<div class="vehicle ${mode}"><img ${attr} decoding="async" referrerpolicy="no-referrer" alt="Chevrolet ${t.modelo} · referencia" src="${src}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.split('?')[0]}else{this.hidden=true;this.nextElementSibling.hidden=false}"><div class="substitute" hidden><svg viewBox="0 0 210 70" aria-hidden="true"><path fill="#afbdca" d="M5 51V30L15 5H59V41H205V51Z"/><path fill="#223f59" d="M12 29L20 10H49V29Z"/><g stroke="#18344d" stroke-width="7" fill="white"><circle cx="32" cy="52" r="12"/><circle cx="165" cy="52" r="12"/></g></svg>Esquema referencial</div></div>`+(mode==='detail'?`<span class="source">Imagen de referencia · Chevrolet Chile</span>`:'')
 }
 let step=0
@@ -58,11 +58,19 @@ function showLoad(base,net,parts,bodyWeight,cost,people,goal,len,b,h){
  }).join('')
 }
 function panel(id){
+ el('business').hidden=id!=='business'
+ el('exporter').hidden=id!=='exporter'
+ if(id==='business')businessView(cashView)
+ if(id==='exporter'){
+ el('exportStatus').textContent=''
+ el('pdfPreview').textContent=list.map(t=>t.modelo).join(' · ')+' / '+bodies[typeIndex()][0]
+ }
  el('freight').hidden=id!=='freight'
  if(id==='freight')shipmentResults()
  el('sheet').setAttribute('data-pane',id)
  if(id==='service'||id==='result')el('result').scrollTop=0
  el('sectionNav').value=id
+ el('sheet').querySelectorAll('.jump button').forEach(b=>{if(b.dataset.pane===id&&b.offsetWidth)b.scrollIntoView({block:'nearest',inline:'nearest'})})
  el('sheet').querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane===id)))
  el('tableTitle').textContent=id==='service'?'Mantenciones hasta 100.000 km':'Especificaciones por versión'
  el('sheet').scrollTop=0
@@ -153,9 +161,25 @@ function specKey(e,i){
  const k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key]
  if(Number.isInteger(k)){e.preventDefault();selectSpec(k,true)}
 }
+const seriesPhoto={
+ "NKR": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-nkr-eurovi-camion/mh/mh-camiones-desk.jpg?imwidth=1200",
+ "NPR": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-npr-eurovi-camion/mh/mh-chevrolet-npr-desktop.jpg?imwidth=1200",
+ "NQR": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-nqr-eurovi-camion/mh/mh-camion-chevrolet-nqr-desktop.jpg?imwidth=1200",
+ "NPS": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-nps-4x4-eurovi-camion/mh/mh-camion-chevrolet-nps-desktop.jpg?imwidth=1200",
+ "FRR": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-showroom/jelly-frr-1121-amt.jpg?imwidth=960",
+ "FVR": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvr-euro-vi/mh/masthead-fvr-euro-desktop.jpg?imwidth=1200",
+ "FVZ": "https://www.chevrolet.cl/content/dam/chevrolet/south-america/chile/espanol/index/visid/commercial/2026-fvz-eurovi-camion/mh/masthead-chevrolet-fvz-euro-desktop.jpg?imwidth=1200"
+}
+const palette=['','#e5e8eb','#214e83','#ca4d39','#edab27','#147862','#485764']
+function galleryFrame(n){
+ const t=trucks[current]
+ el('galleryFrame').innerHTML=n===0?photo(t,'detail'):n===1?'<img class="seriesShot" alt="Chevrolet '+family(t)+' en imagen de referencia" referrerpolicy="no-referrer" src="'+seriesPhoto[family(t)]+'" onerror="this.hidden=true;el(&quot;noSeries&quot;).hidden=false"><p id="noSeries" hidden>La foto de serie no está disponible. Revisa la vista de versión o el plano.</p><p>Chevrolet Chile · Serie '+family(t)+'. El equipo y la versión pueden variar.</p>':dimensions(t)
+ el('zoomContent').querySelectorAll('[data-picture]').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+}
 function zoomPhoto(){
  const t=trucks[current]
- el('zoomContent').innerHTML='<div class="line"><h2 id="zoomName">Chevrolet '+t.modelo+'</h2><button onclick="el(&quot;zoom&quot;).close()">Cerrar ×</button></div>'+photo(t,'detail')
+ el('zoomContent').innerHTML='<div class="line"><h2 id="zoomName">Chevrolet '+t.modelo+'</h2><button onclick="el(&quot;zoom&quot;).close()">Cerrar ×</button></div><div class="galleryStrip">'+['Versión','Foto de la serie','Plano del chasis'].map((x,i)=>'<button data-picture onclick="galleryFrame('+i+')">'+x+'</button>').join('')+'</div><div id="galleryFrame"></div>'
+ galleryFrame(0)
  el('zoom').showModal()
 }
 function specSections(t,data){
@@ -192,7 +216,7 @@ function profile(){
 
  const topCard=`
  <div class="line noprint"><a href="#catalogo">← Volver al catálogo</a><button class="heart" aria-pressed="${favorites.has(slug(t))}" onclick="favorite(current,this);draw()">${favorites.has(slug(t))?'♥ Favorito':'♡ Favorito'}</button><button onclick="window.print()">Imprimir / Guardar PDF</button></div>
- <section><div class="photoBlock">${photo(t,"detail")}<button class="enlarge" onclick="zoomPhoto()">Ampliar foto ⤢</button></div><div class="muted">CHASIS CABINA · EURO VI · CHILE</div>
+ <section><div class="photoBlock">${photo(t,"detail")}<button class="enlarge" onclick="zoomPhoto()">Ver galería ⤢</button></div><div class="muted">CHASIS CABINA · EURO VI · CHILE</div>
  <h1>Chevrolet ${t.modelo}</h1>
  <div>Cabina ${cabin(t).toLowerCase()} · ${t.traccion} · ${t.caja}</div>
  <dl><div><dt>Carga de chasis</dt><dd>${kg(t.carga)}</dd></div><div><dt>Carrocería · largo × ancho</dt><dd>${bodyDimensions(t)}</dd></div><div><dt>Precio neto desde</dt><dd>${money(t.precio)}</dd></div><div><dt>Con IVA desde</dt><dd>${money(gross(t.precio))}</dd></div></dl>
@@ -240,7 +264,7 @@ function heart(t,i){
 function choose(mode){
  menu(false)
  const saved=mode==='fav'
- el('pickTitle').textContent=saved?'Mis favoritos':mode==='freight'?'Calcular capacidad':mode==='equip'?'Configurar camión':'Calcular costo total (TCO)'
+ el('pickTitle').textContent=saved?'Mis favoritos':mode==='credit'?'Financiamiento':mode==='cash'?'Rentabilidad':mode==='freight'?'Calcular capacidad':mode==='equip'?'Configurar camión':'Calcular costo total (TCO)'
  el('pickInfo').textContent=saved?(temporary?'Guardados solo en esta sesión.':'Guardados en este navegador.')+' Usa el corazón del catálogo para agregar o quitar modelos.':'Selecciona una versión Chevrolet para comenzar.'
  el('pickList').innerHTML=trucks.map((t,i)=>{
  if(saved&&!favorites.has(slug(t)))return ''
@@ -253,6 +277,7 @@ function pickModel(i,mode){
  el('picker').close()
  if(mode==='fav'){location.hash=slug(trucks[i]);return}
  openSheet([i])
+ if(mode==='cash'||mode==='credit'){cashView=mode==='cash';jumpTo('business')}
  if(mode==='tco')jumpTo('ownership')
  if(mode==='freight')jumpTo('freight')
 }
@@ -636,6 +661,8 @@ function applyShipment(){
 }
 
 function equipment(update=true){
+ el('tone').selectedIndex=0
+ el('toneWrap').hidden=!typeIndex()
  el('bodyChoices').innerHTML=bodies.map(([n,,,,,,kind],j)=>{
  const outline={none:'M20 25h32',tank:'M28 9h16a8 8 0 0 1 0 16H28a8 8 0 0 1 0-16Z',tip:'M20 8h34l-5 17H24Z',flat:'M20 22h34v3H20Z',rail:'M20 15h34v10H20ZM31 15v10m11-10v10',crane:'M22 25V8l17-4 11 10m-29 9h32',custom:'M30 15h14M37 8v14',cold:'M20 6h33v19H20ZM36 9v13m-6-10 12 7m0-7-12 7'}[kind]||'M20 6h33v19H20Z'
  return '<button type="button" aria-pressed="'+(j===typeIndex())+'" onclick="bodyChoice('+j+')"><svg aria-hidden="true" viewBox="0 0 58 35" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 26V18l5-8h9v16h37M5 18h9v-5M'+ '3 26h14 '+outline+'"/><circle cx="11" cy="29" r="3"/><circle cx="44" cy="29" r="3"/></svg>'+n+'</button>'
@@ -692,14 +719,14 @@ function drawTruck(t){
 }
 function sketch(t,len,h,parts){
  const i=typeIndex(),shape=bodies[i][6],has=j=>parts.some(x=>x[0]===extras[j][0])
- const ink='#172f46',steel='#748fa4',sun='#f5ac30',white='#f8fbff',paint=['#b4cfdf',sun,'#14968d'][el('finish').selectedIndex]||steel
+ const ink='#172f46',steel='#748fa4',sun='#f5ac30',white='#f8fbff',paint=palette[el('tone').selectedIndex]||['#b4cfdf',sun,'#14968d'][el('finish').selectedIndex]||steel
  const dc=t.modelo.endsWith(' DC'),x=dc?174:126,ax=78+parseInt(t.ejes,10)*.047
  const L=Math.min(560-x,Math.max(90,(len||t.largo||4900)*.047)),end=x+L,tail=Math.max(end,ax+(t.traccion==="6x4"?92:36))
  const rect=(a,b,w,d,c,r=2)=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+d+'" rx="'+r+'" fill="'+c+'"/>'
  const circle=(a,b,r,c)=>'<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+c+'"/>'
  const path=(d,c,w=3)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>'
  const label=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="19" font-weight="700" fill="'+ink+'">'+s+'</text>'
- const wheel=a=>circle(a,185,25,ink)+circle(a,185,17,steel)+circle(a,185,12,white)+circle(a,185,6,ink)
+ const wheel=a=>circle(a,185,25,ink)+circle(a,185,17,steel)+circle(a,185,13,white)+circle(a,185,5,ink)+Array.from({length:6},(_,j)=>circle(a+9*Math.cos(j*Math.PI/3),185+9*Math.sin(j*Math.PI/3),1.7,ink)).join('')
  let art=''
  if(overhead){
  const W=Math.max(40,Math.min(142,bodyWidth(t)*.047)),y=128-W/2
@@ -732,6 +759,13 @@ function sketch(t,len,h,parts){
  for(let j=1;j<5;j++)art+=rect(x+L*j/5,y,5,H,steel)
  if(has(6))art+=rect(x-3,y-4,L+6,9,ink)
  }else if(shape==='cold')art+=rect(x-7,y+4,29,33,ink)+rect(x-4,y+11,23,6,white)
+ if(['box','cold','flat','rail','tip'].includes(shape)){
+ art+=rect(x,y,L,3,ink)+rect(x,152,L,3,ink)
+ if(i===14)for(let j=1;j<12;j++)art+=rect(x+j*L/12,y+3,2,Math.max(1,H-6),steel)
+ if(i===7)art+=rect(x+L*.52,y+9,L*.37,Math.max(2,H*.33),ink)
+ if(el('material').selectedIndex===1&&shape==='box')for(let j=1;j<5;j++)art+=rect(x+j*L/5,y,3,H,steel)
+ if(el('finish').selectedIndex===2)art+=rect(x+5,y+H*.6,L-10,6,white)
+ }
  if(has(3))art+=rect(x+29,y+5,44,Math.max(5,H-7),white)+rect(x+60,y+H*.6,6,5,ink)
  if(has(4))art+=rect(end,111,8,66,sun)
  if(has(5))art+=rect(x,149,L,6,steel)

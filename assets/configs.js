@@ -6,7 +6,7 @@ let pendingConfig=null
 function captureConfig(){
  const b=typeIndex(),x=[]
  if(b)extras.forEach((_,j)=>{if(el('x'+j)?.checked)x.push([j,+el('k'+j).value,+el('p'+j).value])})
- return {v:1,m:list.map(t=>slug(t).split('/')[1]),b,x,f:configFields.map(k=>k==='length'&&b?list[0].largo:k==='width'&&b?bodyWidth(list[0]):+el(k).value),
+ return {v:1,tone:el('tone').selectedIndex,m:list.map(t=>slug(t).split('/')[1]),b,x,f:configFields.map(k=>k==='length'&&b?list[0].largo:k==='width'&&b?bodyWidth(list[0]):+el(k).value),
  a:list.map(t=>assumptions.map(([k])=>Number(valuesT.get(t)[k]))),
  s:['material','finish','priority','reference','metric','focusT','metricT'].map(k=>el(k).selectedIndex),
  ...(el('shipment').checkValidity()&&+el('unitMass').value&&+el('units').value?{shipment:shipmentData()}:{}),
@@ -19,6 +19,7 @@ function validateConfig(c){
  assert(c&&c.v===1&&Array.isArray(c.m)&&int(c.m.length,4,1)&&new Set(c.m).size===c.m.length)
  const ids=c.m.map(k=>trucks.findIndex(t=>typeof k==='string'&&slug(t)==='#chevrolet/'+k))
  assert(!ids.includes(-1)&&int(c.b,bodies.length-1)&&typeof c.o==='boolean'&&typeof c.d==='boolean')
+ assert(c.tone===undefined||int(c.tone,6))
  const shape=bodies[c.b][6]
  assert(array(c.f,11)&&c.f.every((n,i)=>int(n,configBounds[i],i===7||(c.b&&i>=2&&i<=5)?1:0)))
  assert([1,3,5].includes(c.f[10])&&(c.b||c.f.slice(2,7).every(n=>n===0)))
@@ -69,7 +70,7 @@ function restoreConfig(c){
  const ids=validateConfig(c)
  if(el('myConfigs').open)el('myConfigs').close()
  if(el('sheet').open)el('sheet').close()
- el('bodyType').selectedIndex=c.b;equipment(false)
+ el('bodyType').selectedIndex=c.b;equipment(false);el('tone').selectedIndex=c.tone||0
  configFields.forEach((k,i)=>el(k).value=k==='cost'?0:c.f[i])
  for(const [j,k,p] of c.x){el('x'+j).checked=true;el('k'+j).value=k;el('p'+j).value=p}
  ids.forEach((id,i)=>valuesT.set(trucks[id],Object.fromEntries(assumptions.map(([key],j)=>[key,c.a[i][j]]))))
@@ -184,6 +185,7 @@ function clearRecents(){
 function freshStart(){
  if(!window.confirm('¿Restablecer la configuración de estos camiones? Se conservarán tus simulaciones guardadas.'))return
  rememberTrip()
+ el('financeInputs').reset();el('cashInputs').reset();cashView=false
  el('bodyType').selectedIndex=0;el('goal').value=2500;el('people').value=0
  el('priority').selectedIndex=el('metric').selectedIndex=el('metricT').selectedIndex=0
  el('distanceT').value=3000;el('dieselT').value=1000;el('ureaT').value=800;el('yearsT').value=3
